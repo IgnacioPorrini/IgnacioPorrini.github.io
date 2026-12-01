@@ -56,6 +56,24 @@
       }
     },
     {
+      "id": "nyc-jornadas-ilca-sunfish-windsurf-2026",
+      "titulo": "Jornadas de ILCA, Sunfish, windsurf y vela con hándicap · Nautilus",
+      "inicio": "2026-12-12",
+      "fin": "2026-12-13",
+      "lugar": "Nautilus Yachting Club, Rambla Gandhi 530, Punta Carretas, Montevideo",
+      "tipo": "Evento",
+      "organiza": "Nautilus Yachting Club",
+      "detalle": "Dos jornadas abiertas a socios y no socios para conocer y probar ILCA, Sunfish, windsurf y vela con hándicap. Sábado y domingo de 10:00 a 16:00. Consultas: Náutica del Nautilus, nautica@nyc.com.uy o WhatsApp 095 661 207.",
+      "fuente": {
+        "nombre": "Afiche del Nautilus Yachting Club (diciembre 2026)",
+        "url": "https://nyc.com.uy/"
+      },
+      "en": {
+        "titulo": "ILCA, Sunfish, windsurf and handicap sailing days · Nautilus",
+        "detalle": "Two open days for members and non-members to discover and try ILCA, Sunfish, windsurfing and handicap sailing. Saturday and Sunday, 10:00 to 16:00. Enquiries: Nautilus sailing office, nautica@nyc.com.uy or WhatsApp +598 95 661 207."
+      }
+    },
+    {
       "id": "estacada-festival-2026",
       "titulo": "Regata Festival 86.º Aniversario · Club Náutico y Pesca La Estacada",
       "inicio": "2026-12-13",
