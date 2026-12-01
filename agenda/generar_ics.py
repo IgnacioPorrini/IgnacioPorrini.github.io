@@ -19,7 +19,9 @@ L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ignacio Porrini//Agenda Nautic
      "X-WR-TIMEZONE:America/Montevideo",
      "X-WR-CALDESC:Regatas de club\\, escuelas de verano\\, aniversarios y campeonatos de la náutica uruguaya. Cada evento con su fuente.",
      "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"]
-for e in data["eventos"]:
+# Solo lo que viene: lo que ya terminó (hora de Montevideo) no se publica en el calendario
+hoy = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date()
+for e in [x for x in data["eventos"] if d(x.get("fin", x["inicio"])) >= hoy]:
     L += ["BEGIN:VEVENT", f"UID:{e['id']}@ignacioporrini.github.io", f"DTSTAMP:{stamp}"]
     if e.get("hora"):
         h, m = map(int, e["hora"].split(":"))
