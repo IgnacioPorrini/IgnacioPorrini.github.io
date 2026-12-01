@@ -11,7 +11,7 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:estacada-86@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Aniversario 86 · Club La Estacada
@@ -25,7 +25,7 @@ CATEGORIES:Aniversario
 END:VEVENT
 BEGIN:VEVENT
 UID:audo7-2026@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261207
 SUMMARY:AUDO 7 · Campeonato Nacional Team Race de Optimist
@@ -39,7 +39,7 @@ CATEGORIES:Campeonato
 END:VEVENT
 BEGIN:VEVENT
 UID:semana-vela-mvd-multiclases-2026@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261207
 SUMMARY:Semana de la Vela Montevideo · Multiclases
@@ -53,8 +53,29 @@ URL:https://viramos.com/semana-de-la-vela-montevideo-multiclases-2026
 CATEGORIES:Campeonato
 END:VEVENT
 BEGIN:VEVENT
+UID:acal-regata-eduardo-sarser-2026@ignacioporrini.github.io
+DTSTAMP:20261201T231017Z
+DTSTART:20261206T130000Z
+DTEND:20261206T170000Z
+SUMMARY:Regata Multiclase «Eduardo Sarser» · ACAL
+LOCATION:ACAL Náutico Club\, Playa Malvín\, Montevideo
+DESCRIPTION:Abierta a veleros de cualquier clase\; sin clase habilitada se 
+ corre en Clase Festival con hándicap. Señal de atención de la 1.ª prue
+ ba a las 10:00\, barlovento-sotavento. Inscripción con formulario hasta l
+ as 18:00 del sábado 5: $350 por tripulante hasta el viernes 4 a las 18:00
+  (máx. $1.400) y $500 después (máx. $2.000). Puntúa para el Campeonato
+  ACAL 2026/27. After race con hamburguesas.\nOrganiza: ACAL Náutico Club\
+ nFuente: Aviso de regata de ACAL (formulario de inscripción) – https://
+ docs.google.com/forms/d/e/1FAIpQLScwTy5VehL0UiSkosrx-SEv1JXy_pIJ4eaCAek04Q
+ Q3JGG_bg/viewform\nAgenda: https://ignacioporrini.github.io/docencia-de-ve
+ la.html#agenda
+URL:https://docs.google.com/forms/d/e/1FAIpQLScwTy5VehL0UiSkosrx-SEv1JXy_pI
+ J4eaCAek04QQ3JGG_bg/viewform
+CATEGORIES:Regata de club
+END:VEVENT
+BEGIN:VEVENT
 UID:nyc-jornadas-ilca-sunfish-windsurf-2026@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261214
 SUMMARY:Jornadas de ILCA\, Sunfish\, windsurf y vela con hándicap · Nauti
@@ -72,7 +93,7 @@ CATEGORIES:Evento
 END:VEVENT
 BEGIN:VEVENT
 UID:estacada-festival-2026@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Regata Festival 86.º Aniversario · Club Náutico y Pesca La Estac
@@ -88,7 +109,7 @@ CATEGORIES:Regata de club
 END:VEVENT
 BEGIN:VEVENT
 UID:nyc-colonia-q1@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270116
 SUMMARY:Colonia náutica de verano · 1.ª quincena
@@ -103,7 +124,7 @@ CATEGORIES:Escuela de verano
 END:VEVENT
 BEGIN:VEVENT
 UID:nyc-colonia-q2@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270130
 SUMMARY:Colonia náutica de verano · 2.ª quincena
@@ -117,7 +138,7 @@ CATEGORIES:Escuela de verano
 END:VEVENT
 BEGIN:VEVENT
 UID:rcas-2027-bapde@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Rolex Circuito Atlántico Sur 2027 · Regata Buenos Aires – Punta
@@ -134,7 +155,7 @@ CATEGORIES:Campeonato
 END:VEVENT
 BEGIN:VEVENT
 UID:rcas-2027-pde@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270129
 SUMMARY:Rolex Circuito Atlántico Sur 2027 · Regatas en Punta del Este
@@ -149,7 +170,7 @@ CATEGORIES:Campeonato
 END:VEVENT
 BEGIN:VEVENT
 UID:nyc-colonia-q3@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270213
 SUMMARY:Colonia náutica de verano · 3.ª quincena
@@ -163,7 +184,7 @@ CATEGORIES:Escuela de verano
 END:VEVENT
 BEGIN:VEVENT
 UID:nyc-colonia-q4@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270227
 SUMMARY:Colonia náutica de verano · 4.ª quincena
@@ -176,8 +197,23 @@ URL:https://www.nyc.com.uy/colonia-nautica-de-verano-2027/
 CATEGORIES:Escuela de verano
 END:VEVENT
 BEGIN:VEVENT
+UID:acal-regata-akrata-2027@ignacioporrini.github.io
+DTSTAMP:20261201T231017Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270301
+SUMMARY:Regata Ákrata · ACAL
+LOCATION:ACAL Náutico Club\, Playa Malvín\, Montevideo
+DESCRIPTION:Regata del calendario 2026/27 de ACAL. Horarios e inscripción 
+ a confirmar con el club: admclub@clubacal.org.uy o 2619 4839.\nOrganiza: A
+ CAL Náutico Club\nFuente: ACAL Náutico Club\, calendario de regatas 2026
+ /27 – https://clubacal.org.uy/calendario-de-regatas/\nAgenda: https://ig
+ nacioporrini.github.io/docencia-de-vela.html#agenda
+URL:https://clubacal.org.uy/calendario-de-regatas/
+CATEGORIES:Regata de club
+END:VEVENT
+BEGIN:VEVENT
 UID:snipe-sudam-2027@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270329
 SUMMARY:Campeonato Sudamericano de Snipe 2027
@@ -191,7 +227,7 @@ CATEGORIES:Campeonato
 END:VEVENT
 BEGIN:VEVENT
 UID:meseta-2027@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270328
 SUMMARY:78.ª Regata Meseta de Artigas
@@ -204,8 +240,38 @@ URL:https://www.regatameseta.uy/
 CATEGORIES:Regata de club
 END:VEVENT
 BEGIN:VEVENT
+UID:acal-regata-cocles-2027@ignacioporrini.github.io
+DTSTAMP:20261201T231017Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270412
+SUMMARY:Regata Cocles · ACAL
+LOCATION:ACAL Náutico Club\, Playa Malvín\, Montevideo
+DESCRIPTION:Regata del calendario 2026/27 de ACAL. Horarios e inscripción 
+ a confirmar con el club: admclub@clubacal.org.uy o 2619 4839.\nOrganiza: A
+ CAL Náutico Club\nFuente: ACAL Náutico Club\, calendario de regatas 2026
+ /27 – https://clubacal.org.uy/calendario-de-regatas/\nAgenda: https://ig
+ nacioporrini.github.io/docencia-de-vela.html#agenda
+URL:https://clubacal.org.uy/calendario-de-regatas/
+CATEGORIES:Regata de club
+END:VEVENT
+BEGIN:VEVENT
+UID:acal-regata-aniversario-2027@ignacioporrini.github.io
+DTSTAMP:20261201T231017Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270524
+SUMMARY:Regata Aniversario ACAL
+LOCATION:ACAL Náutico Club\, Playa Malvín\, Montevideo
+DESCRIPTION:Regata aniversario del club\, del calendario 2026/27 de ACAL. H
+ orarios e inscripción a confirmar con el club: admclub@clubacal.org.uy o 
+ 2619 4839.\nOrganiza: ACAL Náutico Club\nFuente: ACAL Náutico Club\, cal
+ endario de regatas 2026/27 – https://clubacal.org.uy/calendario-de-regat
+ as/\nAgenda: https://ignacioporrini.github.io/docencia-de-vela.html#agenda
+URL:https://clubacal.org.uy/calendario-de-regatas/
+CATEGORIES:Regata de club
+END:VEVENT
+BEGIN:VEVENT
 UID:sail-mvd-2027@ignacioporrini.github.io
-DTSTAMP:20261201T194953Z
+DTSTAMP:20261201T231017Z
 DTSTART;VALUE=DATE:20270810
 DTEND;VALUE=DATE:20270815
 SUMMARY:Sail Montevideo 2027 · Velas Latinoamérica

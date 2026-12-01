@@ -56,6 +56,25 @@
       }
     },
     {
+      "id": "acal-regata-eduardo-sarser-2026",
+      "titulo": "Regata Multiclase «Eduardo Sarser» · ACAL",
+      "inicio": "2026-12-06",
+      "hora": "10:00",
+      "duracionHoras": 4,
+      "lugar": "ACAL Náutico Club, Playa Malvín, Montevideo",
+      "tipo": "Regata de club",
+      "organiza": "ACAL Náutico Club",
+      "detalle": "Abierta a veleros de cualquier clase; sin clase habilitada se corre en Clase Festival con hándicap. Señal de atención de la 1.ª prueba a las 10:00, barlovento-sotavento. Inscripción con formulario hasta las 18:00 del sábado 5: $350 por tripulante hasta el viernes 4 a las 18:00 (máx. $1.400) y $500 después (máx. $2.000). Puntúa para el Campeonato ACAL 2026/27. After race con hamburguesas.",
+      "fuente": {
+        "nombre": "Aviso de regata de ACAL (formulario de inscripción)",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLScwTy5VehL0UiSkosrx-SEv1JXy_pIJ4eaCAek04QQ3JGG_bg/viewform"
+      },
+      "en": {
+        "titulo": "«Eduardo Sarser» Multiclass Regatta · ACAL",
+        "detalle": "Open to sailboats of any class; boats without an eligible class race in the Festival Class on handicap. First warning signal at 10:00, windward-leeward. Register via the online form until 18:00 on Saturday 5: UYU 350 per crew member until Friday 4 at 18:00 (max. UYU 1,400), UYU 500 afterwards (max. UYU 2,000). Counts for the ACAL 2026/27 Championship. After-race with burgers."
+      }
+    },
+    {
       "id": "nyc-jornadas-ilca-sunfish-windsurf-2026",
       "titulo": "Jornadas de ILCA, Sunfish, windsurf y vela con hándicap · Nautilus",
       "inicio": "2026-12-12",
@@ -199,6 +218,24 @@
       }
     },
     {
+      "id": "acal-regata-akrata-2027",
+      "titulo": "Regata Ákrata · ACAL",
+      "inicio": "2027-02-27",
+      "fin": "2027-02-28",
+      "lugar": "ACAL Náutico Club, Playa Malvín, Montevideo",
+      "tipo": "Regata de club",
+      "organiza": "ACAL Náutico Club",
+      "detalle": "Regata del calendario 2026/27 de ACAL. Horarios e inscripción a confirmar con el club: admclub@clubacal.org.uy o 2619 4839.",
+      "fuente": {
+        "nombre": "ACAL Náutico Club, calendario de regatas 2026/27",
+        "url": "https://clubacal.org.uy/calendario-de-regatas/"
+      },
+      "en": {
+        "titulo": "Ákrata Regatta · ACAL",
+        "detalle": "Regatta on ACAL's 2026/27 calendar. Times and registration to be confirmed with the club: admclub@clubacal.org.uy or +598 2619 4839."
+      }
+    },
+    {
       "id": "snipe-sudam-2027",
       "titulo": "Campeonato Sudamericano de Snipe 2027",
       "inicio": "2027-03-22",
@@ -233,6 +270,42 @@
         "titulo": "78th Meseta de Artigas Regatta",
         "detalle": "Traditional Uruguay River regatta. Course, classes and registration on the regatta website.",
         "lugar": "Paysandú, Uruguay River"
+      }
+    },
+    {
+      "id": "acal-regata-cocles-2027",
+      "titulo": "Regata Cocles · ACAL",
+      "inicio": "2027-04-10",
+      "fin": "2027-04-11",
+      "lugar": "ACAL Náutico Club, Playa Malvín, Montevideo",
+      "tipo": "Regata de club",
+      "organiza": "ACAL Náutico Club",
+      "detalle": "Regata del calendario 2026/27 de ACAL. Horarios e inscripción a confirmar con el club: admclub@clubacal.org.uy o 2619 4839.",
+      "fuente": {
+        "nombre": "ACAL Náutico Club, calendario de regatas 2026/27",
+        "url": "https://clubacal.org.uy/calendario-de-regatas/"
+      },
+      "en": {
+        "titulo": "Cocles Regatta · ACAL",
+        "detalle": "Regatta on ACAL's 2026/27 calendar. Times and registration to be confirmed with the club: admclub@clubacal.org.uy or +598 2619 4839."
+      }
+    },
+    {
+      "id": "acal-regata-aniversario-2027",
+      "titulo": "Regata Aniversario ACAL",
+      "inicio": "2027-05-22",
+      "fin": "2027-05-23",
+      "lugar": "ACAL Náutico Club, Playa Malvín, Montevideo",
+      "tipo": "Regata de club",
+      "organiza": "ACAL Náutico Club",
+      "detalle": "Regata aniversario del club, del calendario 2026/27 de ACAL. Horarios e inscripción a confirmar con el club: admclub@clubacal.org.uy o 2619 4839.",
+      "fuente": {
+        "nombre": "ACAL Náutico Club, calendario de regatas 2026/27",
+        "url": "https://clubacal.org.uy/calendario-de-regatas/"
+      },
+      "en": {
+        "titulo": "ACAL Anniversary Regatta",
+        "detalle": "The club's anniversary regatta, on ACAL's 2026/27 calendar. Times and registration to be confirmed with the club: admclub@clubacal.org.uy or +598 2619 4839."
       }
     },
     {
