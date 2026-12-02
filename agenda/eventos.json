@@ -61,17 +61,18 @@
       "inicio": "2026-12-06",
       "hora": "10:00",
       "duracionHoras": 4,
-      "lugar": "ACAL Náutico Club, Playa Malvín, Montevideo",
+      "lugar": "Aguas frente a ACAL Náutico Club, Rambla República de Chile 4520, Playa Malvín, Montevideo",
       "tipo": "Regata de club",
       "organiza": "ACAL Náutico Club",
-      "detalle": "Abierta a veleros de cualquier clase; sin clase habilitada se corre en Clase Festival con hándicap. Señal de atención de la 1.ª prueba a las 10:00, barlovento-sotavento. Inscripción con formulario hasta las 18:00 del sábado 5: $350 por tripulante hasta el viernes 4 a las 18:00 (máx. $1.400) y $500 después (máx. $2.000). Puntúa para el Campeonato ACAL 2026/27. After race con hamburguesas.",
+      "detalle": "Regata multiclase de la temporada 2026/27. Abierta a veleros de cualquier clase o tipo: una clase se habilita con 2 barcos; el resto corre en Clase Festival con hándicap. Laser y catamaranes, con 2 o más barcos, corren con tiempo corregido (Portsmouth y SCHRS). Señal de atención de la 1.ª prueba a las 10:00, recorrido barlovento-sotavento; no se larga ninguna prueba después de las 12:00 y vale con una prueba corrida. Inscripción con el formulario hasta las 18:00 del sábado 5: $350 por tripulante (máx. $1.400) hasta las 18:00 del viernes 4, y $500 (máx. $2.000) después; se adjunta el comprobante de transferencia. Número de vela obligatorio (se admite provisorio con cinta). Chaleco obligatorio en vela ligera. Premio al primero de cada clase y puntúa para el Campeonato ACAL 2026/27. Vestuarios, cantina, lugar para tráileres y after race con hamburguesas (con ticket).",
       "fuente": {
         "nombre": "Aviso de regata de ACAL (formulario de inscripción)",
         "url": "https://docs.google.com/forms/d/e/1FAIpQLScwTy5VehL0UiSkosrx-SEv1JXy_pIJ4eaCAek04QQ3JGG_bg/viewform"
       },
       "en": {
         "titulo": "«Eduardo Sarser» Multiclass Regatta · ACAL",
-        "detalle": "Open to sailboats of any class; boats without an eligible class race in the Festival Class on handicap. First warning signal at 10:00, windward-leeward. Register via the online form until 18:00 on Saturday 5: UYU 350 per crew member until Friday 4 at 18:00 (max. UYU 1,400), UYU 500 afterwards (max. UYU 2,000). Counts for the ACAL 2026/27 Championship. After-race with burgers."
+        "detalle": "Multiclass regatta of the 2026/27 season. Open to sailboats of any class or type: a class needs 2 boats; the rest race in the Festival Class on handicap. Lasers and catamarans, with 2 or more boats, race on corrected time (Portsmouth and SCHRS). First warning signal at 10:00, windward-leeward course; no race starts after 12:00 and one completed race makes the regatta valid. Register via the online form by 18:00 on Saturday 5: UYU 350 per crew member (max. UYU 1,400) until 18:00 on Friday 4, then UYU 500 (max. UYU 2,000); attach the bank transfer receipt. Sail numbers are mandatory (temporary taped numbers accepted). Life jackets mandatory on dinghies. Prize for the winner of each class; counts for the ACAL 2026/27 Championship. Changing rooms, canteen, trailer parking and an after-race with burgers (ticket required).",
+        "lugar": "Waters off ACAL Náutico Club, Rambla República de Chile 4520, Playa Malvín, Montevideo"
       }
     },
     {
@@ -222,7 +223,7 @@
       "titulo": "Regata Ákrata · ACAL",
       "inicio": "2027-02-27",
       "fin": "2027-02-28",
-      "lugar": "ACAL Náutico Club, Playa Malvín, Montevideo",
+      "lugar": "ACAL Náutico Club, Rambla República de Chile 4520, Playa Malvín, Montevideo",
       "tipo": "Regata de club",
       "organiza": "ACAL Náutico Club",
       "detalle": "Regata del calendario 2026/27 de ACAL. Horarios e inscripción a confirmar con el club: admclub@clubacal.org.uy o 2619 4839.",
@@ -232,7 +233,8 @@
       },
       "en": {
         "titulo": "Ákrata Regatta · ACAL",
-        "detalle": "Regatta on ACAL's 2026/27 calendar. Times and registration to be confirmed with the club: admclub@clubacal.org.uy or +598 2619 4839."
+        "detalle": "Regatta on ACAL's 2026/27 calendar. Times and registration to be confirmed with the club: admclub@clubacal.org.uy or +598 2619 4839.",
+        "lugar": "ACAL Náutico Club, Rambla República de Chile 4520, Playa Malvín, Montevideo"
       }
     },
     {
@@ -277,7 +279,7 @@
       "titulo": "Regata Cocles · ACAL",
       "inicio": "2027-04-10",
       "fin": "2027-04-11",
-      "lugar": "ACAL Náutico Club, Playa Malvín, Montevideo",
+      "lugar": "ACAL Náutico Club, Rambla República de Chile 4520, Playa Malvín, Montevideo",
       "tipo": "Regata de club",
       "organiza": "ACAL Náutico Club",
       "detalle": "Regata del calendario 2026/27 de ACAL. Horarios e inscripción a confirmar con el club: admclub@clubacal.org.uy o 2619 4839.",
@@ -287,7 +289,8 @@
       },
       "en": {
         "titulo": "Cocles Regatta · ACAL",
-        "detalle": "Regatta on ACAL's 2026/27 calendar. Times and registration to be confirmed with the club: admclub@clubacal.org.uy or +598 2619 4839."
+        "detalle": "Regatta on ACAL's 2026/27 calendar. Times and registration to be confirmed with the club: admclub@clubacal.org.uy or +598 2619 4839.",
+        "lugar": "ACAL Náutico Club, Rambla República de Chile 4520, Playa Malvín, Montevideo"
       }
     },
     {
@@ -295,7 +298,7 @@
       "titulo": "Regata Aniversario ACAL",
       "inicio": "2027-05-22",
       "fin": "2027-05-23",
-      "lugar": "ACAL Náutico Club, Playa Malvín, Montevideo",
+      "lugar": "ACAL Náutico Club, Rambla República de Chile 4520, Playa Malvín, Montevideo",
       "tipo": "Regata de club",
       "organiza": "ACAL Náutico Club",
       "detalle": "Regata aniversario del club, del calendario 2026/27 de ACAL. Horarios e inscripción a confirmar con el club: admclub@clubacal.org.uy o 2619 4839.",
@@ -305,7 +308,8 @@
       },
       "en": {
         "titulo": "ACAL Anniversary Regatta",
-        "detalle": "The club's anniversary regatta, on ACAL's 2026/27 calendar. Times and registration to be confirmed with the club: admclub@clubacal.org.uy or +598 2619 4839."
+        "detalle": "The club's anniversary regatta, on ACAL's 2026/27 calendar. Times and registration to be confirmed with the club: admclub@clubacal.org.uy or +598 2619 4839.",
+        "lugar": "ACAL Náutico Club, Rambla República de Chile 4520, Playa Malvín, Montevideo"
       }
     },
     {
