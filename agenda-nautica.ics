@@ -11,7 +11,7 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:estacada-86@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Aniversario 86 · Club La Estacada
@@ -25,7 +25,7 @@ CATEGORIES:Aniversario
 END:VEVENT
 BEGIN:VEVENT
 UID:audo7-2026@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261207
 SUMMARY:AUDO 7 · Campeonato Nacional Team Race de Optimist
@@ -39,7 +39,7 @@ CATEGORIES:Campeonato
 END:VEVENT
 BEGIN:VEVENT
 UID:semana-vela-mvd-multiclases-2026@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261207
 SUMMARY:Semana de la Vela Montevideo · Multiclases
@@ -54,7 +54,7 @@ CATEGORIES:Campeonato
 END:VEVENT
 BEGIN:VEVENT
 UID:acal-regata-eduardo-sarser-2026@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART:20261206T130000Z
 DTEND:20261206T170000Z
 SUMMARY:Regata Multiclase «Eduardo Sarser» · ACAL
@@ -82,7 +82,7 @@ CATEGORIES:Regata de club
 END:VEVENT
 BEGIN:VEVENT
 UID:nyc-jornadas-ilca-sunfish-windsurf-2026@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261214
 SUMMARY:Jornadas de ILCA\, Sunfish\, windsurf y vela con hándicap · Nauti
@@ -100,7 +100,7 @@ CATEGORIES:Evento
 END:VEVENT
 BEGIN:VEVENT
 UID:estacada-festival-2026@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Regata Festival 86.º Aniversario · Club Náutico y Pesca La Estac
@@ -115,8 +115,26 @@ URL:https://instagram.com/clublaestacada
 CATEGORIES:Regata de club
 END:VEVENT
 BEGIN:VEVENT
+UID:sudestada-colonia-2026-2027@ignacioporrini.github.io
+DTSTAMP:20261202T000732Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20270227
+SUMMARY:Colonia de vacaciones · Club Náutico Sudestada
+LOCATION:Club Náutico Sudestada\, Bahía Grande\, La Paloma\, Rocha
+DESCRIPTION:Para chicos y adolescentes de 5 a 17 años\, turnos de mañana 
+ y tarde: vela\, kayak\, SUP\, juegos de playa e iniciación al agua. Días
+ : 21\, 22\, 23\, 28\, 29 y 30 de diciembre\, y del 4 de enero al 26 de feb
+ rero. Descuento por hermanos\, socios y no socios. Inscripción con formul
+ ario en la web del club\; consultas al 099 155 868\, 092 374 320 o cnsudes
+ tada@gmail.com.\nOrganiza: Club Náutico Sudestada\nFuente: Club Náutico 
+ Sudestada – https://www.cnsudestada.uy/colonia_de_vacaciones/\nAgenda: h
+ ttps://ignacioporrini.github.io/docencia-de-vela.html#agenda
+URL:https://www.cnsudestada.uy/colonia_de_vacaciones/
+CATEGORIES:Escuela de verano
+END:VEVENT
+BEGIN:VEVENT
 UID:nyc-colonia-q1@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270116
 SUMMARY:Colonia náutica de verano · 1.ª quincena
@@ -131,7 +149,7 @@ CATEGORIES:Escuela de verano
 END:VEVENT
 BEGIN:VEVENT
 UID:nyc-colonia-q2@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270130
 SUMMARY:Colonia náutica de verano · 2.ª quincena
@@ -145,7 +163,7 @@ CATEGORIES:Escuela de verano
 END:VEVENT
 BEGIN:VEVENT
 UID:rcas-2027-bapde@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Rolex Circuito Atlántico Sur 2027 · Regata Buenos Aires – Punta
@@ -162,7 +180,7 @@ CATEGORIES:Campeonato
 END:VEVENT
 BEGIN:VEVENT
 UID:rcas-2027-pde@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270129
 SUMMARY:Rolex Circuito Atlántico Sur 2027 · Regatas en Punta del Este
@@ -177,7 +195,7 @@ CATEGORIES:Campeonato
 END:VEVENT
 BEGIN:VEVENT
 UID:nyc-colonia-q3@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270213
 SUMMARY:Colonia náutica de verano · 3.ª quincena
@@ -191,7 +209,7 @@ CATEGORIES:Escuela de verano
 END:VEVENT
 BEGIN:VEVENT
 UID:nyc-colonia-q4@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270227
 SUMMARY:Colonia náutica de verano · 4.ª quincena
@@ -205,7 +223,7 @@ CATEGORIES:Escuela de verano
 END:VEVENT
 BEGIN:VEVENT
 UID:acal-regata-akrata-2027@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270301
 SUMMARY:Regata Ákrata · ACAL
@@ -221,7 +239,7 @@ CATEGORIES:Regata de club
 END:VEVENT
 BEGIN:VEVENT
 UID:snipe-sudam-2027@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270329
 SUMMARY:Campeonato Sudamericano de Snipe 2027
@@ -235,7 +253,7 @@ CATEGORIES:Campeonato
 END:VEVENT
 BEGIN:VEVENT
 UID:meseta-2027@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270328
 SUMMARY:78.ª Regata Meseta de Artigas
@@ -249,7 +267,7 @@ CATEGORIES:Regata de club
 END:VEVENT
 BEGIN:VEVENT
 UID:acal-regata-cocles-2027@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270412
 SUMMARY:Regata Cocles · ACAL
@@ -265,7 +283,7 @@ CATEGORIES:Regata de club
 END:VEVENT
 BEGIN:VEVENT
 UID:acal-regata-aniversario-2027@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270522
 DTEND;VALUE=DATE:20270524
 SUMMARY:Regata Aniversario ACAL
@@ -281,7 +299,7 @@ CATEGORIES:Regata de club
 END:VEVENT
 BEGIN:VEVENT
 UID:sail-mvd-2027@ignacioporrini.github.io
-DTSTAMP:20261202T000046Z
+DTSTAMP:20261202T000732Z
 DTSTART;VALUE=DATE:20270810
 DTEND;VALUE=DATE:20270815
 SUMMARY:Sail Montevideo 2027 · Velas Latinoamérica

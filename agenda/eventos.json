@@ -111,6 +111,25 @@
       }
     },
     {
+      "id": "sudestada-colonia-2026-2027",
+      "titulo": "Colonia de vacaciones · Club Náutico Sudestada",
+      "inicio": "2026-12-21",
+      "fin": "2027-02-26",
+      "lugar": "Club Náutico Sudestada, Bahía Grande, La Paloma, Rocha",
+      "tipo": "Escuela de verano",
+      "organiza": "Club Náutico Sudestada",
+      "detalle": "Para chicos y adolescentes de 5 a 17 años, turnos de mañana y tarde: vela, kayak, SUP, juegos de playa e iniciación al agua. Días: 21, 22, 23, 28, 29 y 30 de diciembre, y del 4 de enero al 26 de febrero. Descuento por hermanos, socios y no socios. Inscripción con formulario en la web del club; consultas al 099 155 868, 092 374 320 o cnsudestada@gmail.com.",
+      "fuente": {
+        "nombre": "Club Náutico Sudestada",
+        "url": "https://www.cnsudestada.uy/colonia_de_vacaciones/"
+      },
+      "en": {
+        "titulo": "Summer camp · Club Náutico Sudestada",
+        "detalle": "For children and teenagers aged 5 to 17, morning and afternoon shifts: sailing, kayaking, SUP, beach games and water introduction. Days: 21, 22, 23, 28, 29 and 30 December, and 4 January to 26 February. Sibling discount, members and non-members. Register via the form on the club website; enquiries +598 99 155 868, +598 92 374 320 or cnsudestada@gmail.com.",
+        "lugar": "Club Náutico Sudestada, Bahía Grande, La Paloma, Rocha"
+      }
+    },
+    {
       "id": "nyc-colonia-q1",
       "titulo": "Colonia náutica de verano · 1.ª quincena",
       "inicio": "2027-01-04",
