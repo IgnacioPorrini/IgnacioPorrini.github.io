@@ -147,7 +147,7 @@
     }
 
     function enlaceSumarse(s) {
-        var txt = 'Hola ' + s.patron + ', vi en Lugar a bordo tu salida del ' + fechaLarga(s.fecha) +
+        var txt = 'Hola ' + s.patron + ', vi en Embarcate tu salida del ' + fechaLarga(s.fecha) +
             ' a las ' + s.hora_salida + ' desde ' + s.puerto + '. Me gustaría sumarme. ';
         return 'https://wa.me/' + encodeURIComponent(s.whatsapp) + '?text=' + encodeURIComponent(txt);
     }
@@ -168,7 +168,7 @@
         var url = base() + '?ver=' + encodeURIComponent(s.id);
         var txt = 'Salida a vela el ' + fechaLarga(s.fecha) + ' desde ' + s.puerto + ' — buscan ' + s.lugares + ' tripulante(s).';
         if (navigator.share) {
-            navigator.share({ title: 'Lugar a bordo', text: txt, url: url }).catch(function () {});
+            navigator.share({ title: 'Embarcate', text: txt, url: url }).catch(function () {});
         } else {
             copiar(url, 'Enlace copiado');
         }
@@ -282,7 +282,7 @@
         $('#codigo-nuevo').textContent = codigo;
         $('#id-nuevo').textContent = id;
         var link = enlaceEditar(id);
-        var txt = 'Mi salida en Lugar a bordo (' + fechaLarga(s.fecha) + ', ' + s.puerto + ').\nNúmero: ' + id + '\nCódigo: ' + codigo + '\nPara editarla: ' + link;
+        var txt = 'Mi salida en Embarcate (' + fechaLarga(s.fecha) + ', ' + s.puerto + ').\nNúmero: ' + id + '\nCódigo: ' + codigo + '\nPara editarla: ' + link;
         var propio = s.whatsapp.replace(/\D/g, '');
         if (/^0?9\d{7}$/.test(propio)) propio = '598' + propio.replace(/^0/, '');
         $('#btn-codigo-wa').href = 'https://wa.me/' + propio + '?text=' + encodeURIComponent(txt);
