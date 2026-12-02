@@ -401,3 +401,11 @@ header.scrolled .logo-brand {
 @media (max-width: 767px) {
     .project-card .card-img-top { height: 140px !important; }
 }
+
+/* Legibilidad en el celular (dic 2026) */
+.lead { font-weight: 400; }
+@media (max-width: 767.98px) {
+    .hero-section { padding-top: 132px; min-height: auto; }
+    .profile-img { max-width: 140px; margin-top: 0.5rem; }
+    .hero-section h1.display-5 { font-size: 1.9rem; margin-bottom: 1rem !important; }
+}
