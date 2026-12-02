@@ -286,3 +286,15 @@ label.radio input { width: 20px; height: 20px; min-height: 0; margin: 0; accent-
     .dia .num { font-size: 1.6rem; }
     .salida .acciones .btn { flex: 1 1 auto; }
 }
+
+/* ---------- piloto ---------- */
+.piloto { background: var(--agua); color: var(--mar); font-size: .88rem; padding: 9px 0; border-bottom: 1px solid var(--linea); }
+.piloto a { font-weight: 700; white-space: nowrap; }
+.reglas { background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 12px 16px; margin: 0 0 18px; }
+.reglas summary { cursor: pointer; font-weight: 700; color: var(--mar); }
+.reglas ul { margin: 10px 0 2px; padding-left: 1.1em; color: var(--tinta); font-size: .94rem; }
+.reglas li { margin: 0 0 6px; }
+.anotarse { margin: 12px 0 0; font-size: .95rem; }
+.anotarse a { font-weight: 700; color: var(--wa-osc); }
+.cta-pie .anotarse { color: #d6e4f0; }
+.cta-pie .anotarse a { color: #8be3b0; }
