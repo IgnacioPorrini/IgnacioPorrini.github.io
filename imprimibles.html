@@ -68,7 +68,7 @@ svg text{fill:currentColor}
 <body>
 <div class="wrap">
 <header>
-  <a class="back" href="apps/">← Apps náuticas</a>
+  <a class="back" href="apps/" data-volver>← Apps náuticas</a>
   <h1>Imprimibles</h1>
   <p class="lead">Hojas en A4, en blanco y negro, listas para imprimir o guardar como PDF desde el celular o la computadora. Cada hoja tiene su propio botón; también se puede imprimir todo junto. Son para llevar a la clase, a la playa o al agua.</p>
   <nav class="toc" aria-label="Grupos">
@@ -298,5 +298,6 @@ sheet('nautica','bitacora','Bitácora de entrenamiento','Una fila por sesión.',
     '<div class="fields" style="grid-template-columns:2fr 1fr"><span>Modelo:</span><span>Fuente:</span></div><div class="story">'+[1,2,3,4,5,6].map(n=>'<div>Paso '+n+'</div>').join('')+'</div>');
 })();
 </script>
+<script src="js/volver.js" defer></script>
 </body>
 </html>

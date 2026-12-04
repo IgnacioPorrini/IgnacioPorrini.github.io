@@ -92,7 +92,7 @@ footer a{color:var(--sea)}
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="apps/">← Apps náuticas</a>
+  <a class="back" href="apps/" data-volver>← Apps náuticas</a>
   <header>
     <p class="eyebrow">Seguridad · veleros pequeños</p>
     <h1>Revisión de <span>seguridad</span></h1>
@@ -129,7 +129,7 @@ footer a{color:var(--sea)}
   <footer>
     <p><b>Origen de cada punto.</b> <span class="src P">Prefectura</span>: elementos que pide la Prefectura Nacional Naval (Disposición Marítima 165 y cuestionario del Brevet). <span class="src">Clase Micro</span>: lo que exige el reglamento de la clase Micro a los microtoners. <span class="src">Recomendado</span>: práctica de navegantes con experiencia.</p>
     <p>La lista es una guía de revisión y no reemplaza la inspección de Prefectura. Las cantidades exigidas dependen de la zona de navegación: confírmelas en la Prefectura de su puerto. Las revisiones quedan guardadas solo en este celular.</p>
-    <p>Para preparar el examen: <a href="cuestionario-brevet.html">Cuestionario Brevet</a> · <a href="nautica.html">Navegante Escuela Itinerante</a>.</p>
+    <p>Para preparar el examen: <a href="cuestionario-brevet.html">Cuestionario Brevet</a> · <a href="curso-brevet.html">curso de Brevet de Navegante Escuela Itinerante</a>.</p>
   </footer>
 </div>
 
@@ -187,5 +187,6 @@ $("#nueva").onclick=e=>{if(!confirmar){confirmar=true;e.target.textContent="Toqu
   confirmar=false;const r=rev();r.marcas={};r.fecha=new Date().toISOString().slice(0,10);guardar();e.target.textContent="Empezar una revisión nueva";e.target.classList.remove("warn");dibujar()};
 dibujar();
 </script>
+<script src="js/volver.js" defer></script>
 </body>
 </html>

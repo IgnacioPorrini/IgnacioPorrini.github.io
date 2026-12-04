@@ -70,7 +70,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 <body>
 <div class="wrap">
   <header style="display:flex;flex-direction:column;gap:8px">
-    <a href="clinicas.html" style="font-weight:700;text-decoration:none;align-self:flex-start;display:inline-block;padding:8px 0">← Clínicas de verano</a>
+    <a href="clinicas.html" data-volver style="font-weight:700;text-decoration:none;align-self:flex-start;display:inline-block;padding:8px 0">← Clínicas de verano</a>
     <p class="eyebrow">Clínicas de verano · Navegante Escuela Itinerante</p>
     <h1>Material de las clínicas</h1>
   </header>
@@ -97,5 +97,6 @@ async function probar(pw,silencioso){try{const h=await abrir(pw);try{localStorag
 document.getElementById('lock').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').textContent='Abriendo…';probar(document.getElementById('pw').value.trim())});
 try{const k=localStorage.getItem('clinicas-k2');if(k)probar(k,true)}catch(_){}
 </script>
+<script src="js/volver.js" defer></script>
 </body>
 </html>

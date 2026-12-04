@@ -112,7 +112,7 @@ ol.plan{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 <body>
 
 <div class="wrap">
-  <a class="back" href="apps/">← Apps náuticas</a>
+  <a class="back" href="apps/" data-volver>← Apps náuticas</a>
   <header>
     <div class="eyebrow">Entrenamiento de regata · 5 minutos al día</div>
     <h1>Táctica <span>a bordo</span></h1>
@@ -274,5 +274,6 @@ function endFast(){stopFast();const best=store.get("tab_fast_best",0),rec=fast.s
 
 renderCats();startQuiz();
 </script>
+<script src="js/volver.js" defer></script>
 </body>
 </html>

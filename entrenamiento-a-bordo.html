@@ -126,7 +126,7 @@ body.sun .note,body.sun .lede{color:var(--ink)}
 <body>
 <div class="wrap">
   <header style="display:flex;flex-direction:column;gap:8px">
-    <a href="apps/" style="font-weight:700;text-decoration:none;align-self:flex-start;display:inline-block;padding:8px 0">← Apps náuticas</a>
+    <a href="apps/" data-volver style="font-weight:700;text-decoration:none;align-self:flex-start;display:inline-block;padding:8px 0">← Apps náuticas</a>
     <p class="eyebrow">Navegante Escuela Itinerante | Centro de Estudios Náuticos · Montevideo</p>
     <h1>Entrenamiento a bordo</h1>
     <p class="lede">Puesta a punto según el viento, ejercicios de agua, cronómetro de largada y bitácora de sesiones. Elegí la clase.</p>
@@ -445,5 +445,6 @@ addEventListener('hashchange',()=>{const c=HASH[location.hash.slice(1)];if(c&&c!
 renderAll();
 </script>
 
+<script src="js/volver.js" defer></script>
 </body>
 </html>
