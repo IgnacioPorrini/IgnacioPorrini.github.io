@@ -52,6 +52,8 @@ h1 span{color:var(--ink)}
 .dt{font-family:var(--display);font-weight:600;font-size:1.3rem;line-height:1.15}
 .dd{font-size:14px;color:var(--muted)}
 .dd a{color:var(--sea);font-weight:600}
+.dayrow{display:flex;flex-direction:column;gap:2px}
+.daylink{align-self:flex-start;margin-left:44px;padding:8px 0;color:var(--sea);font-weight:600;font-size:14px;text-decoration:none}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
 .bar>div{height:100%;background:var(--flag)}
 label{font-size:14px;color:var(--muted)}
@@ -138,13 +140,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       var b=document.createElement('button');
       b.type='button';b.className='day'+(i===dow?' today':'');
       b.setAttribute('aria-pressed',on?'true':'false');
-      b.innerHTML='<span class="box">'+(on?'✓':'')+'</span><span><span class="dn">'+p.d+' '+dt.getDate()+(i===dow?' · hoy':'')+'</span><br><span class="dt">'+esc(p.t)+'</span><br><span class="dd">'+esc(p.x)+(p.l?' <a href="'+p.l+'">'+esc(p.lt)+'</a>':'')+'</span></span>';
+      b.innerHTML='<span class="box">'+(on?'✓':'')+'</span><span><span class="dn">'+p.d+' '+dt.getDate()+(i===dow?' · hoy':'')+'</span><br><span class="dt">'+esc(p.t)+'</span><br><span class="dd">'+esc(p.x)+'</span></span>';
       b.addEventListener('click',function(e){
         if(e.target.tagName==='A')return;
         if(s.done[k])delete s.done[k];else s.done[k]=1;
         save();renderAll();
       });
-      list.appendChild(b);
+      var row=document.createElement('div');row.className='dayrow';row.appendChild(b);
+      if(p.l){var a=document.createElement('a');a.href=p.l;a.className='daylink';a.textContent=p.lt+' →';row.appendChild(a);}
+      list.appendChild(row);
     });
     document.getElementById('semana-t').textContent='Esta semana: '+hechos+' de 7 sesiones';
     document.getElementById('barra').style.width=Math.round(hechos/7*100)+'%';

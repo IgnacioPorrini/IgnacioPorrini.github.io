@@ -125,7 +125,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 
   <details class="card">
     <summary>2. Sistemas de coordenadas</summary>
-    <div class="tbl"><table>
+    <div class="tbl" tabindex="0"><table>
       <tr><th>Sistema</th><th>Referencia</th><th>Coordenadas</th></tr>
       <tr><td>Geográficas</td><td>Ecuador y Greenwich</td><td>Latitud φ, longitud λ</td></tr>
       <tr><td>Horizontales (locales)</td><td>Horizonte del observador</td><td>Altura h y acimut Z (en navegación, desde el N y en sentido horario)</td></tr>
@@ -505,7 +505,7 @@ function calcPM(){const {y,m,d}=leerFecha('pm-f');const t0=num('pm-t0'),lat0=con
   ['18',`Declinación (${(r.sunAlN?r.dec<=0:r.dec>=0)?'nombres iguales, se suma':'nombres distintos, se resta'})`,latS(r.dec)+(isNaN(andec)?' *':'')],
   ['19','Latitud','<b>'+latS(r.lat)+'</b>','res'],
   ['20','Longitud (latitud cortando el rumbo)',r.lon!=null?'<b>'+lonS(r.lon)+'</b>':(Math.abs(Math.cos(rv*Math.PI/180))<=0.08?'rumbo casi E-W: use la estimada':'la latitud queda detrás de la asumida: revise'),'res']);}
- let h=`<div class="tbl"><table><tr><th>N.º</th><th>Concepto</th><th style="text-align:right">Valor</th></tr>${rows.map(x=>`<tr class="${x[3]||''}"><td class="i">${x[0]}</td><td>${x[1]}</td><td class="n">${x[2]}</td></tr>`).join('')}</table></div>`;
+ let h=`<div class="tbl" tabindex="0"><table><tr><th>N.º</th><th>Concepto</th><th style="text-align:right">Valor</th></tr>${rows.map(x=>`<tr class="${x[3]||''}"><td class="i">${x[0]}</td><td>${x[1]}</td><td class="n">${x[2]}</td></tr>`).join('')}</table></div>`;
  if(hayObs&&r.vReal!=null)h+=`<p class="note">Distancia real desde la posición asumida: ${r.distReal.toFixed(1)} M · velocidad real: ${r.vReal.toFixed(1)} nudos.</p>`;
  if(hayObs&&Math.abs((r.lat-r.est.lat)*60)>20)h+=`<p class="warnbox">La latitud obtenida difiere ${Math.abs((r.lat-r.est.lat)*60).toFixed(0)}′ de la estimada. Revise Hi, la declinación y los nombres.</p>`;
  if(!hayObs)h+='<p class="note">Cargue la altura del sextante para obtener la latitud (casillas 8 a 20).</p>';
@@ -531,7 +531,7 @@ function calcRecta(){const {y,m,d}=leerFecha('rc-f');const t=num('rc-t'),lat=con
  if(!isNaN(g))a.gha=g; if(!isNaN(dd))a.dec=dd;
  if(isNaN(a.gha)||isNaN(a.dec)){out.innerHTML='<p class="note">Para «Otro», cargue AHG y declinación del Almanaque.</p>';return}
  const r0=recta(lat,lon,a.gha,a.dec,0);
- let h=`<div class="tbl"><table>
+ let h=`<div class="tbl" tabindex="0"><table>
  ${a.aries!=null?`<tr><td>AHG de Aries</td><td class="n">${fmtA(a.aries)}</td></tr><tr><td>AS (${a.nombre})</td><td class="n">${fmtA(a.sha)}</td></tr>`:''}
  <tr><td>AHG ${a.nombre}${isNaN(g)?' *':''}</td><td class="n">${fmtA(a.gha)}</td></tr>
  <tr><td>AHL = AHG ${lon<0?'− λW':'+ λE'}</td><td class="n">${fmtA(r0.lha)}</td></tr>
@@ -554,7 +554,7 @@ $('rc-add').addEventListener('click',()=>{if(!ultima){$('rc-out').insertAdjacent
 $('rc-clear').addEventListener('click',()=>{rectas=[];store.set('rectas',rectas);dibujarFix()});
 function dibujarFix(){const L=$('fx-list'),S=$('fx-svg'),O=$('fx-out');
  if(!rectas.length){L.innerHTML='<p class="note">Todavía no hay rectas. Calcule una y toque «Agregar recta».</p>';S.innerHTML='';O.innerHTML='';return}
- L.innerHTML=`<div class="tbl"><table><tr><th>Astro</th><th>Zn</th><th>Δh</th><th></th></tr>${rectas.map((r,i)=>`<tr><td>${r.nombre}</td><td class="n">${r.zn.toFixed(0)}°</td><td class="n">${Math.abs(r.dh).toFixed(1)}′ ${r.dh>=0?'H':'D'}</td><td><button class="ghost" style="min-height:32px;padding:2px 10px" data-del="${i}" aria-label="Quitar">×</button></td></tr>`).join('')}</table></div>`;
+ L.innerHTML=`<div class="tbl" tabindex="0"><table><tr><th>Astro</th><th>Zn</th><th>Δh</th><th></th></tr>${rectas.map((r,i)=>`<tr><td>${r.nombre}</td><td class="n">${r.zn.toFixed(0)}°</td><td class="n">${Math.abs(r.dh).toFixed(1)}′ ${r.dh>=0?'H':'D'}</td><td><button class="ghost" style="min-height:32px;padding:2px 10px" data-del="${i}" aria-label="Quitar">×</button></td></tr>`).join('')}</table></div>`;
  L.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{rectas.splice(+b.dataset.del,1);store.set('rectas',rectas);dibujarFix()});
  const ref=rectas[0],k=60*Math.cos(ref.lat*Math.PI/180);const fx=situacion(rectas);
  const pts=[];rectas.forEach(r=>{const px=(r.lon-ref.lon)*k,py=(r.lat-ref.lat)*60;pts.push([px,py]);const nx=Math.sin(r.zn*Math.PI/180),ny=Math.cos(r.zn*Math.PI/180);pts.push([px+nx*r.dh,py+ny*r.dh]);r._p=[px,py,nx,ny]});
@@ -580,7 +580,7 @@ function calcPlan(){const {y,m,d}=leerFecha('pl-f');const lat=conNombre('pl-lat'
  if(isNaN(lat)||isNaN(lon)){out.innerHTML='<p class="note">Cargue una posición estimada.</p>';return}
  const tarde=plMomento==='tarde';const pm=pasoGw(y,m,d)-lon/15;
  const civ=horaAltSol(y,m,d,lat,lon,-6,tarde),nau=horaAltSol(y,m,d,lat,lon,-12,tarde),puesta=horaAltSol(y,m,d,lat,lon,-0.83,tarde);
- let h=`<div class="tbl"><table><tr><th>Momento</th><th style="text-align:right">TMG</th><th style="text-align:right">Uruguay</th></tr>
+ let h=`<div class="tbl" tabindex="0"><table><tr><th>Momento</th><th style="text-align:right">TMG</th><th style="text-align:right">Uruguay</th></tr>
  <tr><td>Pasaje meridiano del Sol</td><td class="n">${fmtH(pm,false)}</td><td class="n">${fmtH(pm-3,false)}</td></tr>
  <tr><td>${tarde?'Puesta':'Salida'} del Sol</td><td class="n">${puesta!=null?fmtH(puesta,false):'—'}</td><td class="n">${puesta!=null?fmtH(puesta-3,false):'—'}</td></tr>
  <tr><td>Crepúsculo civil (Sol a −6°)</td><td class="n">${civ!=null?fmtH(civ,false):'—'}</td><td class="n">${civ!=null?fmtH(civ-3,false):'—'}</td></tr>
@@ -592,7 +592,7 @@ function calcPlan(){const {y,m,d}=leerFecha('pl-f');const lat=conNombre('pl-lat'
  h+=`<p>Hora sugerida para observar: <b>${fmtH(t,false)} TMG</b> (${fmtH(t-3,false)} en Uruguay), a mitad de camino entre los dos crepúsculos.</p>`;
  if(!best)h+='<p class="warnbox">A esa hora no hay tres estrellas de la lista entre 20° y 60°. Pruebe el otro crepúsculo o use las de la tabla.</p>';
  if(best)h+=`<div class="card" style="background:var(--buoy-bg)"><h3>Tres estrellas sugeridas</h3><p>${best.set.map(s=>`<b>${s.n}</b> (${s.alt.toFixed(0)}°, Zn ${s.zn.toFixed(0)}°)`).join(' · ')}</p></div>`;
- h+=`<div class="tbl"><table><tr><th>Estrella</th><th>Mag</th><th style="text-align:right">Altura</th><th style="text-align:right">Zn</th><th style="text-align:right">AS</th><th style="text-align:right">Dec</th></tr>${est.sort((a,b)=>a.zn-b.zn).map(s=>`<tr><td>${s.n}</td><td class="n">${s.mag.toFixed(1)}</td><td class="n">${s.alt.toFixed(0)}°</td><td class="n">${s.zn.toFixed(0)}°</td><td class="n">${fmtA(s.sha)}</td><td class="n">${latS(s.dec)}</td></tr>`).join('')}</table></div>
+ h+=`<div class="tbl" tabindex="0"><table><tr><th>Estrella</th><th>Mag</th><th style="text-align:right">Altura</th><th style="text-align:right">Zn</th><th style="text-align:right">AS</th><th style="text-align:right">Dec</th></tr>${est.sort((a,b)=>a.zn-b.zn).map(s=>`<tr><td>${s.n}</td><td class="n">${s.mag.toFixed(1)}</td><td class="n">${s.alt.toFixed(0)}°</td><td class="n">${s.zn.toFixed(0)}°</td><td class="n">${fmtA(s.sha)}</td><td class="n">${latS(s.dec)}</td></tr>`).join('')}</table></div>
  <p class="note">Solo estrellas entre 20° y 60° de altura. La terna busca acimutes cerca de 120° entre sí y las más brillantes. AS y Dec son aproximados (±1′): para el cálculo use el Almanaque.</p>`;
  out.innerHTML=h;}
 ['pl-f','pl-lat','pl-latN','pl-lon','pl-lonN'].forEach(id=>{$(id).addEventListener('input',calcPlan);$(id).addEventListener('change',calcPlan)});

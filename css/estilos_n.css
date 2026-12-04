@@ -59,7 +59,7 @@ p {
 
 /* Clases de utilidad */
 .text-accent { color: var(--accent) !important; }
-.bg-accent { background-color: var(--primary); color: white; }
+.bg-accent { background-color: #17803f; color: white; } /* verde más oscuro: contraste AA con texto blanco */
 .bg-darker { background-color: var(--bg-darker); }
 .bg-black { background-color: var(--bg-black); }
 .text-muted-light { color: #aaa; }
@@ -129,7 +129,8 @@ header.scrolled .logo-brand {
 }
 
 .btn-cta {
-    background-color: var(--primary);
+    background-color: #17803f; /* contraste AA con texto blanco */
+    color: #fff;
     border: none;
     border-radius: 50px;
     padding: 0.5rem 1.5rem;
@@ -137,7 +138,8 @@ header.scrolled .logo-brand {
 }
 
 .btn-cta:hover {
-    background-color: var(--accent);
+    background-color: #0f7a3b;
+    color: #fff;
     transform: translateY(-2px);
 }
 
@@ -227,14 +229,14 @@ header.scrolled .logo-brand {
    5. CONTACTO
    ========================================= */
 .btn-whatsapp {
-    background-color: #25D366;
+    background-color: #11823f; /* verde WhatsApp oscurecido: contraste AA */
     color: white;
     border: none;
     font-weight: 600;
 }
 
 .btn-whatsapp:hover {
-    background-color: #1ebc57;
+    background-color: #0f7a3b;
     color: white;
 }
 
