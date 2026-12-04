@@ -202,7 +202,7 @@ if(['cielo','repaso','quiz','beaufort'].includes(location.hash.slice(1)))documen
 const BF=[[0,0,1,'Calma','Espejo'],[1,1,3,'Ventolina','Rizos sin espuma'],[2,4,6,'Flojito','Olitas cortas, crestas que no rompen'],[3,7,10,'Flojo','Crestas que empiezan a romper, algún borrego'],[4,11,16,'Bonancible','Olas más largas, borregos frecuentes'],[5,17,21,'Fresquito','Olas moderadas, muchos borregos, algo de rocío'],[6,22,27,'Fresco','Olas grandes, crestas de espuma blanca por todos lados'],[7,28,33,'Frescachón','El mar se amontona, la espuma se alinea con el viento'],[8,34,40,'Temporal','Olas altas, rompientes con torbellinos de espuma'],[9,41,47,'Temporal fuerte','Densas franjas de espuma, el rocío reduce la visibilidad'],[10,48,55,'Temporal duro','Mar blanco, olas muy altas con crestas largas'],[11,56,63,'Temporal muy duro','Olas excepcionalmente altas'],[12,64,999,'Huracán','Aire lleno de espuma, mar completamente blanco']];
 const bft=kn=>{for(const b of BF)if(kn<b[2]+0.5)return b;return BF[12]};
 $('#btab').innerHTML=BF.map(b=>`<tr><td class="n"><b>${b[0]}</b></td><td>${b[0]===12?'64 o más':b[1]+'–'+b[2]}</td><td>${b[3]}</td><td>${b[4]}</td></tr>`).join('');
-function conv(){const k=Math.max(0,parseFloat($('#kn').value)||0);const b=bft(k);$('#conv').textContent=`Fuerza ${b[0]} · ${b[3]}`;$('#convs').textContent=`${k} nudos = ${(k*1.852).toFixed(0)} km/h = ${(k*0.5144).toFixed(1)} m/s. ${b[4]}.`}
+function conv(){const k=Math.max(0,parseFloat($('#kn').value)||0);const b=bft(k);$('#conv').textContent=`Fuerza ${b[0]} · ${b[3]}`;$('#convs').textContent=`${k} nudos = ${(k*1.852).toFixed(0)} km/h = ${(k*0.5144).toFixed(1).replace('.',',')} m/s. ${b[4]}.`}
 $('#kn').addEventListener('input',conv);conv();
 
 // ---------- Datos en vivo ----------
@@ -211,20 +211,21 @@ const PTS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','O
 const card=d=>PTS[Math.round(((d%360)+360)%360/22.5)%16];
 const arrow=d=>`<span class="arrow" style="transform:rotate(${(d+180)%360}deg)" aria-hidden="true">↑</span>`;
 const sector=d=>{d=((d%360)+360)%360;if(d>=337.5||d<22.5)return'N';if(d<67.5)return'NE';if(d<112.5)return'E';if(d<157.5)return'SE';if(d<202.5)return'S';if(d<247.5)return'SO';if(d<292.5)return'O';return'NO'};
+const nf=(x,d=1)=>x.toFixed(d).replace('.',',');
 const angDiff=(a,b)=>{let x=((b-a)%360+540)%360-180;return x};
 function interpretar(w,m){const L=[];const H=w.hourly,i=w.idx;
  const kn=w.current.wind_speed_10m,g=w.current.wind_gusts_10m,dir=w.current.wind_direction_10m,b=bft(kn),bg=bft(g);
- L.push({t:`Viento ${sector(dir)} (${card(dir)}) de ${Math.round(kn)} nudos: fuerza ${b[0]}, ${b[3].toLowerCase()}. ${b[4]}.`});
+ L.push({t:`Viento del ${card(dir)} de ${Math.round(kn)} nudos: fuerza ${b[0]}, ${b[3].toLowerCase()}. ${b[4]}.`});
  if(g>=kn*1.5&&g-kn>=8)L.push({t:`Viento racheado: las ráfagas llegan a ${Math.round(g)} nudos, ${Math.round(g-kn)} más que el medio. Tome rizos pensando en la ráfaga, no en el promedio.`,w:1});
  if(bg[0]>=8)L.push({t:`Ráfagas de fuerza ${bg[0]}: nivel de aviso de temporal (34 a 40 nudos) en la escala que usa INUMET.`,w:1});
  else if(bg[0]>=7)L.push({t:`Ráfagas de fuerza 7: nivel de aviso de viento fuerte (28 a 33 nudos) en la escala que usa INUMET.`,w:1});
  const p=H.pressure_msl[i],p3=H.pressure_msl[i-3];
  if(p!=null&&p3!=null){const dp=p-p3;
-  let tx=`Presión ${p.toFixed(0)} hPa, ${dp>=0?'subió':'bajó'} ${Math.abs(dp).toFixed(1)} hPa en las últimas 3 horas`;
+  let tx=Math.abs(dp)<0.5?`Presión ${p.toFixed(0)} hPa, sin cambios en las últimas 3 horas`:`Presión ${p.toFixed(0)} hPa, ${dp>=0?'subió':'bajó'} ${nf(Math.abs(dp))} hPa en las últimas 3 horas`;
   if(dp<=-6)L.push({t:tx+': caída fuerte. Es señal de un sistema que se acerca rápido; espere aumento y cambio del viento.',w:1});
   else if(dp<=-3)L.push({t:tx+': caída marcada. Atención a la evolución del tiempo en las próximas horas.',w:1});
   else if(dp>=3)L.push({t:tx+': subida marcada. Suele seguir al pasaje de un frente; el viento puede estar rotando y refrescando.'});
-  else L.push({t:tx+(Math.abs(dp)<1?': estable.':'.')});
+  else L.push({t:tx+(Math.abs(dp)<0.5?'.':Math.abs(dp)<1?': estable.':'.')});
   const s=sector(dir);
   if(['N','NO','NE'].includes(s)&&dp<=-1.5)L.push({t:'Viento del norte con presión en baja: es el patrón típico antes de un frente frío. Vigile el cielo al suroeste por si el viento rota de golpe al SO (pampero).',w:1});
  }
@@ -235,9 +236,9 @@ function interpretar(w,m){const L=[];const H=w.hourly,i=w.idx;
  let se=0;for(let k=i;k<i+12&&k<H.wind_direction_10m.length;k++){const s=sector(H.wind_direction_10m[k]);if(['SE','E','S'].includes(s)&&H.wind_speed_10m[k]>=17)se++}
  if(se>=8)L.push({t:'Viento del sector este al sur, de 17 nudos o más, sostenido durante horas: condiciones de sudestada. En el Río de la Plata sube el nivel del agua y la ola se hace corta y empinada.',w:1});
  if(m&&m.current){const c=m.current;
-  if(c.wave_height!=null){let t=`Ola significativa de ${c.wave_height.toFixed(1)} m`+(c.wave_period?` con período de ${c.wave_period.toFixed(0)} s`:'')+'.';
+  if(c.wave_height!=null){let t=`Ola significativa de ${nf(c.wave_height)} m`+(c.wave_period?` con período de ${c.wave_period.toFixed(0)} s`:'')+'.';
    if(c.wave_period&&c.wave_period<6)t+=' Período corto: es mar de viento, corto y empinado, típico del Río de la Plata.';else if(c.wave_period>=9)t+=' Período largo: hay mar de fondo que viene de lejos.';
-   t+=` Las olas más grandes pueden acercarse al doble (${(c.wave_height*1.8).toFixed(1)} m).`;L.push({t})}
+   t+=` Las olas más grandes pueden acercarse al doble (${nf(c.wave_height*1.8)} m).`;L.push({t})}
   if(c.sea_surface_temperature!=null)L.push({t:`Agua a ${c.sea_surface_temperature.toFixed(0)} °C. ${c.sea_surface_temperature<15?'Agua fría: con una caída al agua el tiempo útil se acorta. Use el chaleco y abríguese en capas.':'Igual use el chaleco: el chaleco se lleva puesto, no guardado.'}`});
  }
  return L}
@@ -253,14 +254,14 @@ async function cargar(){const [nom,la,lo,mla,mlo]=LUG[$('#lugar').value];store.s
    if(g&&g.current&&g.current.wave_height!=null){Object.assign(m.current,{wave_height:g.current.wave_height,wave_period:g.current.wave_period,wave_direction:g.current.wave_direction})}
    else{const b=await J(`https://marine-api.open-meteo.com/v1/marine?latitude=${mla}&longitude=${mlo}&current=wave_height,wave_direction,wave_period&timezone=America%2FMontevideo&forecast_days=1`);if(b&&b.current){Object.assign(m.current,{wave_height:b.current.wave_height,wave_period:b.current.wave_period,wave_direction:b.current.wave_direction});OLAS='combinación automática de Open-Meteo (GFS Wave sin dato en este punto)'}}}
   const now=w.current.time.slice(0,13);w.idx=Math.max(3,w.hourly.time.findIndex(t=>t.slice(0,13)===now));
-  pintar(w,m,nom)}catch(e){$('#kpis').innerHTML='<p class="note">No se pudieron cargar los datos. Revise la conexión e intente de nuevo. Mientras tanto, el repaso y el quiz funcionan igual.</p>'}}
+  pintar(w,m,nom)}catch(e){$('#kpis').innerHTML='<p class="note">No se pudieron cargar los datos. Revise la conexión e intente de nuevo. Mientras tanto, el repaso y el quiz funcionan igual.</p>';$('#lectura').innerHTML='<h3>Lectura del día</h3><p class="note">Sin datos por ahora. Pruebe de nuevo en unos minutos o elija otro lugar.</p>'}}
 function pintar(w,m,nom){const c=w.current,b=bft(c.wind_speed_10m),H=w.hourly,i=w.idx;
  const dp=(H.pressure_msl[i]!=null&&H.pressure_msl[i-3]!=null)?H.pressure_msl[i]-H.pressure_msl[i-3]:null;
  const k=[];
  k.push(`<div class="kpi"><small>Viento</small><span class="v">${arrow(c.wind_direction_10m)} ${Math.round(c.wind_speed_10m)} kn</span><span class="s">${card(c.wind_direction_10m)} · fuerza ${b[0]} · ráfaga ${Math.round(c.wind_gusts_10m)} kn</span></div>`);
- k.push(`<div class="kpi"><small>Presión</small><span class="v">${c.pressure_msl.toFixed(0)} hPa</span><span class="s">${dp==null?'':(dp>=0?'▲ ':'▼ ')+Math.abs(dp).toFixed(1)+' hPa en 3 h'}</span></div>`);
+ k.push(`<div class="kpi"><small>Presión</small><span class="v">${c.pressure_msl.toFixed(0)} hPa</span><span class="s">${dp==null?'':Math.abs(dp)<0.5?'Estable en 3 h':(dp>=0?'▲ ':'▼ ')+nf(Math.abs(dp))+' hPa en 3 h'}</span></div>`);
  if(m&&m.current){const mc=m.current;
-  k.push(`<div class="kpi"><small>Olas</small><span class="v">${mc.wave_height!=null?mc.wave_height.toFixed(1)+' m':'—'}</span><span class="s">${mc.wave_period?mc.wave_period.toFixed(0)+' s':''}${mc.wave_direction!=null?' · de '+card(mc.wave_direction):''}</span></div>`);
+  k.push(`<div class="kpi"><small>Olas</small><span class="v">${mc.wave_height!=null?nf(mc.wave_height)+' m':'—'}</span><span class="s">${mc.wave_period?mc.wave_period.toFixed(0)+' s':''}${mc.wave_direction!=null?' · de '+card(mc.wave_direction):''}</span></div>`);
   let niv='';const sl=m.hourly&&m.hourly.sea_level_height_msl;if(sl){const j=m.hourly.time.findIndex(t=>t.slice(0,13)===c.time.slice(0,13));if(j>2&&sl[j]!=null&&sl[j-3]!=null)niv=(sl[j]-sl[j-3]>=0?'subiendo':'bajando')}
   k.push(`<div class="kpi"><small>Agua</small><span class="v">${mc.sea_surface_temperature!=null?mc.sea_surface_temperature.toFixed(0)+' °C':'—'}</span><span class="s">${niv?'Nivel (modelo) '+niv:''}</span></div>`)}
  else k.push(`<div class="kpi"><small>Aire</small><span class="v">${c.temperature_2m.toFixed(0)} °C</span><span class="s">Nubosidad ${c.cloud_cover}%</span></div>`);
