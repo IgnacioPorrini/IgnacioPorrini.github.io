@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Quiz y juegos de táctica y estrategia de regata: reglas, roladas y regata de larga distancia.">
 <link rel="icon" href="favicon.ico">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.back{font:600 14px "Source Sans 3",system-ui,sans-serif;color:var(--sea);text-decoration:none}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.back{font:600 14px "Source Sans 3",system-ui,sans-serif;color:var(--sea);text-decoration:none;display:inline-block;padding:8px 0}</style>
 <link rel="canonical" href="https://ignacioporrini.github.io/tactica-a-bordo.html">
 <title>Táctica a bordo | Ignacio Porrini</title>
 <meta name="twitter:card" content="summary">
@@ -112,7 +112,7 @@ ol.plan{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 <body>
 
 <div class="wrap">
-  <a class="back" href="nautica.html">← Volver a Náutica</a>
+  <a class="back" href="apps/" data-volver>← Apps náuticas</a>
   <header>
     <div class="eyebrow">Entrenamiento de regata · 5 minutos al día</div>
     <h1>Táctica <span>a bordo</span></h1>
@@ -274,5 +274,6 @@ function endFast(){stopFast();const best=store.get("tab_fast_best",0),rec=fast.s
 
 renderCats();startQuiz();
 </script>
+<script src="js/volver.js" defer></script>
 </body>
 </html>

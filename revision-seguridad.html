@@ -40,7 +40,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
 .wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.back{font:600 14px var(--body);color:var(--sea);text-decoration:none}
+.back{font:600 14px var(--body);color:var(--sea);text-decoration:none;display:inline-block;padding:8px 0}
 header{display:flex;flex-direction:column;gap:4px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
 h1{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1;margin:0;color:var(--sea);text-wrap:balance}
@@ -92,7 +92,7 @@ footer a{color:var(--sea)}
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="nautica.html">← Volver a Náutica</a>
+  <a class="back" href="apps/" data-volver>← Apps náuticas</a>
   <header>
     <p class="eyebrow">Seguridad · veleros pequeños</p>
     <h1>Revisión de <span>seguridad</span></h1>
@@ -102,7 +102,7 @@ footer a{color:var(--sea)}
   <section class="panel" aria-labelledby="barco-l">
     <label id="barco-l" for="barco">Barco que está revisando</label>
     <input type="text" id="barco" placeholder="Nombre del barco" autocomplete="off">
-    <div class="chips" id="guardados" aria-label="Revisiones guardadas en este celular"></div>
+    <div class="chips" id="guardados" role="group" aria-label="Revisiones guardadas en este celular"></div>
     <div class="counts" aria-live="polite">
       <div class="count ok"><b id="c-ok">0</b><span>OK</span></div>
       <div class="count bad"><b id="c-bad">0</b><span>Falta</span></div>
@@ -129,7 +129,7 @@ footer a{color:var(--sea)}
   <footer>
     <p><b>Origen de cada punto.</b> <span class="src P">Prefectura</span>: elementos que pide la Prefectura Nacional Naval (Disposición Marítima 165 y cuestionario del Brevet). <span class="src">Clase Micro</span>: lo que exige el reglamento de la clase Micro a los microtoners. <span class="src">Recomendado</span>: práctica de navegantes con experiencia.</p>
     <p>La lista es una guía de revisión y no reemplaza la inspección de Prefectura. Las cantidades exigidas dependen de la zona de navegación: confírmelas en la Prefectura de su puerto. Las revisiones quedan guardadas solo en este celular.</p>
-    <p>Para preparar el examen: <a href="cuestionario-brevet.html">Cuestionario Brevet</a> · <a href="nautica.html">Navegante Escuela Itinerante</a>.</p>
+    <p>Para preparar el examen: <a href="cuestionario-brevet.html">Cuestionario Brevet</a> · <a href="curso-brevet.html">curso de Brevet de Navegante Escuela Itinerante</a>.</p>
   </footer>
 </div>
 
@@ -187,5 +187,6 @@ $("#nueva").onclick=e=>{if(!confirmar){confirmar=true;e.target.textContent="Toqu
   confirmar=false;const r=rev();r.marcas={};r.fecha=new Date().toISOString().slice(0,10);guardar();e.target.textContent="Empezar una revisión nueva";e.target.classList.remove("warn");dibujar()};
 dibujar();
 </script>
+<script src="js/volver.js" defer></script>
 </body>
 </html>

@@ -43,7 +43,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
 .wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.back{font:600 14px var(--body);color:var(--sea);text-decoration:none}
+.back{font:600 14px var(--body);color:var(--sea);text-decoration:none;display:inline-block;padding:8px 0}
 header{display:flex;flex-direction:column;gap:4px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
 h1{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1;margin:0;color:var(--sea);text-wrap:balance}
@@ -105,7 +105,7 @@ footer a{color:var(--sea)}
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="nautica.html">← Volver a Náutica</a>
+  <a class="back" href="apps/" data-volver>← Apps náuticas</a>
   <header>
     <p class="eyebrow">Brevet B, C y D · Prefectura</p>
     <h1>Cuestionario <span>Brevet</span></h1>
@@ -132,7 +132,7 @@ footer a{color:var(--sea)}
 
   <footer>
     <p>Fuente: Cuestionario para la obtención de Permiso para Patronear Embarcaciones Deportivas, categorías B, C y D, Prefectura de Trouville (Prefectura Nacional Naval). Como respuesta correcta figura siempre la del cuestionario, porque es la que se pide en el examen. Donde el reglamento internacional vigente dice otra cosa, va una nota aparte.</p>
-    <p>Las respuestas incorrectas de cada pregunta son de práctica y no forman parte del cuestionario oficial. Clases para preparar el examen: <a href="nautica.html">Navegante Escuela Itinerante</a>.</p>
+    <p>Las respuestas incorrectas de cada pregunta son de práctica y no forman parte del cuestionario oficial. Clases para preparar el examen: <a href="curso-brevet.html">curso de Brevet de Navegante Escuela Itinerante</a>.</p>
     <p>Esta app no es de Prefectura ni de ningún organismo oficial: es material de estudio hecho por Ignacio Porrini, instructor de vela. <a href="privacidad-apps.html">Privacidad</a>.</p>
     <p id="instalar" hidden><button class="ghost" id="btn-instalar" type="button">Instalar la app en este teléfono</button></p>
   </footer>
@@ -325,5 +325,6 @@ let promptInstalar = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); promptInstalar = e; $("#instalar").hidden = false; });
 $("#btn-instalar").onclick = async () => { if (!promptInstalar) return; promptInstalar.prompt(); await promptInstalar.userChoice; promptInstalar = null; $("#instalar").hidden = true; };
 </script>
+<script src="js/volver.js" defer></script>
 </body>
 </html>

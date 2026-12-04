@@ -204,8 +204,8 @@ h2 {
     min-height: 44px;
 }
 .btn:disabled { opacity: .55; cursor: default; }
-.btn-prim { background: var(--coral); color: #fff; }
-.btn-prim:hover:not(:disabled) { background: var(--coral-osc); }
+.btn-prim { background: var(--coral-osc); color: #fff; }
+.btn-prim:hover:not(:disabled) { background: #a8381f; }
 .btn-wa { background: var(--wa); color: #fff; }
 .btn-wa:hover { background: var(--wa-osc); }
 .btn-sec { background: #fff; border-color: var(--linea); color: var(--tinta); }
