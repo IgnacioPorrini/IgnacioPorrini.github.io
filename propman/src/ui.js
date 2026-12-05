@@ -453,7 +453,7 @@ function renderVencimientos() {
         if (!Number.isFinite(pct) || pct <= -100 || pct > 100) { alert('Escribí un porcentaje válido, por ejemplo 4,8.'); return; }
         const nuevo = vencimientosLib.montoAjustado(tramo.monto, pct, tramo.moneda);
         const periodo = data.todayISO().slice(0, 7);
-        if (!confirm(`Nuevo alquiler desde ${periodo}: ${data.formatMonto(nuevo, tramo.moneda)} (${pct} %).\n\n¿Lo agrego como nuevo tramo?`)) return;
+        if (!confirm(`Nuevo alquiler desde ${periodo}: ${data.formatMonto(nuevo, tramo.moneda)} (${String(pct).replace('.', ',')} %).\n\n¿Lo agrego como nuevo tramo?`)) return;
         prop.historialAlquiler = [...(prop.historialAlquiler || []), { desde: periodo, monto: nuevo, moneda: tramo.moneda, indice: tramo.indice || '' }];
         storage.setProperties(list);
         renderVencimientos();
