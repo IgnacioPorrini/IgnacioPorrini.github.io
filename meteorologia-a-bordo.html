@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.ico">
+<link rel="manifest" href="/apps/meteorologia/manifest.webmanifest">
+<meta name="theme-color" content="#0F4C6E">
+<link rel="apple-touch-icon" href="/apps/meteorologia/apple-180.png">
 <title>Meteorología a bordo · Ignacio Porrini</title>
 <meta name="description" content="Meteorología, climatología y oceanografía para navegar en el Río de la Plata y la costa uruguaya: quiz, Beaufort y viento, presión y olas en vivo.">
 <link rel="canonical" href="https://ignacioporrini.github.io/meteorologia-a-bordo.html">
@@ -342,5 +345,6 @@ document.querySelector('[data-tab="cielo"]').addEventListener('click',cielo);
 if(location.hash==='#cielo')cielo();
 </script>
 <script src="js/volver.js" defer></script>
+<script src="/js/instalar.js" data-sw="/sw-meteorologia.js" data-scope="/meteorologia-a-bordo.html" data-nombre="Meteorología a bordo" defer></script>
 </body>
 </html>

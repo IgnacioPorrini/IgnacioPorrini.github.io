@@ -1,0 +1,37 @@
+{
+  "id": "/revision-seguridad.html",
+  "name": "Revisión de seguridad",
+  "short_name": "Seguridad",
+  "description": "Lista de seguridad para veleros pequeños: orza, flotación, remos, fondeo, chalecos, señales y papeles.",
+  "lang": "es-UY",
+  "start_url": "/revision-seguridad.html?fuente=app",
+  "scope": "/revision-seguridad.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDF2F5",
+  "theme_color": "#0F4C6E",
+  "categories": [
+    "education",
+    "sports"
+  ],
+  "icons": [
+    {
+      "src": "/apps/seguridad/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/seguridad/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/seguridad/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

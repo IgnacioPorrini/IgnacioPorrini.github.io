@@ -1,0 +1,37 @@
+{
+  "id": "/estadistica-a-bordo.html",
+  "name": "Estadística a bordo",
+  "short_name": "Estadística",
+  "description": "Práctica de estadística con datos de viento, olas, lluvia y temperatura del mar.",
+  "lang": "es-UY",
+  "start_url": "/estadistica-a-bordo.html?fuente=app",
+  "scope": "/estadistica-a-bordo.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDF2F5",
+  "theme_color": "#0F4C6E",
+  "categories": [
+    "education",
+    "sports"
+  ],
+  "icons": [
+    {
+      "src": "/apps/estadistica/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/estadistica/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/estadistica/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

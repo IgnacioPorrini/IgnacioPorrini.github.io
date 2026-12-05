@@ -1,0 +1,37 @@
+{
+  "id": "/meteorologia-a-bordo.html",
+  "name": "Meteorología a bordo",
+  "short_name": "Meteo",
+  "description": "Viento, presión, olas y marea para navegar en el Río de la Plata, con repaso, quiz y escala Beaufort.",
+  "lang": "es-UY",
+  "start_url": "/meteorologia-a-bordo.html?fuente=app",
+  "scope": "/meteorologia-a-bordo.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDF2F5",
+  "theme_color": "#0F4C6E",
+  "categories": [
+    "education",
+    "sports"
+  ],
+  "icons": [
+    {
+      "src": "/apps/meteorologia/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/meteorologia/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/meteorologia/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
