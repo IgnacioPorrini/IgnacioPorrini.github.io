@@ -29,7 +29,7 @@ var COLUMNAS = [
   'id', 'creada', 'actualizada', 'visible', 'estado',
   'fecha', 'hora_salida', 'hora_regreso', 'puerto', 'embarcacion',
   'lugares', 'nivel', 'aporte', 'descripcion', 'patron', 'whatsapp',
-  'codigo_hash'
+  'codigo_hash', 'evento_id'
 ];
 var PUBLICAS = [
   'id', 'estado', 'fecha', 'hora_salida', 'hora_regreso', 'puerto',
@@ -59,6 +59,8 @@ function configurar() {
 /* ---------- entradas de la aplicación web ---------- */
 
 function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.aprobar) return aprobarDesdeMail(p.aprobar, p.t);
   return responder(listar());
 }
 
@@ -257,4 +259,180 @@ function hoyISO() {
 
 function responder(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- calendario "Embarcate · salidas" ----------
+ *
+ * Cada hora se revisa el calendario. Cada evento de las próximas 3 semanas
+ * se vuelve una salida en BORRADOR (visible = NO) y llega un mail con el
+ * botón "Publicar". Nada se publica sin ese visto bueno.
+ *
+ * En la descripción del evento se pueden poner estas líneas (todas opcionales):
+ *   lugares: 2
+ *   puerto: Puerto del Buceo
+ *   barco: Casimiro
+ *   nivel: sin-experiencia | algo | experiencia
+ *   aporte: Gastos compartidos
+ * El resto del texto queda como descripción de la salida.
+ * Si el evento se mueve, la salida se actualiza; si se borra, queda cancelada.
+ * Un evento con "#privado" en la descripción se ignora.
+ *
+ * Una sola vez: elegir configurarCalendario y tocar Ejecutar.
+ */
+
+var CAL_NOMBRE = 'Embarcate · salidas';
+var DIAS_ADELANTE = 21;
+
+function configurarCalendario() {
+  var props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('PATRON')) props.setProperty('PATRON', 'Ignacio');
+  if (!props.getProperty('WHATSAPP')) props.setProperty('WHATSAPP', '59899348110');
+  if (!props.getProperty('SECRETO')) props.setProperty('SECRETO', Utilities.getUuid());
+  calendario();
+  asegurarEncabezados();
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'sincronizarCalendario') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('sincronizarCalendario').timeBased().everyHours(1).create();
+  sincronizarCalendario();
+}
+
+function calendario() {
+  var cals = CalendarApp.getCalendarsByName(CAL_NOMBRE);
+  if (cals.length) return cals[0];
+  var c = CalendarApp.createCalendar(CAL_NOMBRE, {
+    summary: 'Salidas para ofrecer en Embarcate. Cada evento llega como borrador para aprobar.',
+    timeZone: 'America/Montevideo'
+  });
+  return c;
+}
+
+function asegurarEncabezados() {
+  var h = hoja();
+  var actuales = h.getRange(1, 1, 1, COLUMNAS.length).getValues()[0];
+  if (actuales.join('|') !== COLUMNAS.join('|')) {
+    h.getRange(1, 1, 1, COLUMNAS.length).setValues([COLUMNAS]).setFontWeight('bold');
+  }
+}
+
+function sincronizarCalendario() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return;
+  try {
+    asegurarEncabezados();
+    var props = PropertiesService.getScriptProperties();
+    var desde = new Date();
+    var hasta = new Date(desde.getTime() + DIAS_ADELANTE * 86400000);
+    var eventos = calendario().getEvents(desde, hasta);
+    var porEvento = {};
+    filas().forEach(function (s) { if (s.evento_id) porEvento[s.evento_id] = s; });
+    var vistos = {};
+    eventos.forEach(function (ev) {
+      var desc = ev.getDescription() || '';
+      if (/#privado/i.test(desc)) return;
+      var clave = ev.isRecurringEvent() ? ev.getId() + '@' + Utilities.formatDate(ev.getStartTime(), 'America/Montevideo', 'yyyy-MM-dd') : ev.getId();
+      vistos[clave] = true;
+      var datos = desdeEvento(ev, props);
+      var actual = porEvento[clave];
+      if (!actual) {
+        var codigo = nuevoCodigo();
+        var ahora = new Date().toISOString();
+        datos.id = Utilities.getUuid().slice(0, 8);
+        datos.creada = ahora;
+        datos.actualizada = ahora;
+        datos.visible = 'NO';
+        datos.estado = 'abierta';
+        datos.codigo_hash = hash(codigo);
+        datos.evento_id = clave;
+        hoja().appendRow(COLUMNAS.map(function (c) { return String(datos[c] == null ? '' : datos[c]); }));
+        avisarBorrador(datos, codigo);
+      } else {
+        var cambio = false;
+        ['fecha', 'hora_salida', 'hora_regreso', 'puerto', 'embarcacion', 'lugares', 'nivel', 'aporte', 'descripcion'].forEach(function (c) {
+          if (String(actual[c]) !== String(datos[c])) { actual[c] = datos[c]; cambio = true; }
+        });
+        if (cambio) { actual.actualizada = new Date().toISOString(); escribirFila(actual._fila, actual); }
+      }
+    });
+    // Eventos borrados: la salida queda cancelada.
+    var hoy = hoyISO();
+    Object.keys(porEvento).forEach(function (clave) {
+      var s = porEvento[clave];
+      if (!vistos[clave] && s.fecha >= hoy && s.estado !== 'cancelada') {
+        s.estado = 'cancelada';
+        s.actualizada = new Date().toISOString();
+        escribirFila(s._fila, s);
+      }
+    });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function desdeEvento(ev, props) {
+  var tz = 'America/Montevideo';
+  var desc = ev.getDescription() || '';
+  var campos = {};
+  var resto = [];
+  desc.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').split(/\n/).forEach(function (linea) {
+    var m = linea.match(/^\s*(lugares|puerto|barco|nivel|aporte)\s*:\s*(.+)$/i);
+    if (m) campos[m[1].toLowerCase()] = m[2].trim();
+    else if (linea.trim() && !/#embarcate/i.test(linea)) resto.push(linea.trim());
+  });
+  var lugares = parseInt(campos.lugares, 10);
+  var nivel = (campos.nivel || '').toLowerCase();
+  return {
+    fecha: Utilities.formatDate(ev.getStartTime(), tz, 'yyyy-MM-dd'),
+    hora_salida: Utilities.formatDate(ev.getStartTime(), tz, 'HH:mm'),
+    hora_regreso: Utilities.formatDate(ev.getEndTime(), tz, 'HH:mm'),
+    puerto: texto(campos.puerto || ev.getLocation() || 'A confirmar', MAX_LARGO.puerto),
+    embarcacion: texto(campos.barco || ev.getTitle(), MAX_LARGO.embarcacion),
+    lugares: String(lugares >= 1 && lugares <= 20 ? lugares : 1),
+    nivel: NIVELES.indexOf(nivel) >= 0 ? nivel : 'sin-experiencia',
+    aporte: texto(campos.aporte || '', MAX_LARGO.aporte),
+    descripcion: texto(resto.join(' '), MAX_LARGO.descripcion),
+    patron: props.getProperty('PATRON') || 'Ignacio',
+    whatsapp: props.getProperty('WHATSAPP') || ''
+  };
+}
+
+function tokenAprobar(id) {
+  var secreto = PropertiesService.getScriptProperties().getProperty('SECRETO') || '';
+  return hash('aprobar:' + id + ':' + secreto).slice(0, 24);
+}
+
+function avisarBorrador(s, codigo) {
+  var url = ScriptApp.getService().getUrl();
+  var link = url ? url + '?aprobar=' + encodeURIComponent(s.id) + '&t=' + tokenAprobar(s.id) : '';
+  var cuerpo =
+    'Hay una salida nueva en el calendario "' + CAL_NOMBRE + '". Quedó en borrador: no se ve en Embarcate hasta que la apruebe.\n\n' +
+    'Fecha: ' + s.fecha + ', de ' + s.hora_salida + ' a ' + s.hora_regreso + '\n' +
+    'Barco: ' + s.embarcacion + '\n' +
+    'Puerto: ' + s.puerto + '\n' +
+    'Lugares: ' + s.lugares + ' · Nivel: ' + s.nivel + (s.aporte ? ' · Aporte: ' + s.aporte : '') + '\n' +
+    (s.descripcion ? 'Descripción: ' + s.descripcion + '\n' : '') +
+    '\n' + (link ? 'Para publicarla, toque este enlace:\n' + link + '\n\n' : 'Para publicarla, ponga SI en la columna "visible" de la planilla.\n\n') +
+    'Si no la quiere publicar, no haga nada.\n' +
+    'Salida número ' + s.id + ', código de edición ' + codigo + ' (para cambiarla desde la web, en "Mi salida").';
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Embarcate: salida en borrador para aprobar (' + s.fecha + ')', cuerpo);
+}
+
+function aprobarDesdeMail(id, token) {
+  var html = function (msg) {
+    return HtmlService.createHtmlOutput('<meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<div style="font:18px system-ui;padding:24px;max-width:480px">' + msg + '</div>').setTitle('Embarcate');
+  };
+  id = String(id || '').trim();
+  if (!id || String(token || '') !== tokenAprobar(id)) return html('El enlace no es válido.');
+  var lista = filas();
+  for (var i = 0; i < lista.length; i++) {
+    if (lista[i].id === id) {
+      lista[i].visible = 'SI';
+      lista[i].actualizada = new Date().toISOString();
+      escribirFila(lista[i]._fila, lista[i]);
+      return html('Listo: la salida del ' + lista[i].fecha + ' ya se ve en Embarcate.<br><br>' +
+        '<a href="https://ignacioporrini.github.io/sailmatch/">Ver Embarcate</a>');
+    }
+  }
+  return html('No se encontró esa salida.');
 }

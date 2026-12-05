@@ -50,3 +50,21 @@ Después de editar el código en Apps Script: **Implementar → Gestionar implem
 - **Sumarse:** el botón "Quiero sumarme" abre WhatsApp con el patrón y un mensaje ya escrito.
 - **Anti-bots:** un campo oculto que solo completan los bots y un tope de 20 envíos por minuto.
 - El número de WhatsApp del patrón es público en la salida (se avisa en el formulario).
+
+## Salidas desde el calendario "Embarcate · salidas"
+
+Cada hora el script revisa ese calendario de Google. Cada evento de las próximas 3 semanas se vuelve una salida en **borrador** (no se ve en la web) y llega un mail con un enlace **Publicar**. Nada sale sin ese visto bueno.
+
+En la descripción del evento se pueden poner estas líneas (todas opcionales):
+
+```
+lugares: 2
+puerto: Puerto del Buceo
+barco: Casimiro
+nivel: sin-experiencia | algo | experiencia
+aporte: Gastos compartidos
+```
+
+El resto del texto queda como descripción. Si el evento se mueve, la salida se actualiza; si se borra, queda cancelada. Un evento con `#privado` se ignora.
+
+**Puesta en marcha (una vez):** pegar el `Codigo.gs` nuevo, guardar, elegir `configurarCalendario` y tocar **Ejecutar** (pide permisos de Calendario y Gmail; crea el calendario si no existe). Después **Implementar → Gestionar implementaciones → lápiz → Nueva versión → Implementar**, para que funcione el enlace Publicar.
