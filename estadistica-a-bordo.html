@@ -7,6 +7,9 @@
 <meta name="googlebot" content="noindex, nofollow">
 <link rel="icon" href="favicon.ico">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="manifest" href="/apps/estadistica/manifest.webmanifest">
+<meta name="theme-color" content="#0F4C6E">
+<link rel="apple-touch-icon" href="/apps/estadistica/apple-180.png">
 <title>Estadística a bordo</title>
 <meta name="description" content="Práctica de Introducción a la Estadística con datos de viento, olas, lluvia y temperatura del mar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -290,5 +293,6 @@ $('facts').innerHTML=FACTS.map(f=>`<article class="fact"><span class="num">${f.n
 show(store.get('eab-tab','quiz'));
 </script>
 <script src="js/volver.js" defer></script>
+<script src="/js/instalar.js" data-sw="/sw-estadistica.js" data-scope="/estadistica-a-bordo.html" data-nombre="Estadística a bordo" defer></script>
 </body>
 </html>

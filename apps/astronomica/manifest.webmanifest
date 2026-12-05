@@ -1,0 +1,37 @@
+{
+  "id": "/navegacion-astronomica-a-bordo.html",
+  "name": "Navegación astronómica a bordo",
+  "short_name": "Astronómica",
+  "description": "Navegación astronómica para el Brevet A: pasaje meridiano, recta de altura y situación por tres estrellas.",
+  "lang": "es-UY",
+  "start_url": "/navegacion-astronomica-a-bordo.html?fuente=app",
+  "scope": "/navegacion-astronomica-a-bordo.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDF2F5",
+  "theme_color": "#0F4C6E",
+  "categories": [
+    "education",
+    "sports"
+  ],
+  "icons": [
+    {
+      "src": "/apps/astronomica/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/astronomica/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/astronomica/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

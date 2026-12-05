@@ -9,6 +9,9 @@
 <meta property="og:description" content="Apuntes, planilla de pasaje meridiano, recta de altura, tres estrellas y práctica de ángulos horarios, desde el celular.">
 <meta property="og:url" content="https://ignacioporrini.github.io/navegacion-astronomica-a-bordo.html">
 <meta property="og:type" content="website">
+<link rel="manifest" href="/apps/astronomica/manifest.webmanifest">
+<meta name="theme-color" content="#0F4C6E">
+<link rel="apple-touch-icon" href="/apps/astronomica/apple-180.png">
 <title>Navegación astronómica a bordo · Ignacio Porrini</title>
 <meta name="description" content="Navegación astronómica para el Brevet A: esfera celeste, ángulos horarios, pasaje meridiano, recta de altura, situación por tres estrellas y crepúsculos.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -628,4 +631,5 @@ persist([...pmIds,...rcIds,'pl-lat','pl-latN','pl-lon','pl-lonN','ah-ag','ah-as'
 calcAngulos();calcPM();calcRecta();dibujarFix();calcPlan();nuevo();
 if(sc.tot)$('pr-score').textContent=`Aciertos: ${sc.ok} de ${sc.tot} · racha: ${sc.racha}`;
 }</script><script src="js/volver.js" defer></script>
+<script src="/js/instalar.js" data-sw="/sw-astronomica.js" data-scope="/navegacion-astronomica-a-bordo.html" data-nombre="Navegación astronómica a bordo" defer></script>
 </body></html>

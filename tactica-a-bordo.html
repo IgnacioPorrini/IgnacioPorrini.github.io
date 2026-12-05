@@ -7,6 +7,9 @@
 <link rel="icon" href="favicon.ico">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.back{font:600 14px "Source Sans 3",system-ui,sans-serif;color:var(--sea);text-decoration:none;display:inline-block;padding:8px 0}</style>
 <link rel="canonical" href="https://ignacioporrini.github.io/tactica-a-bordo.html">
+<link rel="manifest" href="/apps/tactica/manifest.webmanifest">
+<meta name="theme-color" content="#0F4C6E">
+<link rel="apple-touch-icon" href="/apps/tactica/apple-180.png">
 <title>Táctica a bordo | Ignacio Porrini</title>
 <meta name="twitter:card" content="summary">
 <meta property="og:title" content="Táctica a bordo — quiz y juegos de regata">
@@ -275,5 +278,6 @@ function endFast(){stopFast();const best=store.get("tab_fast_best",0),rec=fast.s
 renderCats();startQuiz();
 </script>
 <script src="js/volver.js" defer></script>
+<script src="/js/instalar.js" data-sw="/sw-tactica.js" data-scope="/tactica-a-bordo.html" data-nombre="Táctica a bordo" defer></script>
 </body>
 </html>
