@@ -12,7 +12,7 @@
 
     <meta property="og:title" content="Origami | Ignacio Porrini">
     <meta property="og:description" content="Papel que toma forma: beneficios de la papiroflexia, tipos de pliegue y 5 niveles de aprendizaje para todas las edades.">
-    <meta property="og:image" content="https://ignacioporrini.github.io/img/foto-perfil-ignacio.jpg">
+    <meta property="og:image" content="https://ignacioporrini.github.io/img/origami/grulla-en-caja.jpg">
     <meta property="og:url" content="https://ignacioporrini.github.io/origami.html">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
@@ -88,12 +88,96 @@
             justify-content: center;
         }
 
-        .ori-gallery-placeholder {
-            border: 1px dashed rgba(255, 255, 255, 0.15);
+        .ori-galeria {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .ori-destacada {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .ori-galeria a {
+            position: relative;
+            display: block;
+            aspect-ratio: 1;
+            overflow: hidden;
             border-radius: 12px;
-            padding: 2.5rem 1.5rem;
-            text-align: center;
-            color: #888;
+        }
+
+        .ori-galeria a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .ori-galeria img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ori-galeria span {
+            position: absolute;
+            inset: auto 0 0;
+            padding: 2rem 0.75rem 0.6rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.25;
+        }
+
+        .ori-visor {
+            max-width: min(94vw, 82vh);
+            padding: 0;
+            border: 0;
+            border-radius: 12px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .ori-visor::backdrop {
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .ori-visor img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .ori-visor div {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.6rem 0.6rem 0.6rem 1rem;
+        }
+
+        .ori-visor p {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .ori-visor button {
+            min-height: 44px;
+            padding: 0 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: none;
+            color: #fff;
+        }
+
+        @media (min-width: 768px) {
+            .ori-galeria {
+                grid-template-columns: repeat(4, 1fr);
+            }
         }
     </style>
 </head>
@@ -268,14 +352,69 @@
         <section class="section-padding">
             <div class="container">
                 <h2 class="section-title mb-4">Mis proyectos</h2>
-                <div class="row g-4">
-                    <div class="col-12">
-                        <div class="ori-gallery-placeholder">
-                            <i class="fas fa-images fa-2x mb-3 d-block"></i>
-                            Muy pronto voy a sumar acá fotos de las figuras que fui plegando. ¡Vuelve por aquí!
-                        </div>
-                    </div>
-                </div>
+                <p class="text-muted-light mb-4">Algunas de las figuras que fui plegando. Tocá una foto para verla en grande.</p>
+                <ul class="ori-galeria">
+                    <li class="ori-destacada">
+                        <a href="img/origami/grulla-en-caja.jpg">
+                            <img src="img/origami/grulla-en-caja-mini.jpg" width="800" height="800" loading="lazy" alt="Una grulla de papel rosa dentro de una caja de papel amarillo, junto a flores naturales">
+                            <span>Grulla en su caja, con flores</span>
+                        </a>
+                    </li>
+                    <li class="ori-destacada">
+                        <a href="img/origami/dragon-blanco.jpg">
+                            <img src="img/origami/dragon-blanco-mini.jpg" width="800" height="800" loading="lazy" alt="Un dragón de papel blanco con las alas abiertas y la cola en alto">
+                            <span>Dragón</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="img/origami/dragon-verde.jpg">
+                            <img src="img/origami/dragon-verde-mini.jpg" width="500" height="500" loading="lazy" alt="Un dragón de papel verde con un ala desplegada, junto a una figura de papel madera">
+                            <span>Dragón verde</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="img/origami/perro.jpg">
+                            <img src="img/origami/perro-mini.jpg" width="500" height="500" loading="lazy" alt="Un perro grande sentado, plegado en papel madera, junto a un dragón verde">
+                            <span>Perro</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="img/origami/sapo.jpg">
+                            <img src="img/origami/sapo-mini.jpg" width="500" height="500" loading="lazy" alt="Un sapo plegado en papel rayado, visto de costado sobre una mesa blanca">
+                            <span>Sapo</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="img/origami/gato.jpg">
+                            <img src="img/origami/gato-mini.jpg" width="500" height="500" loading="lazy" alt="Un gato de papel blanco con la cola en alto, parado en un estante delante de unos libros">
+                            <span>Gato</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="img/origami/corazon.jpg">
+                            <img src="img/origami/corazon-mini.jpg" width="500" height="500" loading="lazy" alt="Un corazón plegado en papel rayado, sostenido con dos dedos">
+                            <span>Corazón</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="img/origami/chancho.jpg">
+                            <img src="img/origami/chancho-mini.jpg" width="500" height="500" loading="lazy" alt="Un chancho de papel madera sobre una mesa, delante de un bombón envuelto">
+                            <span>Chancho</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="img/origami/san-antonios.jpg">
+                            <img src="img/origami/san-antonios-mini.jpg" width="500" height="500" loading="lazy" alt="Dos san antonios (mariquitas) de papel rosa fuerte sobre una mesa de madera">
+                            <span>San Antonios</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="img/origami/tortuga.jpg">
+                            <img src="img/origami/tortuga-mini.jpg" width="500" height="500" loading="lazy" alt="Una tortuga de papel, con la cabeza a lunares y el caparazón rojo y rosa">
+                            <span>Tortuga</span>
+                        </a>
+                    </li>
+                </ul>
             </div>
         </section>
 
@@ -335,6 +474,30 @@
             <small>© 2026 Ignacio Porrini. Todos los derechos reservados.</small>
         </div>
     </footer>
+
+    <dialog class="ori-visor" aria-label="Foto en grande">
+        <img src="data:," alt="" width="1200" height="1200">
+        <div><p></p><button type="button">Cerrar</button></div>
+    </dialog>
+    <script>
+        (function () {
+            var visor = document.querySelector('.ori-visor');
+            if (!visor || !visor.showModal) return;
+            var foto = visor.querySelector('img');
+            document.querySelector('.ori-galeria').addEventListener('click', function (e) {
+                var a = e.target.closest('a');
+                if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+                e.preventDefault();
+                foto.src = a.href;
+                foto.alt = a.querySelector('img').alt;
+                visor.querySelector('p').textContent = a.querySelector('span').textContent;
+                visor.showModal();
+            });
+            visor.addEventListener('click', function (e) {
+                if (e.target === visor || e.target.closest('button')) visor.close();
+            });
+        })();
+    </script>
 
 </body>
 </html>
