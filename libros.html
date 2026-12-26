@@ -97,16 +97,56 @@
             background: #111;
         }
 
-        .lib-cover-empty {
+        .lib-cover-tipo {
             width: 100%;
             aspect-ratio: 3 / 4;
-            border-radius: 8px;
+            border-radius: 4px 8px 8px 4px;
             margin-bottom: 1rem;
+            padding: 1rem 0.9rem 0.9rem 1.2rem;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at center, rgba(37, 211, 153, 0.1) 0%, rgba(18, 18, 18, 1) 100%);
-            border: 1px solid rgba(255,255,255,0.05);
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            color: #fff;
+            box-shadow: inset 7px 0 0 rgba(0,0,0,0.22);
+        }
+
+        .lib-cover-titulo {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            line-height: 1.2;
+            overflow-wrap: break-word;
+        }
+
+        .lib-cover-autor { font-size: 0.78rem; }
+
+        .lib-c0 { background: #1d4e6b; }
+        .lib-c1 { background: #7a3b2e; }
+        .lib-c2 { background: #2f5d46; }
+        .lib-c3 { background: #5a3f6e; }
+        .lib-c4 { background: #7a5a1c; }
+        .lib-c5 { background: #3d4a63; }
+
+        .lib-generos { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .lib-generos:empty { display: none; }
+
+        .lib-genero {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #ccc;
+            border-radius: 999px;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.85rem;
+        }
+
+        .lib-genero.active { border-color: var(--accent); color: var(--accent); }
+
+        @media (max-width: 575px) {
+            .lib-card { padding: 0.75rem; }
+            .lib-cover-tipo { padding: 0.75rem 0.6rem 0.6rem 0.95rem; }
+            .lib-cover-titulo { font-size: 0.92rem; }
+            .lib-cover-autor { font-size: 0.7rem; }
         }
 
         .lib-price {
@@ -168,11 +208,11 @@
                 <div class="row g-3 align-items-center mb-4">
                     <div class="col-12 col-md-6">
                         <div class="lib-tabs" role="tablist">
-                            <button class="lib-tab active" data-tab="venta" role="tab" aria-selected="true">
-                                <i class="fas fa-tag me-1"></i> En venta
+                            <button class="lib-tab active" data-tab="prestamo" role="tab" aria-selected="true">
+                                <i class="fas fa-book-open me-1"></i> Para préstamo <span data-cant="prestamo"></span>
                             </button>
-                            <button class="lib-tab" data-tab="prestamo" role="tab" aria-selected="false">
-                                <i class="fas fa-book-open me-1"></i> Biblioteca de préstamo
+                            <button class="lib-tab" data-tab="venta" role="tab" aria-selected="false">
+                                <i class="fas fa-tag me-1"></i> En venta <span data-cant="venta"></span>
                             </button>
                         </div>
                     </div>
@@ -183,7 +223,8 @@
                 </div>
 
                 <p id="lib-intro" class="text-muted-light small mb-4"></p>
-                <div id="lib-lista" class="row g-4">
+                <div id="lib-generos" class="lib-generos mb-4" role="group" aria-label="Filtrar por género"></div>
+                <div id="lib-lista" class="row g-3 g-md-4">
                     <div class="col-12"><div class="lib-status"><i class="fas fa-spinner fa-spin me-2"></i>Cargando libros…</div></div>
                 </div>
             </div>
@@ -218,16 +259,46 @@
         var SHEET_ID = '1P17dWLakwi95PFCF_ZPszykJBorFZokt16IXWeJ4jaM';
         var WHATSAPP = '59899348110';
 
-        var datos = { venta: null, prestamo: null };
-        var errores = { venta: false, prestamo: false };
-        var tabActual = 'venta';
+        // Copia del catálogo (26/12/2026): se muestra si la planilla no responde o no está compartida.
+        // Cuando la planilla es pública, manda siempre la planilla.
+        var RESPALDO = {
+            venta: [
+                {"ID": "V001", "Titulo": "El mito de Sísifo", "Autor": "Albert Camus", "Editorial": "Lucemar", "Stock": "1"},
+                {"ID": "V002", "Titulo": "El libro tibetano de la vida y de la muerte", "Autor": "Sogyal Rimpoché", "Editorial": "Urano", "Stock": "1"},
+                {"ID": "V003", "Titulo": "La muerte del comendador", "Autor": "Haruki Murakami", "Editorial": "Tusquets", "Stock": "1", "Descripcion": "La novela se publicó en dos tomos; este ejemplar es uno solo. Consulte cuál es."}
+            ],
+            prestamo: [
+                {"ID": "P003", "Titulo": "El principito", "Autor": "Antoine de Saint-Exupéry", "Genero": "Infantil", "Disponible": "SI"},
+                {"ID": "P004", "Titulo": "El miedo a la libertad", "Autor": "Erich Fromm", "Genero": "Ensayo", "Disponible": "SI"},
+                {"ID": "P005", "Titulo": "Per un'ora di nuoto (en italiano)", "Autor": "Laura Salvai", "Genero": "", "Disponible": "SI"},
+                {"ID": "P007", "Titulo": "La ciudad como construcción colectiva", "Autor": "Mañana Labs", "Genero": "Urbanismo", "Disponible": "SI"},
+                {"ID": "P008", "Titulo": "Pelos de un gato muerto", "Autor": "Joaquín Idoyaga", "Genero": "", "Disponible": "SI"},
+                {"ID": "P009", "Titulo": "Los nudos sin enredos", "Autor": "Panxo Pi-Suñer", "Genero": "Náutica", "Disponible": "SI"},
+                {"ID": "P010", "Titulo": "Papá Goriot", "Autor": "Honoré de Balzac", "Genero": "Novela", "Disponible": "SI"},
+                {"ID": "P011", "Titulo": "Llego y te cuento. Experiencias de ingreso a la universidad", "Autor": "Varios autores (concurso de escritura)", "Genero": "Relatos", "Disponible": "SI"},
+                {"ID": "P012", "Titulo": "El último lobo", "Autor": "László Krasznahorkai", "Genero": "Novela", "Disponible": "SI"},
+                {"ID": "P014", "Titulo": "Manejar su tiempo (Serie Pocket Mentor)", "Autor": "Harvard Business Press", "Genero": "Gestión", "Disponible": "SI"},
+                {"ID": "P015", "Titulo": "Diccionario marítimo cuadrilingüe", "Autor": "Jean-Luc Garnier", "Genero": "Náutica", "Disponible": "SI"},
+                {"ID": "P016", "Titulo": "Destroza este diario", "Autor": "Keri Smith", "Genero": "Creatividad", "Disponible": "SI"},
+                {"ID": "P017", "Titulo": "El colgajo", "Autor": "Philippe Lançon", "Genero": "Memorias", "Disponible": "SI"},
+                {"ID": "P018", "Titulo": "Lacan", "Autor": "Élisabeth Roudinesco", "Genero": "Biografía", "Disponible": "SI"},
+                {"ID": "P019", "Titulo": "La vejez", "Autor": "Simone de Beauvoir", "Genero": "Ensayo", "Disponible": "SI"},
+                {"ID": "P020", "Titulo": "The Catcher in the Rye (en inglés)", "Autor": "J. D. Salinger", "Genero": "Novela", "Disponible": "SI"},
+                {"ID": "P022", "Titulo": "Astronomía elemental", "Autor": "A. Feinstein", "Genero": "Ciencia", "Disponible": "SI"}
+            ]
+        };
+
+        var datos = { venta: RESPALDO.venta, prestamo: RESPALDO.prestamo };
+        var generoActual = '';
+        var tabActual = 'prestamo';
 
         var lista = document.getElementById('lib-lista');
         var intro = document.getElementById('lib-intro');
+        var generos = document.getElementById('lib-generos');
         var buscar = document.getElementById('lib-buscar');
 
         var textos = {
-            venta: 'Libros usados en buen estado. El precio está en pesos uruguayos.',
+            venta: 'Libros usados. Los precios están en pesos uruguayos; si no figura, consúltelo por WhatsApp.',
             prestamo: 'Libros de mi biblioteca que presto a conocidos. Si figura como prestado, puede reservarlo para cuando vuelva.'
         };
 
@@ -278,7 +349,12 @@
             if (foto) {
                 return '<img class="lib-cover" loading="lazy" src="' + esc(foto) + '" alt="Tapa de ' + esc(libro.Titulo) + '">';
             }
-            return '<div class="lib-cover-empty"><i class="fas fa-book fa-3x text-accent"></i></div>';
+            // Sin foto: tapa tipográfica, con un color fijo por género (o por título)
+            var clave = norm(libro.Genero || libro.Titulo), n = 0;
+            for (var i = 0; i < clave.length; i++) n = (n * 31 + clave.charCodeAt(i)) % 997;
+            return '<div class="lib-cover-tipo lib-c' + (n % 6) + '" aria-hidden="true">' +
+                '<span class="lib-cover-titulo">' + esc(libro.Titulo.replace(/\s*\(.*\)$/, '')) + '</span>' +
+                '<span class="lib-cover-autor">' + esc(libro.Autor) + '</span></div>';
         }
 
         function tarjetaVenta(l) {
@@ -296,13 +372,13 @@
                 : '<a class="btn btn-outline-light btn-sm lib-btn" target="_blank" rel="noopener" href="' +
                     esc(linkWhatsApp('Hola, ¿va a volver a tener "' + l.Titulo + '"?')) +
                     '">Avisarme si vuelve</a>';
-            return '<div class="col-12 col-sm-6 col-lg-4 col-xl-3"><article class="lib-card">' +
+            return '<div class="col-6 col-md-4 col-xl-3"><article class="lib-card">' +
                 portada(l) +
                 '<h3 class="h6 fw-bold mb-1">' + esc(l.Titulo) + '</h3>' +
                 '<p class="small text-muted-light mb-2">' + esc(l.Autor) + (l.Editorial ? ' · ' + esc(l.Editorial) : '') + '</p>' +
                 '<div class="mb-2">' + estado + disp + '</div>' +
                 (l.Descripcion ? '<p class="small mb-3">' + esc(l.Descripcion) + '</p>' : '') +
-                (precio ? '<div class="lib-price mb-3">$ ' + precio + '</div>' : '') +
+                (precio ? '<div class="lib-price mb-3">$ ' + precio + '</div>' : '<div class="small mb-3">Precio a consultar</div>') +
                 boton + '</article></div>';
         }
 
@@ -316,7 +392,7 @@
                     ? 'Hola, ¿me podrías prestar "' + l.Titulo + '"? (' + (l.ID || '') + ')'
                     : 'Hola, quisiera reservar "' + l.Titulo + '" para cuando lo devuelvan (' + (l.ID || '') + ')')) +
                 '">' + (libre ? '<i class="fab fa-whatsapp me-1"></i> Pedirlo prestado' : 'Reservarlo') + '</a>';
-            return '<div class="col-12 col-sm-6 col-lg-4 col-xl-3"><article class="lib-card">' +
+            return '<div class="col-6 col-md-4 col-xl-3"><article class="lib-card">' +
                 portada(l) +
                 '<h3 class="h6 fw-bold mb-1">' + esc(l.Titulo) + '</h3>' +
                 '<p class="small text-muted-light mb-2">' + esc(l.Autor) + '</p>' +
@@ -324,25 +400,31 @@
                 boton + '</article></div>';
         }
 
+        function pintarGeneros(filas) {
+            var hay = filas.map(function (l) { return l.Genero; })
+                .filter(function (g, i, a) { return g && a.indexOf(g) === i; }).sort();
+            if (hay.indexOf(generoActual) === -1) generoActual = '';
+            generos.innerHTML = hay.length < 2 ? '' : [''].concat(hay).map(function (g) {
+                var on = g === generoActual;
+                return '<button type="button" class="lib-genero' + (on ? ' active' : '') + '" aria-pressed="' + on +
+                    '" data-genero="' + esc(g) + '">' + (g ? esc(g) : 'Todos') + '</button>';
+            }).join('');
+        }
+
         function mostrar() {
             intro.textContent = textos[tabActual];
-            if (errores[tabActual]) {
-                lista.innerHTML = '<div class="col-12"><div class="lib-status">No pude cargar la lista en este momento. ' +
-                    'Escríbame por WhatsApp y le cuento qué libros hay.</div></div>';
-                return;
-            }
             var filas = datos[tabActual];
-            if (!filas) {
-                lista.innerHTML = '<div class="col-12"><div class="lib-status"><i class="fas fa-spinner fa-spin me-2"></i>Cargando libros…</div></div>';
-                return;
-            }
+            ['venta', 'prestamo'].forEach(function (k) {
+                document.querySelector('[data-cant="' + k + '"]').textContent = '(' + datos[k].length + ')';
+            });
+            pintarGeneros(filas);
             var q = norm(buscar.value);
             var vis = filas.filter(function (l) {
-                return !q || norm(l.Titulo + ' ' + l.Autor + ' ' + (l.Genero || '') + ' ' + (l.Editorial || '')).indexOf(q) !== -1;
+                return (!generoActual || l.Genero === generoActual) && (!q || norm(l.Titulo + ' ' + l.Autor + ' ' + (l.Genero || '') + ' ' + (l.Editorial || '')).indexOf(q) !== -1);
             });
             if (!vis.length) {
                 lista.innerHTML = '<div class="col-12"><div class="lib-status">' +
-                    (q ? 'No encontré libros con esa búsqueda.' : 'Todavía no hay libros cargados en esta sección.') + '</div></div>';
+                    (q || generoActual ? 'No encontré libros con esa búsqueda.' : 'Todavía no hay libros cargados en esta sección.') + '</div></div>';
                 return;
             }
             lista.innerHTML = vis.map(tabActual === 'venta' ? tarjetaVenta : tarjetaPrestamo).join('');
@@ -352,14 +434,10 @@
         function cargar(clave, hoja) {
             var cb = 'libCb_' + clave;
             var script = document.createElement('script');
-            var timer = setTimeout(function () { errores[clave] = true; mostrar(); }, 12000);
             window[cb] = function (resp) {
-                clearTimeout(timer);
                 var filas = aFilas(resp);
-                if (filas) { datos[clave] = filas; errores[clave] = false; } else { errores[clave] = true; }
-                mostrar();
+                if (filas) { datos[clave] = filas; mostrar(); }
             };
-            script.onerror = function () { clearTimeout(timer); errores[clave] = true; mostrar(); };
             script.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
                 '/gviz/tq?headers=1&sheet=' + encodeURIComponent(hoja) +
                 '&tqx=responseHandler:' + cb + '&_=' + Date.now();
@@ -369,6 +447,7 @@
         document.querySelectorAll('.lib-tab').forEach(function (b) {
             b.addEventListener('click', function () {
                 tabActual = b.getAttribute('data-tab');
+                generoActual = '';
                 document.querySelectorAll('.lib-tab').forEach(function (x) {
                     var on = x === b;
                     x.classList.toggle('active', on);
@@ -376,6 +455,12 @@
                 });
                 mostrar();
             });
+        });
+        generos.addEventListener('click', function (e) {
+            var b = e.target.closest('.lib-genero');
+            if (!b) return;
+            generoActual = b.getAttribute('data-genero');
+            mostrar();
         });
         buscar.addEventListener('input', mostrar);
 
