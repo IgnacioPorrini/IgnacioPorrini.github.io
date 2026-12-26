@@ -414,3 +414,9 @@ header.scrolled .logo-brand {
 
 /* Etiquetas largas: que bajen de línea en pantallas angostas */
 .badge { white-space: normal; line-height: 1.35; }
+
+/* Tarjeta de servicio en Desarrollo web (dic 2026) */
+.servicio-web { border: 1px solid rgba(37, 211, 153, 0.45); }
+.servicio-web:hover { transform: none; }
+.servicio-web .card-body { border-top: 0; }
+.servicio-web .btn { min-height: 44px; display: inline-flex; align-items: center; }
