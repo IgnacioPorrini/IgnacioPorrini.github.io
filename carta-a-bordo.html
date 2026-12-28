@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ignacioporrini.github.io/carta-a-bordo.html">
+<meta property="og:title" content="Carta a bordo · Ignacio Porrini">
+<meta property="og:description" content="Práctica de navegación en la carta para el Brevet B: coordenadas, rumbos verdadero, magnético y de compás, distancia, hora de llegada y simulacro. Gratis.">
+<meta property="og:url" content="https://ignacioporrini.github.io/carta-a-bordo.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ignacioporrini.github.io/apps/carta/icon-512.png">
 <link rel="icon" href="favicon.ico">
 <link rel="manifest" href="/apps/carta/manifest.webmanifest">
 <meta name="theme-color" content="#0E4F73">
 <link rel="apple-touch-icon" href="/apps/carta/apple-180.png">
-<title>Carta a bordo (prototipo) · Ignacio Porrini</title>
-<meta name="description" content="Práctica de navegación en la carta para el Brevet B: coordenadas, rumbos verdadero, magnético y de compás, distancia, hora de llegada y simulacro.">
+<title>Carta a bordo: práctica de cartas náuticas · Ignacio Porrini</title>
+<meta name="description" content="Práctica de navegación en la carta para el Brevet B: coordenadas, rumbos verdadero, magnético y de compás, distancia, hora de llegada y simulacro. Gratis.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 :root{
@@ -67,12 +72,22 @@ table.f td,table.f th{border-bottom:1px solid var(--line);padding:5px 4px;text-a
 .warn{border:1px solid var(--flag);color:#7a3d06;background:#FFF7EB;border-radius:10px;padding:10px 12px;font-size:14px}
 @media (min-width:900px){#mapwrap{height:60vh}}
 </style>
+<script>
+  // Estadísticas agregadas solo en la web; en la app instalada no se usan (ver privacidad-apps.html).
+  window.ES_APP = matchMedia("(display-mode: standalone)").matches || /[?&]fuente=app/.test(location.search) || document.referrer.startsWith("android-app://");
+  if (!window.ES_APP) {
+    const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=G-YZMZTJDH70"; document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", "G-YZMZTJDH70");
+  }
+</script>
 </head>
 <body>
 <header>
   <a href="apps/" data-volver style="font-weight:700;text-decoration:none;align-self:flex-start;padding:4px 0">← Apps náuticas</a>
   <p class="eyebrow">Brevet B · Navegación costera</p>
-  <h1>Carta a bordo <span class="proto">Prototipo</span></h1>
+  <h1>Carta a bordo <span class="proto">En prueba</span></h1>
 </header>
 
 <div id="mapwrap">
@@ -114,7 +129,7 @@ table.f td,table.f th{border-bottom:1px solid var(--line);padding:5px 4px;text-a
     </ul>
     <h2>Faros de la carta</h2>
     <div style="overflow-x:auto"><table class="f" id="tfaros"></table></div>
-    <div class="warn"><b>Prototipo para practicar, no para navegar.</b> La costa sale de la base pública GSHHS (simplificada) y el contorno de Isla de Lobos es aproximado. Las coordenadas y características de los faros son de una lista pública y están <b>pendientes de verificar con la Lista de Faros del SOHMA</b>. La declinación magnética es la calculada para 2027 con el Modelo Magnético Mundial (WMM2025); en el examen use siempre la que indica la carta.</div>
+    <div class="warn"><b>Para practicar, no para navegar.</b> No muestra profundidades, bancos ni peligros. La costa sale de la base pública GSHHS (simplificada) y el contorno de Isla de Lobos es aproximado. Los faros marcados con * todavía están <b>a confirmar con la Lista de Faros del SOHMA</b> y no se preguntan en el simulacro. La declinación magnética es la calculada para 2027 con el Modelo Magnético Mundial (WMM2025); en el examen use siempre la que indica la carta.</div>
   </section>
 
   <section id="p-coord" class="card" hidden>
@@ -159,13 +174,15 @@ const COSTA_E5=[[-5593417,-3494625,-5593462,-3494586,-5593462,-3494505,-5593000,
 "use strict";
 // ---------- Datos ----------
 const COSTA = COSTA_E5.map(r => { const a = []; for (let i = 0; i < r.length; i += 2) a.push([r[i] / 1e5, r[i + 1] / 1e5]); return a; });
-// Faros: coordenadas y características de una lista pública (Wikipedia, "List of lighthouses in Uruguay"). PENDIENTE: verificar con la Lista de Faros del SOHMA.
+// Faros: revisados el 28/12/2026. SOHMA (correcciones a la Lista de Faros, folletos 07/2021 y 01/2022): Cerro, Isla de Flores, Punta Negra, Gorriti, Piriápolis y La Panela.
+// Guía "Uruguay" de RCC Pilotage Foundation (2025): Punta del Este e Isla de Lobos. Punta Brava: lista de luces de la NGA.
+// conf:true = A CONFIRMAR: Sarandí (SOHMA dice roja a destellos; falta el período) y Yacht Club (4 s en una lista, 5 s en la guía RCC). No se preguntan.
 const FAROS = [
-  {id:"panela", n:"La Panela", lat:-34.915, lon:-56.448333, car:"Fl(4) 10s", desc:"Grupo de 4 destellos cada 10 s (color a confirmar)", alt:17, alc:8, preg:false},
+  {id:"panela", n:"La Panela", lat:-34.915, lon:-56.448333, car:"Fl(4) W 10s", desc:"Grupo de 4 destellos blancos cada 10 s", alt:17, alc:8, preg:false},
   {id:"cerro", n:"Cerro", lat:-34.888472, lon:-56.259917, car:"Fl(3) W 10s", desc:"Grupo de 3 destellos blancos cada 10 s", alt:148, alc:19, preg:true},
-  {id:"sarandi", n:"Escollera Sarandí", lat:-34.913389, lon:-56.22225, car:"Fl R 3s", desc:"Destello rojo cada 3 s", alt:22, alc:10, preg:true},
+  {id:"sarandi", n:"Escollera Sarandí", lat:-34.913389, lon:-56.22225, car:"Fl R 3s", desc:"Destello rojo cada 3 s", alt:22, alc:10, preg:false, conf:true},
   {id:"brava", n:"Punta Brava", lat:-34.935222, lon:-56.160583, car:"Al Fl WR 10s", desc:"Destellos alternados blanco y rojo, período 10 s", alt:21, alc:15, preg:true},
-  {id:"ycu", n:"Yacht Club (Buceo)", lat:-34.909889, lon:-56.130944, car:"Fl W 4s", desc:"Destello blanco cada 4 s", alt:40, alc:8, preg:true},
+  {id:"ycu", n:"Yacht Club (Buceo)", lat:-34.909889, lon:-56.130944, car:"Fl W 4s", desc:"Destello blanco cada 4 s", alt:40, alc:8, preg:false, conf:true},
   {id:"flores", n:"Isla de Flores", lat:-34.945917, lon:-55.932694, car:"Fl(2) W 16s", desc:"Grupo de 2 destellos blancos cada 16 s", alt:37, alc:19, preg:true},
   {id:"piria", n:"Escollera de Piriápolis", lat:-34.874222, lon:-55.282583, car:"Fl R 5s", desc:"Destello rojo cada 5 s", alt:10, alc:8, preg:true},
   {id:"negra", n:"Punta Negra", lat:-34.903722, lon:-55.260306, car:"Fl W 5s", desc:"Destello blanco cada 5 s", alt:17, alc:7, preg:true},
@@ -399,7 +416,7 @@ document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   tapHandler = null; hint.hidden = true;
 });
 document.getElementById("tfaros").innerHTML = "<tr><th>Faro</th><th>Posición</th><th>Característica</th><th>Alt. / alcance</th></tr>" +
-  FAROS.map(f => `<tr><td>${esc(f.n)}</td><td style="font-family:var(--mono);font-size:12px">${fLat(f.lat)}<br>${fLon(f.lon)}</td><td><b>${esc(f.car)}</b><br>${esc(f.desc)}</td><td>${f.alt} m · ${f.alc} mn</td></tr>`).join("");
+  FAROS.map(f => `<tr><td>${esc(f.n)}${f.conf ? " *" : ""}</td><td style="font-family:var(--mono);font-size:12px">${fLat(f.lat)}<br>${fLon(f.lon)}</td><td><b>${esc(f.car)}</b><br>${esc(f.desc)}</td><td>${f.alt} m · ${f.alc} mn</td></tr>`).join("");
 
 // ---------- Utilidades de corrección ----------
 function inLatLon(pref) {
