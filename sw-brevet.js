@@ -1,6 +1,7 @@
 // Service worker de la app Brevet: guarda la app para usarla sin conexión.
-const CACHE = "brevet-v1";
+const CACHE = "brevet-v2";
 const SHELL = [
+  "/js/opinar.js",
   "/cuestionario-brevet.html",
   "/cuestionario-brevet.html?fuente=app",
   "/apps/brevet/manifest.webmanifest",

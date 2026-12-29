@@ -1,6 +1,7 @@
 // Service worker de Navegación astronómica a bordo: guarda la app para usarla sin conexión.
-const CACHE = "astronomica-v1";
+const CACHE = "astronomica-v2";
 const SHELL = [
+  "/js/opinar.js",
   "/navegacion-astronomica-a-bordo.html",
   "/navegacion-astronomica-a-bordo.html?fuente=app",
   "/apps/astronomica/manifest.webmanifest",

@@ -1,6 +1,7 @@
 // Service worker de Carta a bordo: guarda la app para usarla sin conexión.
-const CACHE = "carta-v2";
+const CACHE = "carta-v3";
 const SHELL = [
+  "/js/opinar.js",
   "/carta-a-bordo.html",
   "/carta-a-bordo.html?fuente=app",
   "/apps/carta/manifest.webmanifest",

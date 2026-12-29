@@ -1,6 +1,7 @@
 // Service worker de Plan semanal de regata: guarda la app para usarla sin conexión.
-const CACHE = "regata-v1";
+const CACHE = "regata-v2";
 const SHELL = [
+  "/js/opinar.js",
   "/entrenamiento-regata.html",
   "/entrenamiento-regata.html?fuente=app",
   "/apps/regata/manifest.webmanifest",

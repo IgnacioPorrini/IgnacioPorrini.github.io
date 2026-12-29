@@ -1,6 +1,7 @@
 // Service worker de Entrenamiento a bordo: guarda la app para usarla sin conexión.
-const CACHE = "entrenamiento-v1";
+const CACHE = "entrenamiento-v2";
 const SHELL = [
+  "/js/opinar.js",
   "/entrenamiento-a-bordo.html",
   "/entrenamiento-a-bordo.html?fuente=app",
   "/apps/entrenamiento/manifest.webmanifest",

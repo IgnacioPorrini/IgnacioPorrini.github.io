@@ -1,6 +1,7 @@
 // Service worker de Táctica a bordo: guarda la app para usarla sin conexión.
-const CACHE = "tactica-v1";
+const CACHE = "tactica-v2";
 const SHELL = [
+  "/js/opinar.js",
   "/tactica-a-bordo.html",
   "/tactica-a-bordo.html?fuente=app",
   "/apps/tactica/manifest.webmanifest",

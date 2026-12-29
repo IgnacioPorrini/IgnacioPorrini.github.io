@@ -1,6 +1,7 @@
 // Service worker de Meteorología a bordo: guarda la app para usarla sin conexión.
-const CACHE = "meteorologia-v1";
+const CACHE = "meteorologia-v2";
 const SHELL = [
+  "/js/opinar.js",
   "/meteorologia-a-bordo.html",
   "/meteorologia-a-bordo.html?fuente=app",
   "/apps/meteorologia/manifest.webmanifest",

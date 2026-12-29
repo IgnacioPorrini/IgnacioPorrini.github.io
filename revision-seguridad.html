@@ -85,12 +85,15 @@ textarea{width:100%;font:14px/1.4 var(--mono);color:var(--ink);background:var(--
 footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 footer a{color:var(--sea)}
 </style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZMZTJDH70"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
-  gtag('js', new Date());
-  gtag('config', 'G-YZMZTJDH70');
+  // Estadísticas agregadas solo en la web; en la app instalada no se usan (ver privacidad-apps.html).
+  window.ES_APP = matchMedia("(display-mode: standalone)").matches || /[?&]fuente=app/.test(location.search) || document.referrer.startsWith("android-app://");
+  if (!window.ES_APP) {
+    const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=G-YZMZTJDH70"; document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", "G-YZMZTJDH70");
+  }
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HowTo","name":"Revisión de seguridad para veleros pequeños","url":"https://ignacioporrini.github.io/revision-seguridad.html","inLanguage":"es","description":"Lista de revisión de seguridad para microtoners y veleros pequeños antes de salir a navegar.","author":{"@type":"Person","name":"Ignacio Porrini","url":"https://ignacioporrini.github.io/"}}
@@ -195,5 +198,6 @@ dibujar();
 </script>
 <script src="js/volver.js" defer></script>
 <script src="/js/instalar.js" data-sw="/sw-seguridad.js" data-scope="/revision-seguridad.html" data-nombre="Revisión de seguridad" defer></script>
+<script src="/js/opinar.js" data-app="Revisión de seguridad" defer></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 // Service worker de Revisión de seguridad: guarda la app para usarla sin conexión.
-const CACHE = "seguridad-v1";
+const CACHE = "seguridad-v2";
 const SHELL = [
+  "/js/opinar.js",
   "/revision-seguridad.html",
   "/revision-seguridad.html?fuente=app",
   "/apps/seguridad/manifest.webmanifest",

@@ -1,6 +1,7 @@
 // Service worker de Estadística a bordo: guarda la app para usarla sin conexión.
-const CACHE = "estadistica-v1";
+const CACHE = "estadistica-v2";
 const SHELL = [
+  "/js/opinar.js",
   "/estadistica-a-bordo.html",
   "/estadistica-a-bordo.html?fuente=app",
   "/apps/estadistica/manifest.webmanifest",

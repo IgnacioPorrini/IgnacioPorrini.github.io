@@ -101,6 +101,16 @@ select{font:16px var(--body);color:var(--ink);background:var(--surface);border:1
 .strip div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-size:13px}
 .strip b{display:block;font:700 1.1rem var(--display)}
 </style>
+<script>
+  // Estadísticas agregadas solo en la web; en la app instalada no se usan (ver privacidad-apps.html).
+  window.ES_APP = matchMedia("(display-mode: standalone)").matches || /[?&]fuente=app/.test(location.search) || document.referrer.startsWith("android-app://");
+  if (!window.ES_APP) {
+    const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=G-YZMZTJDH70"; document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", "G-YZMZTJDH70");
+  }
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -352,5 +362,6 @@ if(location.hash==='#cielo')cielo();
 </script>
 <script src="js/volver.js" defer></script>
 <script src="/js/instalar.js" data-sw="/sw-meteorologia.js" data-scope="/meteorologia-a-bordo.html" data-nombre="Meteorología a bordo" defer></script>
+<script src="/js/opinar.js" data-app="Meteorología a bordo" defer></script>
 </body>
 </html>

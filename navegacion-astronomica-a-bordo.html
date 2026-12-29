@@ -91,6 +91,16 @@ svg{max-width:100%;height:auto;display:block}
 .ok{color:var(--buoy);font-weight:700}.bad{color:var(--flag);font-weight:700}
 footer{font-size:13px;color:var(--muted);text-align:center}
 </style>
+<script>
+  // Estadísticas agregadas solo en la web; en la app instalada no se usan (ver privacidad-apps.html).
+  window.ES_APP = matchMedia("(display-mode: standalone)").matches || /[?&]fuente=app/.test(location.search) || document.referrer.startsWith("android-app://");
+  if (!window.ES_APP) {
+    const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=G-YZMZTJDH70"; document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", "G-YZMZTJDH70");
+  }
+</script>
 </head>
 <body>
 <main class="wrap">
@@ -637,4 +647,5 @@ calcAngulos();calcPM();calcRecta();dibujarFix();calcPlan();nuevo();
 if(sc.tot)$('pr-score').textContent=`Aciertos: ${sc.ok} de ${sc.tot} · racha: ${sc.racha}`;
 }</script><script src="js/volver.js" defer></script>
 <script src="/js/instalar.js" data-sw="/sw-astronomica.js" data-scope="/navegacion-astronomica-a-bordo.html" data-nombre="Navegación astronómica a bordo" defer></script>
+<script src="/js/opinar.js" data-app="Navegación astronómica" defer></script>
 </body></html>

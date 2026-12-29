@@ -329,5 +329,6 @@ addEventListener("beforeinstallprompt", e => { e.preventDefault(); promptInstala
 $("#btn-instalar").onclick = async () => { if (!promptInstalar) return; promptInstalar.prompt(); await promptInstalar.userChoice; promptInstalar = null; $("#instalar").hidden = true; };
 </script>
 <script src="js/volver.js" defer></script>
+<script src="/js/opinar.js" data-app="Cuestionario Brevet" defer></script>
 </body>
 </html>
