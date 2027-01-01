@@ -77,13 +77,14 @@ footer{background:#0d3346;padding:10px max(12px,calc(50vw - 380px)) 12px;display
 #tim u{background:#ffd9a0;box-shadow:inset 0 -5px 0 #e0a566}
 .via em{position:absolute;top:0;bottom:0;width:34px;margin-left:-17px;background:#3fae8f99}
 .via::after{content:"";position:absolute;left:14px;right:14px;top:50%;height:2px;background:#ffffff33;z-index:0}.via u{z-index:1}
+#son{position:fixed;right:max(12px,calc(50vw - 380px));bottom:72px;width:min(340px,calc(100vw - 24px));display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:#0d3346;border:1px solid #ffffff40;border-radius:16px;box-shadow:0 8px 30px #0007;z-index:5}#son[hidden]{display:none}#son button{padding:8px 6px;font-size:15px;line-height:1.25;min-height:56px}#son span{display:block;font-weight:400;font-size:13px;opacity:.85}#son [aria-pressed=true]{background:#fff;color:#0d3346;border-color:#fff}
 #bot{display:grid;grid-template-columns:1fr 1.3fr 1fr 1fr;gap:7px}
 #bot button{padding:0 2px;font-size:14px;white-space:nowrap}
 </style>
 <footer><div id="con">
 <div class="ctl"><span>Timón <i id="tv">al medio</i></span><div class="via" id="tim" role="slider" tabindex="0" aria-label="Timón" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><u style="left:50%"></u></div></div>
 <div class="ctl"><span><b id="en" style="font-weight:600">Escota</b> <i id="ev"></i></span><div class="via" id="esc" role="slider" tabindex="0" aria-label="Escota: izquierda caza, derecha fila" aria-valuemin="0" aria-valuemax="90" aria-valuenow="60"><em id="ide" hidden></em><u style="left:60%"></u></div></div>
-</div><div id="bot"><button id="bm" type="button">Menú</button><button id="bt" type="button" aria-label="Velocidad del tiempo">Tiempo ×5</button><button id="bc" type="button" aria-pressed="false">Rueda</button><button id="bs" type="button" aria-pressed="false">Sonido</button></div></footer>
+</div><div id="bot"><button id="bm" type="button">Menú</button><button id="bt" type="button" aria-label="Velocidad del tiempo">Tiempo ×5</button><button id="bc" type="button" aria-pressed="false">Rueda</button><button id="bs" type="button" aria-pressed="false" aria-expanded="false" aria-controls="son">Sonido</button></div><div id="son" role="group" aria-label="Sonido" hidden></div></footer>
 <style>
 .capa{position:fixed;inset:0;background:#08202ccc;display:grid;place-items:end center;z-index:5;overflow:auto}
 .hoja{width:min(100%,620px);max-height:94%;overflow:auto;background:#0d3346;border-radius:20px 20px 0 0;padding:22px 18px 20px;display:grid;gap:14px}
@@ -97,6 +98,7 @@ footer{background:#0d3346;padding:10px max(12px,calc(50vw - 380px)) 12px;display
 #flota button{display:grid;justify-items:center;gap:0;padding:6px 4px 8px;background:#164a62;border-color:#164a62;font-size:14px;line-height:1.2;align-content:start}
 #flota canvas{width:96px;height:64px;display:block}#flota span{font-weight:400;font-size:13px;color:#cfe3eb}
 #flota [aria-pressed=true]{border-color:#ffd9a0;background:#1f6280;box-shadow:inset 0 0 0 1px #ffd9a0}
+#puerto{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px}#puerto button{padding:7px 4px;font-size:15px;line-height:1.2;min-height:52px}#puerto span{display:block;font-weight:400;font-size:13px;opacity:.85}#puerto [aria-pressed=true]{background:#fff;color:#0d3346;border-color:#fff}.sub{font-size:14px;color:#cfe3eb;margin:4px 0 -6px}
 #viento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #viento button{padding:4px;font-size:14px;line-height:1.2;min-height:52px}
 #viento [aria-pressed=true]{background:#fff;color:#0d3346;border-color:#fff}
@@ -105,10 +107,10 @@ small{font-size:13px;color:#b9d6e0;line-height:1.45}
 .par{display:flex;gap:10px;flex-wrap:wrap}.par button{flex:1}
 #gran canvas{width:100%;height:min(62vh,520px);border-radius:12px;display:block}
 </style>
-<div class="capa" id="menu"><div class="hoja"><div><p style="font-size:14px;font-weight:600;color:#ffd9a0;margin-bottom:6px">Demo, en construcción</p><h1>Primeras millas</h1><p style="margin-top:8px">Aprenda a navegar saliendo del Nautilus, con la costa de Montevideo de verdad y otros barcos en el agua.</p></div>
+<div class="capa" id="menu"><div class="hoja"><div><p style="font-size:14px;font-weight:600;color:#ffd9a0;margin-bottom:6px">Demo, en construcción</p><h1>Primeras millas</h1><p style="margin-top:8px">Aprenda a navegar desde cero, frente a la costa real de Montevideo. Si nunca navegó, empiece por la primera clase: El través.</p></div>
 <h3>Su embarcación</h3><div id="flota" role="group" aria-label="Su embarcación"></div><p id="nob" hidden style="font-size:14px;color:#cfe3eb">Las clases de vela se hacen en el velero de escuela. La lancha y el yate son para las travesías y la navegación libre.</p>
 <h3>Clases</h3><div class="lis" id="lc"></div><h3>Travesías</h3><div class="lis" id="lt"></div>
-<h3>Navegación libre, a 10 millas a la redonda</h3><div id="viento" role="group" aria-label="Viento"></div><button class="go" id="libre" type="button">Salir a navegar</button>
+<h3>Navegación libre</h3><p class="sub">¿Desde dónde zarpa?</p><div id="puerto" role="group" aria-label="Puerto de salida"></div><p class="sub">¿Con qué viento?</p><div id="viento" role="group" aria-label="Viento"></div><button class="go" id="libre" type="button">Salir a navegar</button>
 <p style="font-size:14px;color:#cfe3eb">Cámara: arrastre el mar para girarla y subirla, y junte o separe dos dedos para alejar o acercar.<span id="pc">En la computadora: flechas ← → timón, ↑ ↓ escota o acelerador; la ruedita acerca y aleja; C cambia la vista; + y − el mapa chico.</span></p>
 <small>Es un juego para aprender: el tránsito es inventado, las preferencias de paso son un resumen del reglamento internacional (RIPA), las piedras están ubicadas a ojo sobre vistas satelitales, faltan profundidades y otros peligros, y no sirve para navegar. Boyas: Lista de Faros, SOHMA (8/2025). Manzanas, parques, playas y calles trazados del mapa; edificios con alturas estimadas por barrio. Mapa y contorno de costa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">© colaboradores de OpenStreetMap</a> (ODbL); Isla de Flores: GSHHS.</small><nav class="pie" aria-label="Enlaces"><a href="/apps/" data-volver>← Apps náuticas</a><a href="https://navegauy.github.io/aprender.html">Escuelas de vela</a><a href="https://wa.me/59899348110?text=Hola%20Ignacio%2C%20prob%C3%A9%20Primeras%20millas%3A%20" target="_blank" rel="noopener">Cuénteme qué le pareció</a></nav></div></div>
 <div class="capa" id="ficha" hidden><div class="hoja"><h2 id="ft"></h2><canvas id="fd"></canvas><p id="fx"></p><div class="par"><button id="f2" type="button">Menú</button><button class="go" id="f1" type="button">Zarpar</button></div></div></div>
@@ -153,27 +155,33 @@ const RUT=[['lig',0,[[1.02,.1],[1.33,.22],[1.2,-.1]],1],['lig',0,[[1.33,.22],[1.
 ['yat',11,[[2,.1],[4.5,.3],[7.5,-.85],[10,-1.1],[7.4,-1.1],[4,-.5]],1],['cru',0,[[-.9,-.9],[-1.6,-.2],[-.5,-1.5],[.5,-1.1]],1],['pes',0,[[1.95,.42]],1],['pes',6,[[2.9,.9],[3.8,.7],[2.6,.2]],1],['buq',10,[[1.1,-4.6],[-3.1,.1]],1],['buq',9,[[-3.2,-.1],[.9,-4.8]],1],['vela',0,[[5.2,.8],[4.3,.2],[5.6,-.3]],1]];
 
 // ---------- clases ----------
+// de dónde se zarpa en la navegación libre
+const PUE=[{k:'nau',n:'Nautilus',d:'Punta Carretas',ini:[.09,-.035],h:80,s:'Salga hacia el este, con las piedras a estribor.'},
+{k:'bra',n:'Punta Brava',d:'al oeste del faro',ini:[-.53,-.47],h:290,s:'Salga hacia el oeste y dele buen resguardo a la escollera y a la punta del faro.'},
+{k:'ycu',n:'YCU',d:'Puerto del Buceo',ini:[1.17,.92],h:129,s:'Salga por la boca: la luz roja de la escollera queda a babor y la verde a estribor.'},
+{k:'aca',n:'ACAL',d:'Malvín',ini:[1.99,1.47],h:170,s:'Salga hacia el sur. La Isla de las Gaviotas queda por la amura de babor.'},
+{k:'gor',n:'Punta Gorda',d:'Club Náutico',ini:[4,1.38],h:170,s:'Salga hacia el sur, lejos de las puntas de piedra.'}];
 const N0=[.09,-.035],VV=[['Sur, 12 nudos',180,12],['Virazón del SE, 14',135,14],['Este, 10 nudos',90,10],['Norte, 12 nudos',0,12],['Nordeste, 14',45,14],['Sudoeste, 18',225,18],['Oeste, 12 nudos',270,12],['Brisa suave, 7',160,7]];
 const CL=[
 {k:'c1',n:'El través',d:'Salir del puerto con el viento de costado',ini:N0,h:80,e:85,w:[180,12],t:5,ay:1,luz:0,b:[[.25,-.005],[.42,-.03]],
- x:'El viento viene del sur, o sea de su derecha. La vela está suelta y flamea. Cace la escota, de a poco, hasta que deje de temblar: ahí empieza a empujar. Después lleve la proa a la boya con el timón. Las piedras quedan a la derecha: no se cierre.',f:'Eso es el través: viento de costado, vela a media apertura. Es el rumbo más fácil y de los más rápidos.'},
+ x:'El viento viene del sur, o sea de su derecha. La vela está suelta y flamea: tiembla y no empuja. La escota es el cabo que la maneja: cazar es ajustarla y filar es soltarla. Cace de a poco hasta que la vela deje de temblar y después lleve la proa, la punta del barco, hacia la boya con el timón. Las piedras quedan a la derecha: no se acerque.',f:'Eso es el través: viento de costado, vela a media apertura. Es el rumbo más fácil y de los más rápidos.'},
 {k:'c2',n:'La ceñida',d:'Subir hacia el viento',ini:[.42,-.06],h:95,e:45,w:[180,12],t:5,ay:1,luz:0,b:[[.69,-.285]],
- x:'La boya está más hacia el viento. Orzar es acercar la proa al viento. Al orzar hay que cazar: la vela va casi al medio del barco. Si se pasa, entra en el ángulo muerto y se frena.',f:'Ceñir es navegar lo más cerca posible del viento, a unos 45 grados, con la vela bien cazada.'},
+ x:'La boya está más cerca de donde viene el viento. Orzar es acercar la proa al viento. Al orzar hay que cazar: la vela va casi al medio del barco. Si se pasa, entra en el ángulo muerto y se frena.',f:'Ceñir es navegar lo más cerca posible del viento, a unos 45 grados, con la vela bien cazada.'},
 {k:'c3',n:'Virar por avante',d:'Llegar a una boya contra el viento',ini:[.69,-.285],h:130,e:12,w:[180,12],t:5,luz:1,b:[[.69,-.6]],vira:1,
  x:'La boya está justo de donde viene el viento. Derecho no se puede: se sube haciendo bordes, o sea en zigzag. Tome velocidad en ceñida y después meta el timón decidido, hasta que la vela cambie de lado. Sin velocidad, se queda a mitad de camino.',f:'Cada cambio de lado con la proa pasando por el viento es una virada por avante. Haciendo bordes se llega a cualquier lado.'},
 {k:'c4',n:'Popa y trasluchada',d:'Bajar con el viento de atrás',ini:[.69,-.6],h:40,e:60,w:[180,12],t:5,luz:1,b:[[.85,-.35],[.655,-.07]],tras:1,
- x:'Con el viento de atrás la vela va bien abierta: file la escota. Entre las dos boyas la vela tiene que cambiar de lado con el viento en popa. Antes de trasluchar, cace; cuando la botavara pase, vuelva a filar.',f:'Trasluchar con la escota cazada evita el golpe de la botavara. En un barco de verdad, además, se avisa a la tripulación y se agacha la cabeza.'},
+ x:'Con el viento de atrás la vela va bien abierta: file la escota. Entre las dos boyas la vela tiene que cambiar de lado con el viento en popa. Eso es trasluchar. Antes, cace la escota; cuando la botavara (el palo horizontal de la vela) termine de cruzar, vuelva a filar.',f:'Trasluchar con la escota cazada evita el golpe de la botavara. En un barco de verdad, además, se avisa a la tripulación y se agacha la cabeza.'},
 {k:'c5',n:'El triángulo',d:'Todo junto, contra reloj',ini:[.6,-.15],h:100,e:45,w:[180,12],t:5,luz:2,reloj:1,b:[[.62,-.56],[.98,-.36],[.6,-.15]],
  x:'Una ceñida con viradas, un largo y la vuelta. Sin ayudas en la escota. Su mejor tiempo queda guardado en este dispositivo.',f:'Ya tiene todos los rumbos. Falta lo más local: volver a casa entre las piedras.'},
 {k:'c6',n:'Volver entre las piedras',d:'Rodear las piedras y entrar al club',ini:[.36,-.2],h:20,e:60,w:[180,11],t:5,luz:2,pi:1,b:[[.3,-.02],[.12,-.025]],
  x:'El club está al noroeste, pero derecho hay piedras: una plataforma baja que con creciente casi no se ve. Mire dónde rompe el agua. Suba por afuera hasta la primera boya y recién ahí ponga proa al muelle.',f:'Así se entra: por el camino largo y limpio. En la costa, la línea recta es la que toca fondo.'},
 {k:'c7',n:'¿Quién pasa primero?',d:'Tres cruces con otros barcos',ini:[.55,-.25],h:90,e:45,w:[180,12],t:5,luz:0,cru:1,b:[[1.02,-.25],[1.5,-.25],[.95,-.2]],
- x:'Va a cruzarse con una lancha y dos veleros. En general, el motor cede a la vela. Entre veleros, cede el que recibe el viento por babor; si los dos lo reciben por el mismo lado, cede el que está a barlovento. Si le toca ceder, hágalo temprano y que se note.',f:'El que tiene preferencia mantiene rumbo y velocidad, pero sigue mirando: si el otro no cede, también maniobra.'},
+ x:'Va a cruzarse con una lancha y dos veleros. En general, el motor cede a la vela. Entre veleros, cede el que recibe el viento por babor (su izquierda); si los dos lo reciben por el mismo lado, cede el que está a barlovento, o sea del lado de donde viene el viento. Si le toca ceder, hágalo temprano y que se note.',f:'El que tiene preferencia mantiene rumbo y velocidad, pero sigue mirando: si el otro no cede, también maniobra.'},
 {k:'m1',n:'A motor, sin apuro',d:'Salir en lancha y frenar a tiempo',bar:'lan',ini:N0,h:80,e:0,w:[180,8],t:2,luz:1,mo:1,b:[[.22,-.005],[.42,-.06],[.3,.06]],
  x:'Acá no hay escota sino acelerador. Salga despacio, con las piedras a la derecha. La lancha no tiene frenos: para parar se pone neutro y se espera. En una de verdad, se termina de frenar con un toque de marcha atrás. La última boya cuenta solo si llega a menos de 5 nudos.',f:'La ola que levanta también es suya: cerca de la costa, de los bañistas y de otros barcos se va despacio.'}];
 const TR=[
 {k:'t1',n:'Al Puerto del Buceo',d:'1,6 millas, virazón del sudeste',ini:N0,h:80,e:30,w:[135,13],t:20,luz:1,b:[[.72,.28],[1.25,.78]],x:'Pase por fuera de las piedras de Trouville, cruce frente a Pocitos y llegue a la boca del Puerto del Buceo. La luz roja de la escollera queda a la derecha y la verde, a la izquierda.',f:'Del Nautilus al Buceo: una de las salidas clásicas de Montevideo.'},
-{k:'t2',n:'La Isla de las Gaviotas',d:'3 millas hasta Malvín, viento sur',ini:N0,h:90,e:55,w:[190,12],t:20,luz:0,b:[[1.62,.3],[2.36,1.02]],x:'Pase por afuera de la boya roja del Bajo Coquimbo y siga hasta la isla que está frente a Malvín. Llegue por el lado de afuera.',f:'La isla quedó a mano. Con viento sur, no se acerque a sotavento: la costa queda del lado al que lo empuja el viento.'},
+{k:'t2',n:'La Isla de las Gaviotas',d:'3 millas hasta Malvín, viento sur',ini:N0,h:90,e:55,w:[190,12],t:20,luz:0,b:[[1.62,.3],[2.36,1.02]],x:'Pase por afuera de la boya roja del Bajo Coquimbo y siga hasta la isla que está frente a Malvín. Llegue por el lado de afuera.',f:'La isla quedó a mano. Con viento sur, no se arrime a la costa: queda a sotavento, el lado hacia donde lo empuja el viento.'},
 {k:'t3',n:'Montar Punta Brava',d:'3 millas hasta Playa Ramírez, viento nordeste',ini:N0,h:100,e:25,w:[35,13],t:20,luz:2,b:[[.33,-.02],[.05,-.95],[-.55,-1.1],[-1.25,.1]],x:'Salga primero hacia afuera, lejos de las piedras. Después baje al sur, rodee las piedras del faro y suba hasta Playa Ramírez. Va a pasar por casi todos los rumbos.',f:'Montó el faro de Punta Carretas. De noche, sus destellos alternan blanco y rojo cada 10 segundos.'},
 {k:'t4',n:'La Isla de Flores',d:'Casi 11 millas, viento del nordeste',ini:N0,h:95,e:15,w:[40,14],t:40,luz:1,b:[[5,-.5],[10.55,-.95]],x:'La travesía larga. Las Piedras del Buen Viaje quedan al sur del rumbo, y a mitad de camino está la boya del Bajo Sara: pásela por el sur. Busque un rumbo, ajuste la vela y corrija de a poco. Puede cambiar la velocidad del tiempo cuando quiera.',f:'Llegó a la Isla de Flores. A 5 nudos, en un barco de verdad, son unas dos horas.'}];
 const LUZ=[['#4f9fc8','#9fd0e2','#e9f3ea','#7fb9c6','#1f6280','#fff6dc',60],['#3f84ad','#93bdcb','#ffe2ae','#94a9a3','#1c4f69','#fff0c4',285],['#39477a','#c4617a','#ffb066','#c9795f','#20384f','#ffe0a3',265]];
@@ -365,16 +373,16 @@ function costa(P){
  for(const[a,b,e,g]of MUROS){const q=[[a,b],[e,g]].map(([u,v])=>proy(...rel(u,v)));if(q.some(r=>r[2]<3))continue;c.strokeStyle='#8c7f74';c.lineWidth=Math.max(3,3.5*F/Math.min(q[0][2],q[1][2]));c.beginPath();c.moveTo(q[0][0],q[0][1]);c.lineTo(q[1][0],q[1][1]);c.stroke()}
 }
 const rel=(x,y)=>{const dx=(x-S.x)*1852,dy=(y-S.y)*1852,h=VW*RAD;return[dx*Math.cos(h)-dy*Math.sin(h),dx*Math.sin(h)+dy*Math.cos(h)+CZ]};
-function boya(m){
- const B=L.b&&L.b[S.i];if(!B)return;const[X,Z]=rel(...B);
+function boya(m,cerca){
+ const B=L.b&&L.b[S.i];if(!B)return;const[X,Z]=rel(...B);if((Z<CZ)!==cerca)return;
  const[sx,sy,zp]=proy(X,Z);if(zp>3){const u=Math.max(F/zp*3.2,5.5);if(sx>-30&&sx<W+30&&sy<H+20&&sy>-10){const bb=Math.sin(m*2)*u*.06;
    c.save();c.translate(sx,sy+bb);c.rotate(Math.sin(m*1.3)*.06);c.scale(1,Math.max(.6,CP));c.fillStyle='#0d334655';c.beginPath();c.ellipse(0,2,u*1.1,u*.25,0,0,7);c.fill();
    c.fillStyle='#ff6a2b';c.beginPath();c.moveTo(-u*.8,0);c.quadraticCurveTo(-u*.75,-u*.7,-u*.3,-u*2);c.lineTo(u*.3,-u*2);c.quadraticCurveTo(u*.75,-u*.7,u*.8,0);c.fill();c.fillStyle='#d94a12';c.beginPath();c.moveTo(u*.2,0);c.lineTo(u*.08,-u*2);c.lineTo(u*.3,-u*2);c.quadraticCurveTo(u*.75,-u*.7,u*.8,0);c.fill();
    c.fillStyle='#fff';c.fillRect(-u*.48,-u*1.35,u*.96,u*.34);c.strokeStyle='#fff';c.lineWidth=Math.max(1,u*.1);c.beginPath();c.moveTo(0,-u*2);c.lineTo(0,-u*3);c.stroke();c.fillStyle='#ffe08a';c.beginPath();c.moveTo(0,-u*3);c.lineTo(u*.9,-u*2.7);c.lineTo(0,-u*2.4);c.fill();c.restore();return}}
  const d=nor(S.de-cam.y)>0?1:-1,x=d>0?W-26:26,y=hz+30;c.fillStyle='#ff6a2b';c.beginPath();c.arc(x,y,18,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(x+d*9,y);c.lineTo(x-d*5,y-8);c.lineTo(x-d*5,y+8);c.fill();
 }
-function piedras(m){
- const V=[];for(const r of ROC){if(Math.abs(r[0]-S.x)>.9||Math.abs(r[1]-S.y)>.9)continue;const q=proy(...rel(r[0],r[1]));if(q[2]<3.5||q[0]<-120||q[0]>W+120||q[1]>H+60)continue;V.push([q[2],q,r])}
+function piedras(m,cerca){
+ const V=[];for(const r of ROC){if(Math.abs(r[0]-S.x)>.9||Math.abs(r[1]-S.y)>.9)continue;const re=rel(r[0],r[1]);if((re[1]<CZ)!==cerca)continue;const q=proy(...re);if(q[2]<3.5||q[0]<-120||q[0]>W+120||q[1]>H+60)continue;V.push([q[2],q,r])}
  V.sort((a,b)=>b[0]-a[0]);const P=LUZ[S.luz],bru=hex(P[2]),base=S.luz===2?[74,52,66]:[84,76,72],cla=S.luz===2?[196,128,104]:[158,144,128];
  for(const[Z,[sx,sy],[,,w,al,k]]of V){const u=F/Z*(Z>120?2.1:1.7),hh=al-S.niv*.5,a=w*u,f=1-Math.exp(-Z/5200),osc=calm?.5:.5+.5*Math.sin(m*1.5+k*1.7);
   c.fillStyle='#fff';c.globalAlpha=(al<0?.3:.4)+.4*osc*cl(S.ws/16,.4);c.beginPath();c.ellipse(sx,sy+.1*u,a*(.66+.1*osc),Math.max(1,.34*u+a*.05,a*.44*SP),0,0,7);c.fill();c.globalAlpha=1;
@@ -393,7 +401,7 @@ function marca(g,t,x,y,u){ // boyas y balizas
  else if(t==='ce'){b(.34,N,A,N);tri(y-u*3.2,1);tri(y-u*3.05,-1)}
  else{b(.34,A,N,A);tri(y-u*3.75,-1);tri(y-u*2.4,1)}
 }
-function balizas(m){for(const[t,x,y,n]of BAL){const d=Math.hypot(x-S.x,y-S.y);if(d>2.2)continue;const[sx,sy,Z]=proy(...rel(x,y));if(Z<4||sx<-40||sx>W+40)continue;const u=Math.max(F/Z*1.9,2.6);marca(c,t,sx,sy+(t[0]==='t'||calm?0:Math.sin(m*1.8+x)*u*.08),u);
+function balizas(m,cerca){for(const[t,x,y,n]of BAL){const d=Math.hypot(x-S.x,y-S.y);if(d>2.2)continue;const re=rel(x,y);if((re[1]<CZ)!==cerca)continue;const[sx,sy,Z]=proy(...re);if(Z<4||sx<-40||sx>W+40)continue;const u=Math.max(F/Z*1.9,2.6);marca(c,t,sx,sy+(t[0]==='t'||calm?0:Math.sin(m*1.8+x)*u*.08),u);
  if(d<.7){c.font='600 13px Figtree,system-ui,sans-serif';c.textAlign='center';c.lineWidth=3;c.strokeStyle='#0d3346aa';c.fillStyle='#fff';c.strokeText(n,sx,sy-u*4-8);c.fillText(n,sx,sy-u*4-8)}}}
 const gl=Array.from({length:150},(_,i)=>[hash(i+1),hash(i+201),hash(i+401)]),ra=Array.from({length:22},(_,i)=>[hash(i+601),hash(i+701),hash(i+801)]);
 function agua(m,P){
@@ -409,6 +417,8 @@ function agua(m,P){
 }
 const CAS=[[0,1],[.55,.62],[.93,.12],[1,-.35],[.84,-1],[-.84,-1],[-1,-.35],[-.93,.12],[-.55,.62]];
 // p(x,y,z) lleva un punto del barco a [x, y, profundidad] en pantalla; co da el color con la bruma
+// ¿de qué lado de una vela está la cámara (por el giro en pantalla) y de qué lado está un objeto?
+const ladoC=(a,e,d)=>Math.sign((e[0]-a[0])*(d[1]-a[1])-(e[1]-a[1])*(d[0]-a[0])),ladoO=(ax,az,ex,ez,x,z)=>Math.sign((ex-ax)*(z-az)-(ez-az)*(x-ax));
 function modelo(g,p,t,co,v){
  const B=BAR[t],l=B.l,b=B.b,hh={lig:.34,vela:.75,cru:1.05,lan:.85,yat:1.5,pes:.85,buq:9}[t];
  const po=(f,a)=>{g.fillStyle=f;g.beginPath();a.forEach(q=>g.lineTo(q[0],q[1]));g.closePath();g.fill()},os=(h,k)=>'#'+hex(h).map(a=>Math.round(a*k).toString(16).padStart(2,'0')).join('');
@@ -419,19 +429,23 @@ function modelo(g,p,t,co,v){
  const up=CAS.map(([x,z])=>p(x*b,hh*(1+.3*Math.max(0,z)*(t==='buq'?.5:1)),z*l)),ab=CAS.map(([x,z])=>p(x*b*.8,-.1,z*l*.95)),cub=()=>po(co(B.c[1]),up);
  if(t==='buq')cub();caras(up.map((a,i)=>{const j=(i+1)%9;return[[a,up[j],ab[j],ab[i]],os(B.c[0],i<4?.85:i===4?.92:1)]}));
  if(t!=='buq')cub();if(t==='lan'||t==='pes')po(co('#a98a63'),CAS.map(([x,z])=>p(x*b*.76,hh*.9,z*l*.8-.05)));
- if(t==='cru'){caja(1,hh,hh+.55,-.6,2.6,'#fbf8f1',1);g.strokeStyle=co('#ffffff');g.lineWidth=1}
- if(t==='lan'){caja(.62,hh,hh+.2,.9,2,'#f0e9dc');caja(.8,hh,hh+.75,.35,.75,'#7fa6b5');caja(.17,-.1,hh+.1,-3.4,-3.1,'#3a4148');caja(.25,hh,hh+.45,-3.5,-3,'#2c3238')}
- if(t==='yat'){caja(1.65,hh,hh+1.5,-3.6,3.1,'#ffffff',1);caja(1.35,hh+1.5,hh+2.2,-2.9,1,'#f4f1ea');caja(1.2,hh+3.3,hh+3.45,-2.7,.1,'#24466b');g.strokeStyle=co('#8b9297');g.lineWidth=Math.max(1,(v.u||4)*.07);for(const[x,z]of[[-1.1,-2.6],[1.1,-2.6],[-1.1,0],[1.1,0]]){const a=p(x,hh+2.2,z),d=p(x,hh+3.3,z);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(d[0],d[1]);g.stroke()}}
- if(t==='pes'){caja(.7,hh,hh+1.5,.2,1.7,'#f4efe2',1)}
+ // tripulante: se dibuja en su turno, según qué tenga delante
+ const cX=t==='yat'?0:t==='lan'?.3:!B.mo?-(Math.sign(v.bo)||1)*b*.75:0,cZ=t==='yat'?-.6:t==='lan'?-.35:-l*.5;
+ const tri=()=>{if(v.ge===0||t==='buq')return;const Y=t==='yat'?hh+2.2:hh,a=p(cX,Y+.55,cZ),c2=p(cX,Y+1.15,cZ),u=Math.abs(p(0,0,cZ)[1]-p(0,1,cZ)[1]);if(u<=3)return;g.fillStyle=co('#ff8a2b');g.beginPath();g.ellipse(a[0],a[1],.27*u,.42*u,0,0,7);g.fill();g.fillStyle=co('#c98f6b');g.beginPath();g.arc(c2[0],c2[1],.2*u,0,7);g.fill();g.fillStyle=co('#ffffff');g.beginPath();g.arc(c2[0],c2[1]-.03*u,.21*u,Math.PI,0);g.fill()};
+ const orden=(...k)=>k.map(([z,f])=>[p(0,hh,z)[2],f]).sort((a,b)=>b[0]-a[0]).forEach(k=>k[1]());
+ if(t==='lan')orden([1.45,()=>caja(.62,hh,hh+.2,.9,2,'#f0e9dc')],[.55,()=>caja(.8,hh,hh+.75,.35,.75,'#7fa6b5')],[-3.2,()=>{caja(.17,-.1,hh+.1,-3.4,-3.1,'#3a4148');caja(.25,hh,hh+.45,-3.5,-3,'#2c3238')}],[cZ,tri]);
+ if(t==='pes')orden([.95,()=>caja(.7,hh,hh+1.5,.2,1.7,'#f4efe2',1)],[cZ,tri]);
+ if(t==='yat'){caja(1.65,hh,hh+1.5,-3.6,3.1,'#ffffff',1);caja(1.35,hh+1.5,hh+2.2,-2.9,1,'#f4f1ea');const palo=q=>{g.strokeStyle=co('#8b9297');g.lineWidth=Math.max(1,(v.u||4)*.07);for(const x of[-1.1,1.1]){const a=p(x,hh+2.2,q),d=p(x,hh+3.3,q);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(d[0],d[1]);g.stroke()}};orden([-2.6,()=>palo(-2.6)],[0,()=>palo(0)],[cZ,tri]);caja(1.2,hh+3.3,hh+3.45,-2.7,.1,'#24466b')}
  if(t==='buq'){const K=['#c2643c','#3f7f93','#d8b25a','#8c98a0','#5b8a5f'];const N=[0,1,2,3,4,5,6],de=p(0,0,80)[2]>p(0,0,-80)[2];const H=()=>caja(11,9,27,-78,-64,'#f3efe4',1);if(!de)H();for(const i of de?[...N].reverse():N)caja(11.5,9,9+3*(3+(i*7+2)%3),-52+i*17,-38+i*17,K[i%5]);if(de)H()}
  if(!B.mo){ // velas
   const al={lig:5.4,vela:8.4,cru:12.6}[t],ma={lig:1.1,vela:.7,cru:.9}[t],bm={lig:2.6,vela:3,cru:4.4}[t],bo=v.bo*RAD,pl=hh+.7,bx=Math.sin(bo)*bm,bz=ma-Math.cos(bo)*bm,s=Math.sign(v.bo)||1;
-  const a=p(0,pl,ma),d=p(0,al,ma),e=p(bx,pl,bz),f=p(bx*.55+s*.4,al*.52,mix(ma,bz,.5));
-  if(t!=='lig'){const q=Math.min(Math.abs(v.bo),55)*RAD+.14,i=p(0,hh+.3,l*.96),k=p(0,al*.84,ma),j=p(s*Math.sin(q)*l*.6,hh+.6,l*.9-Math.cos(q)*l*.72),w=p(s*(Math.sin(q)*l*.5+.3),al*.45,l*.4);g.fillStyle=co('#eadcc6');g.beginPath();g.moveTo(i[0],i[1]);g.lineTo(k[0],k[1]);g.quadraticCurveTo(w[0],w[1],j[0],j[1]);g.fill()}
-  g.fillStyle=co(v.ve||'#fffaf0');g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(d[0],d[1]);g.quadraticCurveTo(f[0],f[1],e[0],e[1]);g.fill();
-  g.strokeStyle=co('#4a3340');g.lineWidth=Math.max(1,(v.u||4)*.1);g.beginPath();g.moveTo(...p(0,hh,ma).slice(0,2));g.lineTo(d[0],d[1]);g.moveTo(a[0],a[1]);g.lineTo(e[0],e[1]);g.stroke()}
- // tripulante
- if(v.ge!==0&&t!=='buq'){const X=t==='yat'?0:t==='lan'?.3:!B.mo?-(Math.sign(v.bo)||1)*b*.75:0,Z=t==='yat'?-.6:t==='lan'?-.35:-l*.5,Y=t==='yat'?hh+2.2:hh,a=p(X,Y+.55,Z),c2=p(X,Y+1.15,Z),u=Math.abs(p(0,0,Z)[1]-p(0,1,Z)[1]);if(u>3){g.fillStyle=co('#ff8a2b');g.beginPath();g.ellipse(a[0],a[1],.27*u,.42*u,0,0,7);g.fill();g.fillStyle=co('#c98f6b');g.beginPath();g.arc(c2[0],c2[1],.2*u,0,7);g.fill();g.fillStyle=co('#ffffff');g.beginPath();g.arc(c2[0],c2[1]-.03*u,.21*u,Math.PI,0);g.fill()}}
+  const a=p(0,pl,ma),d=p(0,al,ma),e=p(bx,pl,bz),f=p(bx*.55+s*.4,al*.52,mix(ma,bz,.5)),q=Math.min(Math.abs(v.bo),55)*RAD+.14,jx=s*Math.sin(q)*l*.6,jz=l*.9-Math.cos(q)*l*.72,i=p(0,hh+.3,l*.96),k=p(0,al*.84,ma),j=p(jx,hh+.6,jz);
+  const foq=()=>{if(t==='lig')return;const w=p(s*(Math.sin(q)*l*.5+.3),al*.45,l*.4);g.fillStyle=co('#eadcc6');g.beginPath();g.moveTo(i[0],i[1]);g.lineTo(k[0],k[1]);g.quadraticCurveTo(w[0],w[1],j[0],j[1]);g.fill()};
+  const may=()=>{g.fillStyle=co(v.ve||'#fffaf0');g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(d[0],d[1]);g.quadraticCurveTo(f[0],f[1],e[0],e[1]);g.fill();
+  g.strokeStyle=co('#4a3340');g.lineWidth=Math.max(1,(v.u||4)*.1);g.beginPath();g.moveTo(...p(0,hh,ma).slice(0,2));g.lineTo(d[0],d[1]);g.moveTo(a[0],a[1]);g.lineTo(e[0],e[1]);g.stroke()};
+  const cm=ladoC(a,e,d),td=ladoO(0,ma,bx,bz,cX,cZ)===cm,fd=ladoO(0,ma,bx,bz,jx*.5,(l*.96+jz)/2)===cm,tf=ladoO(0,l*.96,jx,jz,cX,cZ)===ladoC(i,j,k),par=(x,y)=>tf?[y,x]:[x,y];
+  const cab=()=>{if(t==='cru')caja(1,hh,hh+.55,-.6,2.6,'#fbf8f1',1)},lejos=t==='cru'&&p(0,hh,cZ)[2]>p(0,hh,1)[2];if(lejos)tri();cab();const T=lejos?()=>{}:tri;
+  for(const k of[...(!td&&!fd?par(T,foq):!td?[T]:!fd?[foq]:[]),may,...(td&&fd?par(T,foq):td?[T]:fd?[foq]:[])])k()}
 }
 // una ventana se dibuja solo si su pared mira a la cámara
 const cara=(q,x,z0,z1,p)=>{const m=q.reduce((a,k)=>a+k[2],0)/4,c0=(p(-x,0,z0)[2]+p(x,0,z0)[2]+p(x,0,z1)[2]+p(-x,0,z1)[2])/4;return m<c0-.02*Math.abs(x)};
@@ -469,14 +483,19 @@ function barco(m){
  // foque por detrás del palo
  const s=Math.sign(S.bo)||1,fl=S.flam,tw=calm?0:Math.sin(m*17)*fl,A=Math.abs(S.bo);
  const jb=Math.min(A,55)*RAD+.14,jc=[s*Math.sin(jb)*2.1+tw*.25,1.35,2.7-Math.cos(jb)*2.3],mast=lig?1.5:.7;
- const foque=()=>{if(lig)return;c.fillStyle='#e8d6bd';const a=p(0,1.1,3.1),b=p(0,7.1,mast),d=p(...jc),e=p(jc[0]*.9+s*.35*(1-fl)+tw*.3,4,1);c.beginPath();mt(a);lt(b);cu2(e,d);c.closePath();c.fill()};if(cr>=0)foque();
+ const foque=()=>{if(lig)return;c.fillStyle='#e8d6bd';const a=p(0,1.1,3.1),b=p(0,7.1,mast),d=p(...jc),e=p(jc[0]*.9+s*.35*(1-fl)+tw*.3,4,1);c.beginPath();mt(a);lt(b);cu2(e,d);c.closePath();c.fill()};
  c.fillStyle='#f3e3c8';go(...dk);c.fill();c.fillStyle='#c9a77c';go(p(.62,.82,.3),p(.72,.8,-1),p(.56,.8,-2.5),p(-.56,.8,-2.5),p(-.72,.8,-1),p(-.62,.82,.3));c.fill();c.fillStyle='#8a6747';go(p(.62,.82,.3),p(.72,.8,-1),p(.42,.45,-1),p(.4,.45,.2));c.fill();
+ // timonel, del lado de barlovento
+ const t0=-s*(lig?1.02:.72),tripu=()=>{const cu=p(t0,1.5,-1.7),u=1.17*uu,cv=Math.max(.62,CP);c.fillStyle='#ff8a2b';c.beginPath();c.ellipse(cu[0],cu[1],.27*u,.42*u*cv,he,0,7);c.fill();c.fillStyle='#d96a12';c.beginPath();c.ellipse(cu[0]+.1*u,cu[1]+.04*u,.13*u,.36*u*cv,he,0,7);c.fill();
+ const ca=p(t0,2.12,-1.7);c.fillStyle='#c98f6b';c.beginPath();c.arc(ca[0],ca[1],.19*u,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(ca[0],ca[1]-.03*u,.21*u,Math.PI,0);c.fill();c.fillRect(ca[0]-.27*u,ca[1]-.05*u,.54*u,.06*u);};
+ const lejos=cru&&cr<-.2;if(lejos)tripu();
  if(cru){const K=[p(.7,.95,1.9),p(.8,.95,-.7),p(-.8,.95,-.7),p(-.7,.95,1.9)],U=[p(.55,1.5,1.5),p(.66,1.5,-.7),p(-.66,1.5,-.7),p(-.55,1.5,1.5)];[[0,1,'#e9e2d3'],[2,3,'#e9e2d3'],[1,2,'#d9d0be'],[3,0,'#efe9dc']].sort((a,b)=>K[b[0]][2]+K[b[1]][2]-K[a[0]][2]-K[a[1]][2]).forEach(([a,d,f])=>{c.fillStyle=f;go(K[a],K[d],U[d],U[a]);c.fill()});c.fillStyle='#fbf8f1';go(...U);c.fill();const E=[p(.24,1,-.71),p(.24,1.42,-.71),p(-.24,1.42,-.71),p(-.24,1,-.71)];if(cr>.1){c.fillStyle='#2b4656';go(...E);c.fill()}}
  if(cr>.06){c.fillStyle=lig?'#f4f1ea':cru?'#24466b':'#a63a40';go(dk[4],dk[5],base[5],base[4]);c.fill();c.fillStyle='#ffe2c0';go(dk[4],dk[5],p(-.85,.66,-2.9),p(.85,.66,-2.9));c.fill()}
  const ti=-(cana?-1:1)*tim*.5;c.strokeStyle='#5c4230';c.lineWidth=Math.max(2,.09*uu);c.beginPath();mt(p(0,.95,-2.9));lt(p(Math.sin(ti)*-1.1*-1,1.05,-1.9));c.stroke();if(cr>-.25){c.fillStyle='#5c4230';go(p(-.06,.8,-2.95),p(.06,.8,-2.95),p(.06-Math.sin(ti)*.5,-.35,-3.3),p(-.06-Math.sin(ti)*.5,-.35,-3.3));c.fill()}
  // palo, botavara y mayor
  const bo=(S.bo+tw*5)*RAD,bx=Math.sin(bo)*3.1,bz=mast-Math.cos(bo)*3.1,tp=p(0,8.5,mast),pi=p(0,1.75,mast),pu=p(bx,1.7,bz);
  const bel=s*(.55*(1-fl))+tw*.55,mi=p(bx*.55+bel,4.6,mix(mast,bz,.55)),sol=S.luz===2;
+ const mayor=()=>{
  c.fillStyle=sol?'#ffe6c4':'#fffaf0';c.beginPath();mt(pi);lt(tp);cu2(mi,pu);c.closePath();c.fill();
  c.fillStyle=sol?'#f0b98e':'#dfe3df';c.beginPath();mt(pi);lt(tp);const ms=p(bx*.28+bel*.9,4.4,mix(mast,bz,.3));cu2(ms,p(bx*.42,1.72,mix(mast,bz,.42)));c.closePath();c.fill();
  c.strokeStyle='#0d334633';c.lineWidth=1.2;for(const u of[.3,.52,.74]){const a=p(0,mix(1.75,8.5,u),mast),q=(1-u),e=p(bx*q*.93+bel*q*.55,mix(1.75,8.5,u)-.1,mix(mast,bz,q*.9));c.beginPath();mt(a);lt(e);c.stroke()}
@@ -484,17 +503,16 @@ function barco(m){
  c.strokeStyle='#fff';c.lineWidth=1.3;c.beginPath();mt(p(bx*.85,1.65,mix(mast,bz,.85)));const sg=p(bx*.4,1.1+(esc<A+4?.35:0),-1.6);cu2(sg,p(0,.85,-1.7));c.stroke();
  // cinta de viento en el tope
  const g=(180+S.w-S.h)*RAD;c.strokeStyle='#ff6a2b';c.lineWidth=3;c.beginPath();mt(p(0,8.9,mast));lt(p(Math.sin(g)*1.1,8.9+(calm?0:Math.sin(m*9)*.08),mast+Math.cos(g)*1.1));c.stroke();
- // timonel, del lado de barlovento
- const t0=-s*(lig?1.02:.72),cu=p(t0,1.5,-1.7),u=1.17*uu,cv=Math.max(.62,CP);c.fillStyle='#ff8a2b';c.beginPath();c.ellipse(cu[0],cu[1],.27*u,.42*u*cv,he,0,7);c.fill();c.fillStyle='#d96a12';c.beginPath();c.ellipse(cu[0]+.1*u,cu[1]+.04*u,.13*u,.36*u*cv,he,0,7);c.fill();
- const ca=p(t0,2.12,-1.7);c.fillStyle='#c98f6b';c.beginPath();c.arc(ca[0],ca[1],.19*u,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(ca[0],ca[1]-.03*u,.21*u,Math.PI,0);c.fill();c.fillRect(ca[0]-.27*u,ca[1]-.05*u,.54*u,.06*u);
- if(cr<0)foque();
+};
+ const cm=ladoC(pi,pu,tp),td=ladoO(0,mast,bx,bz,t0,-1.7)===cm,fd=ladoO(0,mast,bx,bz,jc[0]*.5,(3.1+jc[2])/2)===cm,tf=ladoO(0,3.1,jc[0],jc[2],t0,-1.7)===ladoC(p(0,1.1,3.1),p(...jc),p(0,7.1,mast)),par=(x,y)=>tf?[y,x]:[x,y],T=lejos?()=>{}:tripu;
+ for(const k of[...(!td&&!fd?par(T,foque):!td?[T]:!fd?[foque]:[]),mayor,...(td&&fd?par(T,foque):td?[T]:fd?[foque]:[])])k();
 }
 const nub=Array.from({length:14},(_,i)=>[i*26+hash(i)*14,hash(i+40),hash(i+80)]);
 function escena(m){
  const P=LUZ[S.luz],hz=HY;if(HY>0){c.fillStyle=grad(0,hz,P[0],P[1],P[2]);c.fillRect(0,0,W,hz+1);
  const sr=nor(P[6]-VW);if(Math.abs(sr)<70){const sx=W/2+Math.tan(sr*RAD)*F,al=S.luz===2?.2:S.luz?.5:.8,sy=hz*(1-al),r=S.luz===2?30:22,g=c.createRadialGradient(sx,sy,r*.4,sx,sy,r*7);g.addColorStop(0,P[5]+'cc');g.addColorStop(1,P[5]+'00');c.fillStyle=g;c.fillRect(0,0,W,hz);c.fillStyle=P[5];c.beginPath();c.arc(sx,sy,r,0,7);c.fill()}
  for(const[a,b,z]of nub){const r=nor(a-VW);if(Math.abs(r)>65)continue;const x=W/2+Math.tan(r*RAD)*F,y=hz*(.25+.5*b),w=(40+70*z)*(1.1-b*.5);c.fillStyle=S.luz===2?'#ffd3b0':'#ffffff';c.globalAlpha=.5;for(const[o,q,v]of[[0,0,1],[-.55,.12,.6],[.6,.1,.7],[.1,-.16,.6]]){c.beginPath();c.ellipse(x+o*w,y+q*w*.5,w*.55*v,w*.16*v+3,0,0,7);c.fill()}c.globalAlpha=1}}
- agua(m,P);costa(P);piedras(m);balizas(m);car=null;otros(m,false);boya(m);barco(m);otros(m,true);cartel();
+ agua(m,P);costa(P);piedras(m,false);balizas(m,false);car=null;otros(m,false);boya(m,false);barco(m);piedras(m,true);balizas(m,true);otros(m,true);boya(m,true);cartel();
 }
 
 // ---------- instrumentos ----------
@@ -507,7 +525,7 @@ function rosa(){
  if(!BA.mo){g.strokeStyle=S.flam>.3?'#ff9a9a':'#0d3346';g.lineWidth=3.5;g.lineCap='round';const b=S.bo*RAD;g.beginPath();g.moveTo(0,-8);g.lineTo(Math.sin(b)*29,-8+Math.cos(b)*29);g.stroke()}
  g.rotate(w+Math.PI/2);g.fillStyle='#8fe3ff';g.beginPath();g.moveTo(0,-30);g.lineTo(8,-46);g.lineTo(3,-46);g.lineTo(3,-54);g.lineTo(-3,-54);g.lineTo(-3,-46);g.lineTo(-8,-46);g.fill();g.restore();
 }
-const LUG=[['Nautilus',0,0,0],['Punta Carretas',-.41,-.72,0],['Piedras del Buen Viaje',1.44,-.64,0],['Las piedras',.1,-.12,2],['Bajo Sara',7.475,-.5,0],['Trouville',.36,.27,1],['Pocitos',.25,.62,1],['Puerto del Buceo',1.15,.97,0],['Isla de las Gaviotas',2.36,1.25,0],['Punta Gorda',3.7,1.45,0],['Carrasco',5.2,1.75,0],['Shangrilá',8.2,3.8,0],['Isla de Flores',10.85,-1.2,0],['Puerto de Montevideo',-3,1.5,0],['Cerro',-5.3,2.1,0],['Playa Ramírez',-.95,.5,1]];
+const LUG=[['Nautilus',0,0,0],['Punta Carretas',-.41,-.72,0],['Piedras del Buen Viaje',1.44,-.64,0],['Las piedras',.1,-.12,2],['YCU',1.05,.815,1],['ACAL',1.953,1.588,1],['Club Náutico',3.98,1.5,1],['Punta Brava',-.43,-.6,1],['Bajo Sara',7.475,-.5,0],['Trouville',.36,.27,1],['Pocitos',.25,.62,1],['Puerto del Buceo',1.15,.97,0],['Isla de las Gaviotas',2.36,1.25,0],['Punta Gorda',3.7,1.45,0],['Carrasco',5.2,1.75,0],['Shangrilá',8.2,3.8,0],['Isla de Flores',10.85,-1.2,0],['Puerto de Montevideo',-3,1.5,0],['Cerro',-5.3,2.1,0],['Playa Ramírez',-.95,.5,1]];
 const pc=new Path2D();for(const P of COSTA){P.forEach((p,i)=>i?pc.lineTo(p[0],-p[1]):pc.moveTo(p[0],-p[1]));pc.closePath()}
 function plano(g,w,h,cx,cy,z,gran){
  g.fillStyle='#8cc3d3';g.fillRect(0,0,w,h);g.save();g.translate(w/2,h/2);g.scale(z,z);g.translate(-cx,cy);g.fillStyle='#f0dfb2';g.strokeStyle='#8d7545';g.lineWidth=1.2/z;g.fill(pc);if(z>45){for(const[t,f]of[['a','#f8ecc4'],['r','#c9a77c'],['v','#b9d3a0'],['c','#8cc2a0']]){g.fillStyle=f;g.fill(pz[t])}if(z>150){g.fillStyle='#e2cfa0';g.fill(pz.m)}g.fillStyle='#f0dfb2'}g.stroke(pc);g.fillRect(-30,-30,60,30-6.95);
@@ -578,7 +596,9 @@ function fin(){const t=S.t,q=L,a=guar[q.k];guar[q.k]=q.reloj&&typeof a==='number
  const nota=q.vira?' Hizo '+S.vir+(S.vir===1?' virada.':' viradas.'):q.reloj?' Su tiempo: '+Math.floor(t/60)+' min '+Math.floor(t%60)+' s.':q.pi?(S.pie?' Tocó piedra '+S.pie+(S.pie===1?' vez.':' veces.'):' Y sin tocar una sola piedra.'):q.t>5?' Navegó '+coma(S.mi)+' millas.':'';
  const ab=S.cho?' Abordajes: '+S.cho+'.':q.cru?' Y sin chocar con nadie.':'';
  ficha(q.reloj?'¡Triángulo completo!':'¡Llegó!',q.f+nota+ab,null,sg?'Seguir: '+sg.n:'Navegar libre',()=>sg?empieza(sg):libre())}
-function libre(){const q={k:'l',n:'Libre',ini:N0,h:90,e:60,w:lib,t:5,luz:1};carga(q);capa(null);aviso((S.niv<-.3?'Con este viento hay bajante: quedan más piedras a la vista.':S.niv>.3?'Con este viento hay creciente, que tapa piedras: guíese por la rompiente.':'El Nautilus queda a popa.')+' Salga hacia el este.','',6)}
+const puer=()=>PUE.find(p=>p.k===guar.pue)||PUE[0];
+function libre(){const P=puer(),ele=elig();let h=P.h;if(!BAR[ele].mo){const a=nor(lib[0]-h);if(Math.abs(a)<55){const L=[lib[0]-58,lib[0]+58].map(r=>{let m=0;while(m<.4&&!mudo(P.ini[0]+Math.sin(r*RAD)*m,P.ini[1]+Math.cos(r*RAD)*m))m+=.01;return[m-Math.abs(nor(r-P.h))/4000,r]});h=(L.sort((a,b)=>b[0]-a[0])[0][1]+360)%360}}
+ carga({k:'l',n:'Libre',ini:P.ini,h,e:60,w:lib,t:5,luz:1});capa(null);aviso(P.s+(S.niv<-.3?' Hay bajante: quedan más piedras a la vista.':S.niv>.3?' Hay creciente, que tapa piedras: guíese por la rompiente.':''),'',7)}
 function dia(q){ // esquema del rumbo, con el viento arriba
  const k=$('fd'),r=k.getBoundingClientRect(),g=fit(k,r.width,r.height),w=r.width,h=r.height;g.fillStyle='#164a62';g.fillRect(0,0,w,h);
  const bo=(x,y,a,b)=>{g.save();g.translate(x,y);g.rotate(a*RAD);g.fillStyle='#f3e3c8';g.beginPath();g.moveTo(0,-20);g.quadraticCurveTo(10,-3,7,16);g.lineTo(-7,16);g.quadraticCurveTo(-10,-3,0,-20);g.fill();g.strokeStyle='#ff8a5c';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(0,-7);g.lineTo(-Math.sin(b*RAD)*25,-7+Math.cos(b*RAD)*25);g.stroke();g.restore()};
@@ -597,17 +617,56 @@ function dia(q){ // esquema del rumbo, con el viento arriba
 function flota(){const e=elig();$('flota').innerHTML=Object.keys(BAR).filter(k=>BAR[k].e).map(k=>`<button type="button" data-b="${k}" aria-pressed="${k===e}"><canvas></canvas>${BAR[k].n}<span>${BAR[k].d}</span></button>`).join('');$('nob').hidden=!BAR[e].mo;
  for(const b of $('flota').children){const t=b.dataset.b,g=fit(b.firstChild,96,64),z={vela:6.4,lig:9.6,cru:4.4,lan:11,yat:5.4}[t],r=-1.2;g.fillStyle='#8cc3d3';g.fillRect(4,57,88,2);modelo(g,(x,y,z0)=>[48+(z0*Math.cos(.35)+x*Math.sin(.35))*z,57-y*z-(x*.12)*z,x*Math.cos(.35)-z0*Math.sin(.35)],t,a=>a,{bo:28,u:z})}}
 function lista(){flota();const fi=(q)=>`<button type="button" data-k="${q.k}"><b>${q.n}</b><span>${q.d}</span>${guar[q.k]?`<s>${q.reloj?Math.floor(guar[q.k]/60)+':'+String(Math.floor(guar[q.k]%60)).padStart(2,'0'):'Hecha'}</s>`:''}</button>`;$('lc').innerHTML=CL.map(fi).join('');$('lt').innerHTML=TR.map(fi).join('');
+ $('puerto').innerHTML=PUE.map(p=>`<button type="button" data-p="${p.k}" aria-pressed="${p===puer()}">${p.n}<span>${p.d}</span></button>`).join('');
  $('viento').innerHTML=VV.map((v,i)=>`<button type="button" data-v="${i}" aria-pressed="${v[1]===lib[0]&&v[2]===lib[1]}">${v[0]}</button>`).join('')}
-$('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b){guar.bar=b.dataset.b;salva();flota()}else if(b.dataset.k)empieza([...CL,...TR].find(q=>q.k===b.dataset.k));else if(b.dataset.v){lib=VV[b.dataset.v].slice(1);lista()}});
+$('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b){guar.bar=b.dataset.b;salva();flota()}else if(b.dataset.k)empieza([...CL,...TR].find(q=>q.k===b.dataset.k));else if(b.dataset.p){guar.pue=b.dataset.p;salva();lista()}else if(b.dataset.v){lib=VV[b.dataset.v].slice(1);lista()}});
 $('libre').addEventListener('click',libre);$('f1').addEventListener('click',()=>acc());$('f2').addEventListener('click',()=>capa('menu'));$('bm').addEventListener('click',()=>capa('menu'));
 $('carta').addEventListener('click',()=>{capa('gran');grande()});$('gx').addEventListener('click',()=>capa(null));$('gz').addEventListener('click',()=>{lejos=!lejos;$('gz').textContent=lejos?'Ver cerca':'Ver 10 millas';grande()});
 $('bt').addEventListener('click',()=>{const o=[1,2,5,10,20,40];S.eb=0;S.esc=o[(o.indexOf(S.esc)+1)%6];verT()});
 $('bc').addEventListener('click',e=>{cana=!cana;e.currentTarget.textContent=cana?'Caña':'Rueda';e.currentTarget.setAttribute('aria-pressed',cana);aviso(cana?'Caña: la proa va al lado contrario del que la empuja, como en un barco chico.':'Rueda: la proa va hacia donde mueve el timón.','',4)});
-// sonido: agua y viento, más el flameo
-let ac,vo,vf;$('bs').addEventListener('click',async e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';try{if(!ac){ac=new AudioContext();const n=ac.sampleRate*5,bf=ac.createBuffer(1,n,ac.sampleRate),d=bf.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3}
- const s=ac.createBufferSource(),f=ac.createBiquadFilter(),h=ac.createBiquadFilter();vo=ac.createGain();vf=ac.createGain();vo.gain.value=vf.gain.value=0;s.buffer=bf;s.loop=true;f.frequency.value=800;h.type='bandpass';h.frequency.value=260;h.Q.value=.8;s.connect(f).connect(vo).connect(ac.destination);s.connect(h).connect(vf).connect(ac.destination);s.start()}
- await ac.resume();b.setAttribute('aria-pressed',on);b.textContent=on?'Silencio':'Sonido';if(!on)vo.gain.value=vf.gain.value=0}catch{aviso('Este dispositivo no dejó sonar el mar.')}});
-const sonar=()=>{if(!ac||$('bs').getAttribute('aria-pressed')!=='true')return;vo.gain.value=par?.15:.25+S.v*.07;vf.gain.value=par?0:S.flam*(Math.sin(ul/28)>0?2.2:.3)};
+// sonido: el mar (agua, viento, flameo) y una música que se compone sola, así no se repite
+const SON=[['no','Silencio','sin sonido'],['mar','Solo el mar','agua, viento y vela'],['chill','Tarde chill','ritmo lento y teclas'],['ram','Rambla','guitarra y candombe suave'],['noc','Calma','notas largas, sin ritmo'],['var','Variada','va cambiando sola']];
+const EST={chill:{bpm:74,ac:[[[38,57,61,64,66],[35,57,62,64,66],[43,57,59,62,66],[45,55,59,61,66]],[[36,55,59,62,64],[45,55,60,62,64],[41,57,60,64,67],[43,53,59,60,64]],[[40,55,59,62,66],[45,55,61,64,66],[38,54,57,61,64],[43,54,57,59,62]]],es:[[74,76,78,81,83,86],[72,74,76,79,81,84],[74,76,78,81,83,86]]},
+ ram:{bpm:92,ac:[[[38,57,62,66,69],[35,57,62,66,69],[43,59,62,66,71],[45,57,62,64,69]],[[45,57,60,64,69],[38,57,60,65,69],[43,55,59,62,65],[36,55,60,64,67]],[[40,55,59,64,67],[36,55,60,64,67],[43,55,59,62,67],[38,54,57,62,66]]],es:[[69,71,74,76,78,81],[69,72,74,76,79,81],[67,71,74,76,79,83]]},
+ noc:{bpm:50,ac:[[[38,57,62,64,69],[43,57,62,66,71],[35,54,61,62,69],[43,55,62,66,69]],[[41,57,60,64,67],[36,55,62,64,71],[45,55,60,64,71],[41,57,60,65,69]]],es:[[74,76,78,81,86,88],[72,76,79,81,84,88]]}};
+// c: contexto de audio, sal: salida; devuelve una función que agenda el compás que empieza en t y dice cuánto dura
+function musica(c,sal){const Rn=Math.random,hz_=m=>440*2**((m-69)/12),cu={},rev=c.createConvolver(),rg=c.createGain(),lp=c.createBiquadFilter(),n=Math.floor(c.sampleRate*2.2),ir=c.createBuffer(2,n,c.sampleRate);
+ for(let k=0;k<2;k++){const d=ir.getChannelData(k);let l=0;for(let i=0;i<n;i++){l+=.35*(Rn()*2-1-l);d[i]=l*Math.exp(-i/c.sampleRate*2.6)}}rev.buffer=ir;rg.gain.value=.5;lp.frequency.value=5200;lp.connect(sal);rev.connect(rg).connect(sal);
+ const ru=c.createBuffer(1,c.sampleRate/2,c.sampleRate);{const d=ru.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Rn()*2-1}
+ const va=(t,g,pan,eco)=>{const a=c.createGain(),p=c.createStereoPanner();p.pan.value=pan;a.gain.setValueAtTime(0,t);a.connect(p);p.connect(lp);if(eco){const e=c.createGain();e.gain.value=eco;p.connect(e).connect(rev)}return a};
+ const tecla=(t,m,d,g,pan)=>{const o=c.createOscillator(),q=c.createOscillator(),qg=c.createGain(),a=va(t,g,pan,.5),f=hz_(m);o.frequency.value=f;q.frequency.value=f*2;qg.gain.setValueAtTime(f*.9*g*6,t);qg.gain.exponentialRampToValueAtTime(f*.02,t+.7);q.connect(qg).connect(o.frequency);o.connect(a);a.gain.linearRampToValueAtTime(g,t+.012);a.gain.exponentialRampToValueAtTime(g*.35,t+d*.6);a.gain.linearRampToValueAtTime(0,t+d);for(const x of[o,q]){x.start(t);x.stop(t+d+.05)}};
+ const colchon=(t,m,d,g,pan)=>{for(const de of[-6,6]){const o=c.createOscillator(),f=c.createBiquadFilter(),a=va(t,g,pan+de/20,.7);o.type='triangle';o.frequency.value=hz_(m);o.detune.value=de;f.frequency.setValueAtTime(400,t);f.frequency.linearRampToValueAtTime(1300,t+d*.5);f.frequency.linearRampToValueAtTime(400,t+d);o.connect(f).connect(a);a.gain.linearRampToValueAtTime(g,t+d*.35);a.gain.linearRampToValueAtTime(0,t+d);o.start(t);o.stop(t+d+.05)}};
+ const bajo=(t,m,d,g)=>{const o=c.createOscillator(),a=va(t,g,0,0);o.type='triangle';o.frequency.value=hz_(m);o.connect(a);a.gain.linearRampToValueAtTime(g,t+.02);a.gain.exponentialRampToValueAtTime(g*.4,t+d*.7);a.gain.linearRampToValueAtTime(0,t+d);o.start(t);o.stop(t+d+.05)};
+ const cuerda=(t,m,g,pan)=>{let b=cu[m];if(!b){const R=c.sampleRate,N=Math.floor(R*1.9),P=Math.round(R/hz_(m)-.5);b=cu[m]=c.createBuffer(1,N,R);const d=b.getChannelData(0);let l=0,M=0;for(let i=0;i<P;i++){l+=.45*(Rn()*2-1-l);d[i]=l}for(let i=P;i<N;i++)d[i]=.4985*(d[i-P]+d[i-P-1<0?0:i-P-1]);for(let i=0;i<N;i++)M=Math.max(M,Math.abs(d[i]));for(let i=0;i<N;i++)d[i]*=Math.min(1,(N-i)/R/.3)/M;b.a=R/(P+.5)}const s=c.createBufferSource(),a=va(t,g,pan,.3);s.buffer=b;s.playbackRate.value=hz_(m)/b.a;a.gain.setValueAtTime(g,t);s.connect(a);s.start(t)};
+ const golpe=(t,f,d,g,pan=0)=>{const o=c.createOscillator(),a=va(t,g,pan,.1);o.frequency.setValueAtTime(f*1.5,t);o.frequency.exponentialRampToValueAtTime(f,t+.04);a.gain.linearRampToValueAtTime(g,t+.003);a.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(a);o.start(t);o.stop(t+d+.02)};
+ const soplo=(t,f,d,g,pan=0)=>{const s=c.createBufferSource(),h=c.createBiquadFilter(),a=va(t,g,pan,.15);s.buffer=ru;h.type='bandpass';h.frequency.value=f;h.Q.value=.7;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(h).connect(a);s.start(t,Rn()*.2);s.stop(t+d+.02)};
+ let k=0,pr=0,to=0,ul=-1,con=true,ant='';
+ const melo=(t,q,L,f,den)=>{let i=Math.floor(Rn()*L.length);for(let b=0;b<4;b+=Rn()<.4?.5:Rn()<.6?1:1.5)if(Rn()<den){i=cl(i+Math.round((Rn()-.5)*4),0,L.length-1);if(i===ul)i=i?i-1:1;ul=i;f(t+b*q,L[i]+to)}};
+ return(t,e)=>{const E=EST[e],q=60/E.bpm,T=q*4;if(e!==ant){ant=e;k=0}if(k%8===0){let n=pr;while(n===pr&&k)n=Math.floor(Rn()*E.ac.length);pr=k?n:Math.floor(Rn()*E.ac.length);to=[0,-2,2,3,-3][Math.floor(Rn()*5)];con=k===0?false:Rn()<.8}
+  const A=E.ac[pr][k%4].map(x=>x+to),[B,...V]=A,ES=E.es[pr],hm=()=>(Rn()-.5)*.012,ba=con||k%8>3;
+  if(e==='chill'){V.forEach((m,i)=>{tecla(t+.02+i*.022,m,T*.62,.085,(i-1.5)*.2);if(Rn()<.75)tecla(t+2.5*q+i*.015,m,q*1.3,.05,(i-1.5)*.2)});bajo(t,B,q*1.6,.26);bajo(t+2.5*q,B+(Rn()<.3?12:0),q*1.1,.2);
+   if(ba){golpe(t,52,.28,.42);golpe(t+2.5*q,52,.25,.34);if(Rn()<.3)golpe(t+1.75*q,52,.2,.2);for(const b of[1,3])soplo(t+b*q+.012,1900,.16,.16,.05);for(let b=0;b<8;b++)soplo(t+b*q/2+(b%2?q*.09:0)+Math.abs(hm()),8200,.05,b%2?.035:.055,.3)}
+   if(k%8>1)melo(t,q,ES,(x,m)=>tecla(x,m,q*1.8,.07,.25),.42)}
+  if(e==='ram'){bajo(t,B,q*1.3,.2);bajo(t+1.5*q,B+7,q*.8,.14);bajo(t+3*q,B+(Rn()<.5?12:7),q*.9,.15);const or=[[0,2,3,1,3,2,1,2],[0,1,2,3,2,3,1,2],[0,3,1,2,3,1,2,3]][Math.floor(k/4)%3];or.forEach((i,b)=>{if(b===0||Rn()<.93)cuerda(t+b*q/2+Math.abs(hm()),V[i],(b%2?.15:.2)*(.9+Rn()*.2),b%2?-.35:.25)});
+   if(ba){for(const b of[0,.75,1.5,2.5,3])golpe(t+b*q,1700,.05,.04,.5);for(const[b,f,g]of[[0,92,.24],[1.5,92,.13],[2,128,.13],[3,92,.18],[3.5,128,Rn()<.6?.11:.02]])golpe(t+b*q,f,.26,g,-.15);for(let b=0;b<8;b++)soplo(t+b*q/2+Math.abs(hm()),6500,.045,b%2?.04:.02,-.5)}
+   if(k%8>1)melo(t,q,ES,(x,m)=>cuerda(x,m,.19,.1),.45)}
+  if(e==='noc'){for(const m of V)colchon(t,m,T*1.25,.045,(Rn()-.5)*.8);bajo(t,B,T*.95,.15);melo(t,q,ES,(x,m)=>tecla(x,m,q*3.2,.05,(Rn()-.5)*1.2),.3)}
+  k++;return T}}
+let ac,vo,vf,mg,toca,prox=0,rel_=0,es='chill';
+const son=()=>guar.son||'no';
+async function suena(){const m=son();$('bs').setAttribute('aria-pressed',m!=='no');if(m==='no'){if(ac)ac.suspend();return}
+ try{if(!ac){ac=new AudioContext();const n=ac.sampleRate*5,bf=ac.createBuffer(1,n,ac.sampleRate),d=bf.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3}
+ const s=ac.createBufferSource(),f=ac.createBiquadFilter(),h=ac.createBiquadFilter(),co=ac.createDynamicsCompressor();co.connect(ac.destination);vo=ac.createGain();vf=ac.createGain();mg=ac.createGain();vo.gain.value=vf.gain.value=mg.gain.value=0;s.buffer=bf;s.loop=true;f.frequency.value=800;h.type='bandpass';h.frequency.value=260;h.Q.value=.8;s.connect(f).connect(vo).connect(co);s.connect(h).connect(vf).connect(co);mg.connect(co);toca=musica(ac,mg);s.start()}
+ await ac.resume();mg.gain.cancelScheduledValues(0);mg.gain.setTargetAtTime(m==='mar'?0:.9,ac.currentTime,.4)}catch{aviso('Este dispositivo no dejó reproducir el sonido.')}}
+setInterval(()=>{const m=son();if(!ac||ac.state!=='running'||m==='no'||m==='mar')return;const t=ac.currentTime;if(prox<t)prox=t+.12;if(prox<t+.5){const q=m==='var'?es:m;prox+=toca(prox,q);if(m==='var'&&++rel_>=24){rel_=0;const o=Object.keys(EST).filter(x=>x!==es);es=o[Math.floor(Math.random()*o.length)]}}},120);
+const pinta=()=>{$('son').innerHTML=SON.map(([k,n,d])=>`<button type="button" data-s="${k}" aria-pressed="${k===son()}">${n}<span>${d}</span></button>`).join('')};
+$('bs').addEventListener('click',()=>{const a=$('son').hidden;if(a)pinta();$('son').hidden=!a;$('bs').setAttribute('aria-expanded',a)});
+$('son').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;guar.son=b.dataset.s;salva();suena();$('son').hidden=true;$('bs').setAttribute('aria-expanded',false)});
+// si ya eligió un sonido en otra visita, arranca con el primer toque
+addEventListener('pointerdown',e=>{if(!ac&&son()!=='no'&&!e.target.closest('#son'))suena()});
+addEventListener('pointerup',e=>{if(!$('son').hidden&&!e.target.closest('#son,#bs')){$('son').hidden=true;$('bs').setAttribute('aria-expanded',false)}});
+document.addEventListener('visibilitychange',()=>{if(ac&&son()!=='no')document.hidden?ac.suspend():ac.resume()});
+const sonar=()=>{if(!ac||son()==='no')return;const k=son()==='mar'?1:.45;vo.gain.value=(par?.15:.25+S.v*.07)*k;vf.gain.value=par?0:S.flam*(Math.sin(ul/28)>0?2.2:.3)*k};
 
 const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;fit(cv,W,H);hz=Math.max(170,H*.47);F=Math.min(W*.95,(hz-126)/5.4*11.2,H*.95);if(!$('gran').hidden)grande()});ro.observe(cv);
 gr=fit($('rosa'),112,112);gm=fit($('mini'),112,112);
