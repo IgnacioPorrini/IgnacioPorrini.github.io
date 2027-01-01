@@ -1,0 +1,38 @@
+{
+  "id": "/primeras-millas.html",
+  "name": "Primeras millas",
+  "short_name": "1as millas",
+  "description": "Minijuego gratis para aprender a navegar frente a la costa real de Montevideo: velero, crucero, lancha o yate, con piedras, boyas y otros barcos. Ocho clases cortas y cuatro travesías.",
+  "lang": "es-UY",
+  "start_url": "/primeras-millas.html?fuente=app",
+  "scope": "/primeras-millas.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d3346",
+  "theme_color": "#0d3346",
+  "categories": [
+    "education",
+    "games",
+    "sports"
+  ],
+  "icons": [
+    {
+      "src": "/apps/primeras-millas/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/primeras-millas/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/primeras-millas/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
