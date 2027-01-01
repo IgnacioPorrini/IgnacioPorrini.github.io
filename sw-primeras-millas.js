@@ -1,5 +1,5 @@
 // Service worker de Primeras millas: guarda la app para usarla sin conexión.
-const CACHE = "millas-v3";
+const CACHE = "millas-v1";
 const SHELL = [
   "/primeras-millas.html",
   "/primeras-millas.html?fuente=app",

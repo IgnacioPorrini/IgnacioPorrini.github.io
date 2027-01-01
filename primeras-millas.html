@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Primeras millas: aprenda a navegar jugando · Ignacio Porrini</title>
 <link rel="canonical" href="https://ignacioporrini.github.io/primeras-millas.html">
-<meta name="description" content="Minijuego gratis para aprender a navegar frente a la costa real de Montevideo: velero, crucero, lancha o yate, con piedras, boyas y otros barcos. Ocho clases cortas y cuatro travesías.">
+<meta name="description" content="Minijuego gratis para aprender a navegar frente a la costa real de Montevideo: velero, lancha o yate, con piedras, boyas y otros barcos. Ocho clases cortas y cuatro travesías.">
 <meta property="og:title" content="Primeras millas · Aprenda a navegar jugando">
-<meta property="og:description" content="Minijuego gratis para aprender a navegar frente a la costa real de Montevideo: velero, crucero, lancha o yate, con piedras, boyas y otros barcos. Ocho clases cortas y cuatro travesías.">
+<meta property="og:description" content="Minijuego gratis para aprender a navegar frente a la costa real de Montevideo: velero, lancha o yate, con piedras, boyas y otros barcos. Ocho clases cortas y cuatro travesías.">
 <meta property="og:url" content="https://ignacioporrini.github.io/primeras-millas.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ignacioporrini.github.io/img/previa/primeras-millas.png">
@@ -111,7 +111,7 @@ small{font-size:13px;color:#b9d6e0;line-height:1.45}
 <h3>Navegación libre, a 10 millas a la redonda</h3><div id="viento" role="group" aria-label="Viento"></div><button class="go" id="libre" type="button">Salir a navegar</button>
 <p style="font-size:14px;color:#cfe3eb">Cámara: arrastre el mar para girarla y subirla, y junte o separe dos dedos para alejar o acercar.<span id="pc">En la computadora: flechas ← → timón, ↑ ↓ escota o acelerador; la ruedita acerca y aleja; C cambia la vista; + y − el mapa chico.</span></p>
 <small>Es un juego para aprender: el tránsito es inventado, las preferencias de paso son un resumen del reglamento internacional (RIPA), las piedras están ubicadas a ojo sobre vistas satelitales, faltan profundidades y otros peligros, y no sirve para navegar. Boyas: Lista de Faros, SOHMA (8/2025). Manzanas, parques, playas y calles trazados del mapa; edificios con alturas estimadas por barrio. Mapa y contorno de costa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">© colaboradores de OpenStreetMap</a> (ODbL); Isla de Flores: GSHHS.</small><nav class="pie" aria-label="Enlaces"><a href="/apps/" data-volver>← Apps náuticas</a><a href="https://navegauy.github.io/aprender.html">Escuelas de vela</a><a href="https://wa.me/59899348110?text=Hola%20Ignacio%2C%20prob%C3%A9%20Primeras%20millas%3A%20" target="_blank" rel="noopener">Cuénteme qué le pareció</a></nav></div></div>
-<div class="capa" id="ficha" hidden><div class="hoja"><h2 id="ft"></h2><canvas id="fd"></canvas><p id="fx"></p><div class="par"><button id="f2" type="button">Menú</button><button class="go" id="f1" type="button">Largar</button></div></div></div>
+<div class="capa" id="ficha" hidden><div class="hoja"><h2 id="ft"></h2><canvas id="fd"></canvas><p id="fx"></p><div class="par"><button id="f2" type="button">Menú</button><button class="go" id="f1" type="button">Zarpar</button></div></div></div>
 <div class="capa" id="gran" hidden><div class="hoja"><h2>La carta</h2><canvas id="gc" role="img" aria-label="Carta de la zona con su posición"></canvas><div class="par"><button id="gz" type="button">Ver cerca</button><button class="go" id="gx" type="button">Volver al barco</button></div></div></div>
 <script>
 {
@@ -141,8 +141,8 @@ const cruza=(x,y,u,v)=>MUROS.some(([a,b,c,d])=>{const o=(p,q,r,s,t,w)=>(r-p)*(w-
 // ---------- embarcaciones ----------
 // e: escala respecto del velero de escuela; vf velocidad; ac arranque; gi giro; es escora
 const BAR={vela:{n:'Velero de escuela',d:'6 m, mayor y foque',e:1,vf:1,ac:.7,gi:34,es:1,l:3.1,b:1.1,c:['#a63a40','#f3e3c8']},
-lig:{n:'Vela ligera',d:'4 m, una sola vela',e:.78,vf:.95,ac:1.3,gi:52,es:1.25,l:2.1,b:.72,c:['#f4f1ea','#e3dccd']},
-cru:{n:'Crucero a vela',d:'10 m, pesado y marinero',e:1.45,vf:1.22,ac:.33,gi:19,es:.8,l:5,b:1.65,c:['#24466b','#efe6d6']},
+lig:{n:'Velero ligero',d:'4 m, una sola vela',e:.78,vf:.95,ac:1.3,gi:52,es:1.25,l:2.1,b:.72,c:['#f4f1ea','#e3dccd']},
+cru:{n:'Velero de crucero',d:'10 m, pesado y marinero',e:1.45,vf:1.22,ac:.33,gi:19,es:.8,l:5,b:1.65,c:['#24466b','#efe6d6']},
 lan:{n:'Lancha',d:'6 m, fuera de borda',e:.95,mo:1,max:24,ac:.55,gi:40,l:3,b:1.15,c:['#f6f4ef','#d8cdb9']},
 yat:{n:'Yate a motor',d:'14 m, tarda en frenar',e:1.9,mo:1,max:15,ac:.16,gi:15,l:7,b:2.2,c:['#fbfaf6','#dccfb8']},
 pes:{n:'Barca de pesca',mo:1,l:3.4,b:1.25,c:['#2f7d8c','#e6d3ae']},
@@ -156,25 +156,25 @@ const RUT=[['lig',0,[[1.02,.1],[1.33,.22],[1.2,-.1]],1],['lig',0,[[1.33,.22],[1.
 const N0=[.09,-.035],VV=[['Sur, 12 nudos',180,12],['Virazón del SE, 14',135,14],['Este, 10 nudos',90,10],['Norte, 12 nudos',0,12],['Nordeste, 14',45,14],['Sudoeste, 18',225,18],['Oeste, 12 nudos',270,12],['Brisa suave, 7',160,7]];
 const CL=[
 {k:'c1',n:'El través',d:'Salir del puerto con el viento de costado',ini:N0,h:80,e:85,w:[180,12],t:5,ay:1,luz:0,b:[[.25,-.005],[.42,-.03]],
- x:'El viento viene del sur, o sea de su derecha. La vela está suelta y flamea. Cace la escota, de a poco, hasta que deje de temblar: ahí empieza a empujar. Después lleve la proa a la boya con el timón. Las piedras de La Estacada quedan a la derecha: no se cierre.',f:'Eso es el través: viento de costado, vela a media apertura. Es el rumbo más fácil y de los más rápidos.'},
+ x:'El viento viene del sur, o sea de su derecha. La vela está suelta y flamea. Cace la escota, de a poco, hasta que deje de temblar: ahí empieza a empujar. Después lleve la proa a la boya con el timón. Las piedras quedan a la derecha: no se cierre.',f:'Eso es el través: viento de costado, vela a media apertura. Es el rumbo más fácil y de los más rápidos.'},
 {k:'c2',n:'La ceñida',d:'Subir hacia el viento',ini:[.42,-.06],h:95,e:45,w:[180,12],t:5,ay:1,luz:0,b:[[.69,-.285]],
- x:'La boya está más hacia el viento. Orzar es acercar la proa al viento. Al orzar hay que cazar: la vela va casi al medio del barco. Si se pasa, entra en la zona muerta y se frena.',f:'Ceñir es navegar lo más cerca posible del viento, a unos 45 grados, con la vela bien cazada.'},
+ x:'La boya está más hacia el viento. Orzar es acercar la proa al viento. Al orzar hay que cazar: la vela va casi al medio del barco. Si se pasa, entra en el ángulo muerto y se frena.',f:'Ceñir es navegar lo más cerca posible del viento, a unos 45 grados, con la vela bien cazada.'},
 {k:'c3',n:'Virar por avante',d:'Llegar a una boya contra el viento',ini:[.69,-.285],h:130,e:12,w:[180,12],t:5,luz:1,b:[[.69,-.6]],vira:1,
- x:'La boya está justo de donde viene el viento. Derecho no se puede: se sube en zigzag. Tome velocidad en ceñida y después meta el timón decidido, hasta que la vela cambie de lado. Sin velocidad, se queda a mitad de camino.',f:'Cada cambio de lado con la proa pasando por el viento es una virada por avante. Con zigzags se llega a cualquier lado.'},
+ x:'La boya está justo de donde viene el viento. Derecho no se puede: se sube haciendo bordes, o sea en zigzag. Tome velocidad en ceñida y después meta el timón decidido, hasta que la vela cambie de lado. Sin velocidad, se queda a mitad de camino.',f:'Cada cambio de lado con la proa pasando por el viento es una virada por avante. Haciendo bordes se llega a cualquier lado.'},
 {k:'c4',n:'Popa y trasluchada',d:'Bajar con el viento de atrás',ini:[.69,-.6],h:40,e:60,w:[180,12],t:5,luz:1,b:[[.85,-.35],[.655,-.07]],tras:1,
  x:'Con el viento de atrás la vela va bien abierta: file la escota. Entre las dos boyas la vela tiene que cambiar de lado con el viento en popa. Antes de trasluchar, cace; cuando la botavara pase, vuelva a filar.',f:'Trasluchar con la escota cazada evita el golpe de la botavara. En un barco de verdad, además, se avisa a la tripulación y se agacha la cabeza.'},
 {k:'c5',n:'El triángulo',d:'Todo junto, contra reloj',ini:[.6,-.15],h:100,e:45,w:[180,12],t:5,luz:2,reloj:1,b:[[.62,-.56],[.98,-.36],[.6,-.15]],
  x:'Una ceñida con viradas, un largo y la vuelta. Sin ayudas en la escota. Su mejor tiempo queda guardado en este dispositivo.',f:'Ya tiene todos los rumbos. Falta lo más local: volver a casa entre las piedras.'},
-{k:'c6',n:'Volver entre las piedras',d:'Rodear La Estacada y entrar al club',ini:[.36,-.2],h:20,e:60,w:[180,11],t:5,luz:2,pi:1,b:[[.3,-.02],[.12,-.025]],
- x:'El club está al noroeste, pero derecho hay piedras: una plataforma baja que con el río alto casi no se ve. Mire dónde rompe el agua. Suba por afuera hasta la primera boya y recién ahí doble hacia el muelle.',f:'Así se entra: por el camino largo y limpio. En la costa, la línea recta es la que toca fondo.'},
+{k:'c6',n:'Volver entre las piedras',d:'Rodear las piedras y entrar al club',ini:[.36,-.2],h:20,e:60,w:[180,11],t:5,luz:2,pi:1,b:[[.3,-.02],[.12,-.025]],
+ x:'El club está al noroeste, pero derecho hay piedras: una plataforma baja que con creciente casi no se ve. Mire dónde rompe el agua. Suba por afuera hasta la primera boya y recién ahí ponga proa al muelle.',f:'Así se entra: por el camino largo y limpio. En la costa, la línea recta es la que toca fondo.'},
 {k:'c7',n:'¿Quién pasa primero?',d:'Tres cruces con otros barcos',ini:[.55,-.25],h:90,e:45,w:[180,12],t:5,luz:0,cru:1,b:[[1.02,-.25],[1.5,-.25],[.95,-.2]],
  x:'Va a cruzarse con una lancha y dos veleros. En general, el motor cede a la vela. Entre veleros, cede el que recibe el viento por babor; si los dos lo reciben por el mismo lado, cede el que está a barlovento. Si le toca ceder, hágalo temprano y que se note.',f:'El que tiene preferencia mantiene rumbo y velocidad, pero sigue mirando: si el otro no cede, también maniobra.'},
 {k:'m1',n:'A motor, sin apuro',d:'Salir en lancha y frenar a tiempo',bar:'lan',ini:N0,h:80,e:0,w:[180,8],t:2,luz:1,mo:1,b:[[.22,-.005],[.42,-.06],[.3,.06]],
- x:'Acá no hay escota sino acelerador. Salga despacio, con las piedras a la derecha. La lancha no tiene frenos: para parar se corta el motor y se espera. La última boya cuenta solo si llega a menos de 5 nudos.',f:'La ola que levanta también es suya: cerca de la costa, de los bañistas y de otros barcos se va despacio.'}];
+ x:'Acá no hay escota sino acelerador. Salga despacio, con las piedras a la derecha. La lancha no tiene frenos: para parar se pone neutro y se espera. En una de verdad, se termina de frenar con un toque de marcha atrás. La última boya cuenta solo si llega a menos de 5 nudos.',f:'La ola que levanta también es suya: cerca de la costa, de los bañistas y de otros barcos se va despacio.'}];
 const TR=[
 {k:'t1',n:'Al Puerto del Buceo',d:'1,6 millas, virazón del sudeste',ini:N0,h:80,e:30,w:[135,13],t:20,luz:1,b:[[.72,.28],[1.25,.78]],x:'Pase por fuera de las piedras de Trouville, cruce frente a Pocitos y llegue a la boca del Puerto del Buceo. La luz roja de la escollera queda a la derecha y la verde, a la izquierda.',f:'Del Nautilus al Buceo: una de las salidas clásicas de Montevideo.'},
 {k:'t2',n:'La Isla de las Gaviotas',d:'3 millas hasta Malvín, viento sur',ini:N0,h:90,e:55,w:[190,12],t:20,luz:0,b:[[1.62,.3],[2.36,1.02]],x:'Pase por afuera de la boya roja del Bajo Coquimbo y siga hasta la isla que está frente a Malvín. Llegue por el lado de afuera.',f:'La isla quedó a mano. Con viento sur, no se acerque a sotavento: la costa queda del lado al que lo empuja el viento.'},
-{k:'t3',n:'Doblar Punta Brava',d:'3 millas hasta Playa Ramírez, viento nordeste',ini:N0,h:100,e:25,w:[35,13],t:20,luz:2,b:[[.33,-.02],[.05,-.95],[-.55,-1.1],[-1.25,.1]],x:'Salga primero hacia afuera, lejos de La Estacada. Después baje al sur, rodee las piedras del faro y suba hasta Playa Ramírez. Va a pasar por casi todos los rumbos.',f:'Dobló el faro de Punta Carretas. De noche, sus destellos alternan blanco y rojo cada 10 segundos.'},
+{k:'t3',n:'Montar Punta Brava',d:'3 millas hasta Playa Ramírez, viento nordeste',ini:N0,h:100,e:25,w:[35,13],t:20,luz:2,b:[[.33,-.02],[.05,-.95],[-.55,-1.1],[-1.25,.1]],x:'Salga primero hacia afuera, lejos de las piedras. Después baje al sur, rodee las piedras del faro y suba hasta Playa Ramírez. Va a pasar por casi todos los rumbos.',f:'Montó el faro de Punta Carretas. De noche, sus destellos alternan blanco y rojo cada 10 segundos.'},
 {k:'t4',n:'La Isla de Flores',d:'Casi 11 millas, viento del nordeste',ini:N0,h:95,e:15,w:[40,14],t:40,luz:1,b:[[5,-.5],[10.55,-.95]],x:'La travesía larga. Las Piedras del Buen Viaje quedan al sur del rumbo, y a mitad de camino está la boya del Bajo Sara: pásela por el sur. Busque un rumbo, ajuste la vela y corrija de a poco. Puede cambiar la velocidad del tiempo cuando quiera.',f:'Llegó a la Isla de Flores. A 5 nudos, en un barco de verdad, son unas dos horas.'}];
 const LUZ=[['#4f9fc8','#9fd0e2','#e9f3ea','#7fb9c6','#1f6280','#fff6dc',60],['#3f84ad','#93bdcb','#ffe2ae','#94a9a3','#1c4f69','#fff0c4',285],['#39477a','#c4617a','#ffb066','#c9795f','#20384f','#ffe0a3',265]];
 
@@ -185,7 +185,7 @@ const salva=()=>{try{localStorage.setItem('primeras-millas',JSON.stringify(guar)
 const IDE=[[0,6],[45,12],[60,22],[90,45],[120,63],[150,80],[180,88]],VEL=[[0,0],[32,0],[45,4.4],[60,5.2],[90,6],[120,6.1],[150,5.1],[180,4.3]];
 const verT=()=>{$('bt').textContent='Tiempo ×'+S.esc};
 const nueva=q=>({x:q.ini[0],y:q.ini[1],h:q.h,v:0,w:q.w[0],ws:q.w[1],i:0,t:0,bo:0,he:0,a:0,vir:0,tra:0,mx:0,my:0,mi:0,lad:0,flam:0,hec:0,pie:0,cho:0,vis:{},niv:nivel(q.w),luz:q.luz});
-const rumbo=T=>T<40?'Zona muerta':T<62?'Ceñida':T<80?'Ceñida abierta':T<102?'Través':T<135?'Un largo':T<165?'Aleta':'Popa';
+const rumbo=T=>T<40?'Ángulo muerto':T<62?'Ceñida':T<80?'Descuartelar':T<102?'Través':T<135?'Un largo':T<165?'Aleta':'Popa';
 const aviso=(t,c='',s=3.2)=>{av=[t,s,c]};
 function paso(dt){
  const a=nor(S.w-S.h),T=Math.abs(a),lado=a>=0?-1:1,id=lerp(IDE,T),b=Math.min(esc,Math.max(T,2)),er=esc-id;
@@ -209,7 +209,7 @@ function paso(dt){
  if(av[1]<=0)BAL.forEach((b,i)=>{if(b[4]&&!S.vis[i]&&Math.hypot(b[1]-S.x,b[2]-S.y)<(S.esc>5?.3:.16)){S.vis[i]=1;aviso(b[3]+'. '+b[4],'',6)}});
  const B=L.b&&L.b[S.i];
  if(B){S.di=Math.hypot(B[0]-S.x,B[1]-S.y);S.de=nor(Math.atan2(B[0]-S.x,B[1]-S.y)/RAD-S.h);
-  if(S.di<(L.t>5?.07:.032)&&L.mo&&S.i===L.b.length-1&&S.v>5){if(av[1]<=0)aviso('Llegó muy rápido: '+Math.round(S.v)+' nudos. Corte el motor y vuelva a pasar a menos de 5.','mal',3)}
+  if(S.di<(L.t>5?.07:.032)&&L.mo&&S.i===L.b.length-1&&S.v>5){if(av[1]<=0)aviso('Llegó muy rápido: '+Math.round(S.v)+' nudos. Ponga neutro y vuelva a pasar a menos de 5.','mal',3)}
   else if(S.di<(L.t>5?.07:.032)){S.i++;if(S.i>=L.b.length)fin();else if(L.cru){cruce();aviso('Boya '+S.i+' de 3. Viene otro barco: mire la carta.','bien')}else aviso('Boya '+S.i+' de '+L.b.length+'. A la siguiente.','bien')}}
 }
 // ---------- otros barcos ----------
@@ -220,7 +220,7 @@ function quien(o){ // regla de preferencia, resumida: ['yo'|'el', motivo]
  if(o.t==='buq')return['yo','un buque no puede esquivarlo'];if(o.v<.5)return['yo','está pescando, fondeado'];
  if(Math.abs(b2)>112&&S.v>o.v)return['yo','quien alcanza se aparta'];if(Math.abs(b1)>112&&o.v>S.v)return['el','quien alcanza se aparta'];
  if(mo&&!vmo(o))return['yo','el motor cede a la vela'];if(!mo&&vmo(o))return['el','el motor cede a la vela'];
- if(mo){if(Math.abs(b1)<14&&Math.abs(b2)<14)return['yo','de frente, los dos caen a estribor'];return b1>0?['yo','lo tiene por su estribor']:['el','usted está a su estribor']}
+ if(mo){if(Math.abs(b1)<14&&Math.abs(b2)<14)return['yo','vuelta encontrada, los dos caen a estribor'];return b1>0?['yo','lo tiene por su estribor']:['el','usted está a su estribor']}
  const e1=nor(S.w-S.h)>0,e2=nor(S.w-o.h)>0;if(e1!==e2)return e1?['el','usted recibe el viento por estribor']:['yo','usted recibe el viento por babor'];
  return Math.cos((d-S.w)*RAD)>0?['el','él está a barlovento']:['yo','usted está a barlovento'];
 }
@@ -260,12 +260,12 @@ function consejo(){
  if(cer<.06+S.v*S.esc/3600*3)return['Costa por la proa. Cambie el rumbo.','mal'];
  {const d=S.h*RAD,ll=.045+S.v*S.esc/3600*4;for(let i=1;i<=8;i++)if(piedra(S.x+Math.sin(d)*ll*i/8,S.y+Math.cos(d)*ll*i/8))return['Piedras por la proa. Abra el rumbo hacia el agua limpia.','mal']}
  if(rie){const o=rie.o,b=nor(rumA(S.x,S.y,o.x,o.y)-S.h),q=BAR[o.t].n+(Math.abs(b)<14?' por la proa':Math.abs(b)>150?' por la popa':b>0?' por estribor':' por babor');
-  return rie.k[0]==='yo'?[q+'. Cede usted: '+rie.k[1]+'. '+(Math.abs(b)>100?'Abra distancia.':'Pase por detrás.'),'mal']:[q+'. Cede él: '+rie.k[1]+'. Mantenga el rumbo y vigile.','']}
+  return rie.k[0]==='yo'?[q+'. Cede usted: '+rie.k[1]+'. '+(Math.abs(b)>100?'Abra distancia.':'Pase por su popa.'),'mal']:[q+'. Cede él: '+rie.k[1]+'. Mantenga el rumbo y vigile.','']}
  if(BA.mo){const B=L.b&&L.b[S.i];if(S.v>9&&(cer<.1||TRF.some(o=>o.D<.06)))return['Va rápido tan cerca. Baje el acelerador: la ola también molesta.','mal'];
-  if(S.v<.6&&esc<8)return['Motor en marcha. Dé acelerador de a poco.',''];
-  if(B){if(L.mo&&S.i===L.b.length-1&&S.di<.13&&S.v>5)return['Corte el motor ya: la lancha sigue de largo.','mal'];if(Math.abs(S.de)>12)return['La boya queda '+(Math.abs(S.de)>150?'atrás':S.de>0?'a la derecha (estribor)':'a la izquierda (babor)')+'. Corrija con el timón.',''];return['Rumbo a la boya.','bien']}
+  if(S.v<.6&&esc<8)return['Motor en marcha. Dé máquina de a poco.',''];
+  if(B){if(L.mo&&S.i===L.b.length-1&&S.di<.13&&S.v>5)return['Ponga neutro ya: la lancha sigue de largo.','mal'];if(Math.abs(S.de)>12)return['La boya queda '+(Math.abs(S.de)>150?'atrás':S.de>0?'a la derecha (estribor)':'a la izquierda (babor)')+'. Corrija con el timón.',''];return['Rumbo a la boya.','bien']}
   return[S.v>12?'En planeo. Mire bien lejos: a esta velocidad todo llega rápido.':'Navegando a motor.','bien']}
- if(T<36)return['Zona muerta: a menos de 45° del viento la vela no empuja. Lleve la proa hacia la '+(S.a>0?'izquierda':'derecha')+(S.v>1.5?' o termine de virar.':'.'),'mal'];
+ if(T<36)return['Ángulo muerto: a menos de 45° del viento la vela no empuja. Lleve la proa hacia la '+(S.a>0?'izquierda':'derecha')+(S.v>1.5?' o termine de virar.':'.'),'mal'];
  if(S.er>7&&T<140)return['La vela flamea. Cace la escota hasta que deje de temblar.',''];
  if(S.er<-12)return[(Math.abs(S.he)>20?'Mucha escora. ':'')+'La vela está muy cazada para este rumbo: file un poco.',''];
  const B=L.b&&L.b[S.i];
@@ -507,7 +507,7 @@ function rosa(){
  if(!BA.mo){g.strokeStyle=S.flam>.3?'#ff9a9a':'#0d3346';g.lineWidth=3.5;g.lineCap='round';const b=S.bo*RAD;g.beginPath();g.moveTo(0,-8);g.lineTo(Math.sin(b)*29,-8+Math.cos(b)*29);g.stroke()}
  g.rotate(w+Math.PI/2);g.fillStyle='#8fe3ff';g.beginPath();g.moveTo(0,-30);g.lineTo(8,-46);g.lineTo(3,-46);g.lineTo(3,-54);g.lineTo(-3,-54);g.lineTo(-3,-46);g.lineTo(-8,-46);g.fill();g.restore();
 }
-const LUG=[['Nautilus',0,0,0],['Punta Carretas',-.41,-.72,0],['Piedras del Buen Viaje',1.44,-.64,0],['La Estacada',.1,-.12,2],['Bajo Sara',7.475,-.5,0],['Trouville',.36,.27,1],['Pocitos',.25,.62,1],['Puerto del Buceo',1.15,.97,0],['Isla de las Gaviotas',2.36,1.25,0],['Punta Gorda',3.7,1.45,0],['Carrasco',5.2,1.75,0],['Shangrilá',8.2,3.8,0],['Isla de Flores',10.85,-1.2,0],['Puerto de Montevideo',-3,1.5,0],['Cerro',-5.3,2.1,0],['Playa Ramírez',-.95,.5,1]];
+const LUG=[['Nautilus',0,0,0],['Punta Carretas',-.41,-.72,0],['Piedras del Buen Viaje',1.44,-.64,0],['Las piedras',.1,-.12,2],['Bajo Sara',7.475,-.5,0],['Trouville',.36,.27,1],['Pocitos',.25,.62,1],['Puerto del Buceo',1.15,.97,0],['Isla de las Gaviotas',2.36,1.25,0],['Punta Gorda',3.7,1.45,0],['Carrasco',5.2,1.75,0],['Shangrilá',8.2,3.8,0],['Isla de Flores',10.85,-1.2,0],['Puerto de Montevideo',-3,1.5,0],['Cerro',-5.3,2.1,0],['Playa Ramírez',-.95,.5,1]];
 const pc=new Path2D();for(const P of COSTA){P.forEach((p,i)=>i?pc.lineTo(p[0],-p[1]):pc.moveTo(p[0],-p[1]));pc.closePath()}
 function plano(g,w,h,cx,cy,z,gran){
  g.fillStyle='#8cc3d3';g.fillRect(0,0,w,h);g.save();g.translate(w/2,h/2);g.scale(z,z);g.translate(-cx,cy);g.fillStyle='#f0dfb2';g.strokeStyle='#8d7545';g.lineWidth=1.2/z;g.fill(pc);if(z>45){for(const[t,f]of[['a','#f8ecc4'],['r','#c9a77c'],['v','#b9d3a0'],['c','#8cc2a0']]){g.fillStyle=f;g.fill(pz[t])}if(z>150){g.fillStyle='#e2cfa0';g.fill(pz.m)}g.fillStyle='#f0dfb2'}g.stroke(pc);g.fillRect(-30,-30,60,30-6.95);
@@ -542,8 +542,8 @@ function cuadro(ms){
  sonar();requestAnimationFrame(cuadro);
 }
 const pct=v=>16+v/90*68;
-const verEsc=()=>{$('esc').querySelector('u').style.left=pct(esc)+'%';$('esc').setAttribute('aria-valuenow',Math.round(esc));$('ev').textContent=BA.mo?(esc<4?'motor al mínimo':esc<35?'despacio':esc<65?'medio':'a fondo'):esc<16?'bien cazada':esc<38?'cazada':esc<62?'a medias':esc<80?'filada':'suelta'};
-const verTim=()=>{$('tim').querySelector('u').style.left=50+tim*34+'%';$('tim').setAttribute('aria-valuenow',Math.round(tim*100));const g=tim*(cana?-1:1);$('tv').textContent=Math.abs(tim)<.08?'al medio':g>0?'dobla a estribor':'dobla a babor'};
+const verEsc=()=>{$('esc').querySelector('u').style.left=pct(esc)+'%';$('esc').setAttribute('aria-valuenow',Math.round(esc));$('ev').textContent=BA.mo?(esc<4?'neutro':esc<35?'despacio':esc<65?'medio':'a fondo'):esc<16?'bien cazada':esc<38?'cazada':esc<62?'a medias':esc<80?'filada':'suelta'};
+const verTim=()=>{$('tim').querySelector('u').style.left=50+tim*34+'%';$('tim').setAttribute('aria-valuenow',Math.round(tim*100));const g=tim*(cana?-1:1);$('tv').textContent=Math.abs(tim)<.08?'al medio':g>0?'cae a estribor':'cae a babor'};
 const arr=(id,fn,fi)=>{const k=$(id);const m=e=>{const r=k.getBoundingClientRect();fn(cl((e.clientX-r.left)/r.width))};k.addEventListener('pointerdown',e=>{k.setPointerCapture(e.pointerId);m(e);e.preventDefault();k.focus({preventScroll:true})});k.addEventListener('pointermove',e=>{if(k.hasPointerCapture(e.pointerId))m(e)});for(const x of['pointerup','pointercancel'])k.addEventListener(x,fi)};
 arr('tim',x=>{tim=cl((x-.5)/.34,-1,1);verTim()},()=>{tim=0;verTim()});
 arr('esc',x=>{esc=cl((x*100-16)/68*90,0,90);verEsc()},()=>{});
@@ -572,13 +572,13 @@ function carga(q){L=q;const ele=elig();L.cl=CL.includes(q);NB=q.bar||(L.cl&&BAR[
  TRF=RUT.filter(r=>!L.cru&&(!L.cl||r[3])).map(r=>nuevoB(r[0],r[1],r[2]));if(L.cru)cruce();rie=null;$('en').textContent=BA.mo?'Acelerador':'Escota';$('esc').setAttribute('aria-label',BA.mo?'Acelerador: izquierda frena, derecha acelera':'Escota: izquierda caza, derecha fila');hist=[];av=['',0,''];verEsc();verT();paso(0)}
 let acc=null;
 function ficha(t,x,d,b,fn){capa('ficha');$('ft').textContent=t;$('fx').textContent=x;$('f1').textContent=b;acc=fn;const k=$('fd');k.hidden=!d;if(d)requestAnimationFrame(()=>dia(d))}
-function empieza(q){carga(q);ficha(q.n,q.x,q,'Largar',()=>capa(null));}
+function empieza(q){carga(q);ficha(q.n,q.x,q,'Zarpar',()=>capa(null));}
 function fin(){const t=S.t,q=L,a=guar[q.k];guar[q.k]=q.reloj&&typeof a==='number'&&a>1?Math.min(a,t):q.reloj?t:1;salva();lista();
  const i=CL.indexOf(q),sg=i>=0?CL[i+1]||TR[0]:TR[TR.indexOf(q)+1];
  const nota=q.vira?' Hizo '+S.vir+(S.vir===1?' virada.':' viradas.'):q.reloj?' Su tiempo: '+Math.floor(t/60)+' min '+Math.floor(t%60)+' s.':q.pi?(S.pie?' Tocó piedra '+S.pie+(S.pie===1?' vez.':' veces.'):' Y sin tocar una sola piedra.'):q.t>5?' Navegó '+coma(S.mi)+' millas.':'';
  const ab=S.cho?' Abordajes: '+S.cho+'.':q.cru?' Y sin chocar con nadie.':'';
  ficha(q.reloj?'¡Triángulo completo!':'¡Llegó!',q.f+nota+ab,null,sg?'Seguir: '+sg.n:'Navegar libre',()=>sg?empieza(sg):libre())}
-function libre(){const q={k:'l',n:'Libre',ini:N0,h:90,e:60,w:lib,t:5,luz:1};carga(q);capa(null);aviso((S.niv<-.3?'Con este viento el río baja: quedan más piedras a la vista.':S.niv>.3?'Con este viento el río sube y tapa piedras: guíese por la rompiente.':'El Nautilus queda a popa.')+' Salga hacia el este.','',6)}
+function libre(){const q={k:'l',n:'Libre',ini:N0,h:90,e:60,w:lib,t:5,luz:1};carga(q);capa(null);aviso((S.niv<-.3?'Con este viento hay bajante: quedan más piedras a la vista.':S.niv>.3?'Con este viento hay creciente, que tapa piedras: guíese por la rompiente.':'El Nautilus queda a popa.')+' Salga hacia el este.','',6)}
 function dia(q){ // esquema del rumbo, con el viento arriba
  const k=$('fd'),r=k.getBoundingClientRect(),g=fit(k,r.width,r.height),w=r.width,h=r.height;g.fillStyle='#164a62';g.fillRect(0,0,w,h);
  const bo=(x,y,a,b)=>{g.save();g.translate(x,y);g.rotate(a*RAD);g.fillStyle='#f3e3c8';g.beginPath();g.moveTo(0,-20);g.quadraticCurveTo(10,-3,7,16);g.lineTo(-7,16);g.quadraticCurveTo(-10,-3,0,-20);g.fill();g.strokeStyle='#ff8a5c';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(0,-7);g.lineTo(-Math.sin(b*RAD)*25,-7+Math.cos(b*RAD)*25);g.stroke();g.restore()};
@@ -586,12 +586,12 @@ function dia(q){ // esquema del rumbo, con el viento arriba
  const tx=(s,x,y)=>{g.fillStyle='#fff';g.font='600 14px Figtree,system-ui,sans-serif';g.textAlign='center';g.fillText(s,x,y)},m=w/2,lin=(...p)=>{g.strokeStyle='#ffffff88';g.lineWidth=2;g.setLineDash([5,6]);g.beginPath();p.forEach(a=>g.lineTo(...a));g.stroke();g.setLineDash([])},by=(x,y)=>{g.fillStyle='#ff6a2b';g.beginPath();g.arc(x,y,7,0,7);g.fill()};
  for(const o of[-44,0,44])fle(m+o,8);
  if(q.k==='c1'){g.textAlign='center';bo(m-70,110,-90,88);tx('Flamea',m-70,158);bo(m+70,110,-90,45);tx('Empuja',m+70,158);tx('Viento',m,52)}
- else if(q.k==='c2'){g.fillStyle='#d8475a66';g.beginPath();g.moveTo(m,172);g.arc(m,172,130,-132*RAD,-48*RAD);g.fill();tx('Zona muerta',m,92);bo(m-104,122,-45,12);bo(m+104,122,45,-12);tx('Ceñida',m-104,168);tx('Ceñida',m+104,168)}
+ else if(q.k==='c2'){g.fillStyle='#d8475a66';g.beginPath();g.moveTo(m,172);g.arc(m,172,130,-132*RAD,-48*RAD);g.fill();tx('Ángulo muerto',m,92);bo(m-104,122,-45,12);bo(m+104,122,45,-12);tx('Ceñida',m-104,168);tx('Ceñida',m+104,168)}
  else if(q.k==='c3'){by(m,52);lin([m-20,178],[m+46,132],[m-42,92],[m-4,58]);bo(m+22,150,48,-12);bo(m-12,108,-50,12);tx('Acá vira',m+96,136)}
  else if(q.k==='c4'){bo(m-84,104,150,-78);tx('Botavara a un lado',m-84,160);bo(m+84,104,210,78);tx('y al otro',m+84,160);tx('Cace antes de cruzar',m,182)}
  else if(q.k==='c5'){const p=[[m-46,166],[m-40,62],[m+70,112]];lin(...p,p[0]);p.forEach(a=>by(...a));tx('Largada',m-100,171)}
  else if(q.k==='c7'){const fl=(x,y,a)=>{g.save();g.translate(x,y);g.rotate(a*RAD);g.strokeStyle='#ffffff88';g.lineWidth=2;g.setLineDash([5,5]);g.beginPath();g.moveTo(0,-24);g.lineTo(0,-58);g.stroke();g.setLineDash([]);g.restore()};bo(m-100,128,48,-14);bo(m+100,128,-48,14);fl(m-100,128,48);fl(m+100,128,-48);tx('Viento por babor: cede',m-92,178);tx('Por estribor: pasa',m+96,178)}
- else if(q.k==='m1'){tx('',0,0);const v=(x,y,a,t)=>{g.save();g.translate(x,y);g.rotate(a*RAD);g.fillStyle='#f6f4ef';g.beginPath();g.moveTo(0,-22);g.quadraticCurveTo(12,-4,9,18);g.lineTo(-9,18);g.quadraticCurveTo(-12,-4,0,-22);g.fill();g.fillStyle='#2c3238';g.fillRect(-4,16,8,8);g.restore();tx(t,x,y+48)};lin([m-96,112],[m+60,112]);v(m-96,112,90,'Corta el motor');by(m+92,112);tx('Llega sola',m+92,160)}
+ else if(q.k==='m1'){tx('',0,0);const v=(x,y,a,t)=>{g.save();g.translate(x,y);g.rotate(a*RAD);g.fillStyle='#f6f4ef';g.beginPath();g.moveTo(0,-22);g.quadraticCurveTo(12,-4,9,18);g.lineTo(-9,18);g.quadraticCurveTo(-12,-4,0,-22);g.fill();g.fillStyle='#2c3238';g.fillRect(-4,16,8,8);g.restore();tx(t,x,y+48)};lin([m-96,112],[m+60,112]);v(m-96,112,90,'Pone neutro');by(m+92,112);tx('Llega sola',m+92,160)}
  else{const xs=[N0,...q.b].map(a=>a[0]),ys=[N0,...q.b].map(a=>a[1]),a=Math.min(...xs),b=Math.max(...xs),e=Math.min(...ys),f=Math.max(...ys);S.i=0;plano(g,w,h,(a+b)/2,(e+f)/2,Math.min(w*.72/(b-a+.05),h*.62/(f-e+.05)),1)}
 }
 function flota(){const e=elig();$('flota').innerHTML=Object.keys(BAR).filter(k=>BAR[k].e).map(k=>`<button type="button" data-b="${k}" aria-pressed="${k===e}"><canvas></canvas>${BAR[k].n}<span>${BAR[k].d}</span></button>`).join('');$('nob').hidden=!BAR[e].mo;
